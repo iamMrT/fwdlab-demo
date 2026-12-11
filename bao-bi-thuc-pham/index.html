@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website bao bì in logo cho hàng thực phẩm · bản dựng thử FwdLab</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Bản dựng thử: ngành hàng, sản phẩm, tiêu chuẩn, nhận báo giá qua Zalo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Website bao bì in logo cho hàng thực phẩm · FwdLab">
+<meta property="og:description" content="Bản dựng thử: ngành hàng, sản phẩm, tiêu chuẩn, nhận báo giá qua Zalo.">
+<meta property="og:url" content="https://iammrt.github.io/fwdlab-demo/bao-bi-thuc-pham/">
+<meta property="og:image" content="https://iammrt.github.io/fwdlab-demo/bao-bi-thuc-pham/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='30' fill='%23ff6a1a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<!--
+v4 · bám sát Yucca Packaging (Awwwards Site of the Day 31/01/2026, yucca.co.za), từng phần theo thứ tự:
+ 1 đầu trang + dải thông báo · 2 hero ảnh tràn, tiêu đề nét 200, 3 ô ngành hàng · 3 chữ chạy 2 hàng ngược chiều
+ 4 ngành hàng: ảnh nền + thẻ mở ra khi rê · 5 cam kết 2 cột + hàng có ô vuông · 6 sản phẩm 4 cột
+ 7 khối xanh rêu chữ lớn + chữ chạy · 8 tiêu chuẩn · 9 hỏi đáp · 10 chân trang be, ô viền
+Nền #fffdf5, chữ #1d1d1b, font nét mảnh (Magnetik 200 → Be Vietnam Pro 200 cho tiếng Việt).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nen:#fffdf5; --chu:#1d1d1b; --phu:#6d6a62; --ke:#dcd8cc; --be:#e7e3d6; --be2:#f1eee4;
+  --reu:#17241d; --zalo:#0068ff; --le:clamp(16px,6.6vw,96px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--nen);color:var(--chu);font-size:15px;line-height:1.6;font-variant-numeric:lining-nums}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--chu);outline-offset:3px}
+.mong{font-weight:200;letter-spacing:-.015em}
+
+.demo{background:var(--chu);color:#e9e2d3;font-size:12px;text-align:center;padding:5px 16px}
+
+/* 1 đầu trang */
+header{position:sticky;top:0;z-index:30;background:var(--nen)}
+.thanh{display:flex;align-items:center;height:68px;padding:0 var(--le);gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.15;font-weight:500}
+.logo svg{width:30px;height:30px}
+.menu{display:flex;gap:30px;font-size:13.5px;margin-left:auto;margin-right:auto}
+.menu a:hover{opacity:.6}
+.phai{display:flex;align-items:center;gap:16px;font-size:13.5px}
+.phai .so{color:var(--phu)}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:4px;font-size:13.5px;font-weight:400;background:var(--chu);color:#fff;white-space:nowrap;border:0;cursor:pointer;font-family:inherit;transition:opacity .2s}
+.nut:hover{opacity:.85}
+.nut.zalo{background:var(--zalo)}
+.nut.sang{background:var(--nen);color:var(--chu)}
+.bao{background:var(--be2);font-size:13px;text-align:center;padding:9px 16px;color:#3b3a36;display:flex;justify-content:center;align-items:center;gap:8px}
+.bao svg{width:15px;height:15px;flex:none}
+
+/* 2 hero */
+.hero{position:relative;height:calc(100svh - 68px - 38px - 26px);min-height:620px;max-height:1000px;overflow:hidden;background:#d8cfc2}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 18%}
+.hero h1{position:relative;padding:clamp(26px,3.6vw,52px) var(--le) 0;font-size:clamp(38px,5.1vw,74px);line-height:1.15;max-width:19ch}
+.o3{position:absolute;left:var(--le);bottom:-40px;display:grid;grid-template-columns:repeat(3,clamp(180px,20vw,300px));gap:12px}
+.o3 a{aspect-ratio:1.05/1;border-radius:8px;display:flex;align-items:flex-end;font-size:clamp(17px,1.5vw,22px);font-weight:300;padding:0 24px 64px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .35s}
+.o3 a:hover{transform:translateY(-6px)}
+.o3 a:nth-child(1){background:rgba(90,86,80,.55);color:#fff}
+.o3 a:nth-child(2){background:rgba(225,219,206,.55)}
+.o3 a:nth-child(3){background:rgba(255,253,245,.8)}
+
+/* 3 chữ chạy */
+.chay{background:var(--be);position:relative;overflow:hidden;min-height:min(100svh,920px);display:flex;flex-direction:column;justify-content:center;padding:clamp(70px,9vw,120px) 0;text-align:center}
+.chay .vat{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:min(460px,56vw);mix-blend-mode:multiply;opacity:.5;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent 100%);mask-image:radial-gradient(closest-side,#000 45%,transparent 100%)}
+.hang{display:flex;white-space:nowrap;font-size:clamp(30px,3.9vw,58px);line-height:1.5;width:max-content}
+.hang span{padding-right:.55em}
+.hang.trai{animation:chay 46s linear infinite}
+.hang.phai{animation:chay 52s linear infinite reverse}
+@keyframes chay{to{transform:translateX(-50%)}}
+.chay p{position:relative;max-width:520px;margin:clamp(40px,5vw,64px) auto 18px;font-size:15px;color:#3b3a36}
+.nut-nho{height:32px;font-size:12.5px;padding:0 14px}
+.chay .nut{align-self:center;position:relative}
+
+/* 4 ngành hàng */
+.nganh{position:relative;height:clamp(560px,62vw,820px);overflow:hidden}
+.nganh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.the-ds{position:absolute;inset:0;display:flex;align-items:center;gap:14px;padding:0 var(--le)}
+.the{flex:0 0 clamp(190px,17vw,250px);height:clamp(300px,26vw,380px);border-radius:10px;background:rgba(255,253,245,.42);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px;transition:flex-basis .55s cubic-bezier(.2,.7,.2,1),background .4s,color .4s;overflow:hidden;cursor:pointer}
+.the h3{font-weight:300;font-size:clamp(18px,1.5vw,22px);white-space:nowrap}
+.the .mo{display:none}
+.the.dang,.the-ds:hover .the:hover{flex-basis:clamp(300px,27vw,380px);background:var(--nen);color:var(--chu);justify-content:flex-start;align-items:stretch}
+.the-ds:hover .the.dang:not(:hover){flex-basis:clamp(190px,17vw,250px);background:rgba(255,253,245,.42);color:#fff;justify-content:center;align-items:center}
+.the-ds:hover .the.dang:not(:hover) .mo{display:none}
+.the.dang .mo,.the-ds:hover .the:hover .mo{display:flex}
+.the h3{transition:font-size .3s}
+.the.dang h3,.the:hover h3{font-size:clamp(24px,2.1vw,30px);white-space:normal}
+.the-ds:hover .the.dang:not(:hover) h3{font-size:clamp(18px,1.5vw,22px)}
+.mo{flex-direction:column;flex:1;margin-top:14px}
+.mo p{font-size:14px;line-height:1.55;color:#3b3a36}
+.mo a{margin-top:auto;border-top:1px solid var(--chu);padding-top:14px;display:flex;justify-content:space-between;font-size:14px}
+
+/* 5 cam kết */
+.phan{padding:clamp(80px,9vw,140px) var(--le)}
+.hai{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,90px);align-items:start}
+h2{font-size:clamp(30px,3.4vw,50px);line-height:1.2}
+.hai .ben p{color:#3b3a36;max-width:44ch;margin-bottom:18px}
+.hang-o{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,90px);border-top:1px solid var(--ke);padding:36px 0 44px}
+.hang-o:first-of-type{margin-top:clamp(56px,7vw,96px)}
+.hang-o h3{font-weight:300;font-size:clamp(18px,1.6vw,22px);display:flex;align-items:center;gap:14px}
+.hang-o h3::before{content:"";width:6px;height:6px;background:var(--chu)}
+.hang-o p{color:#3b3a36;max-width:46ch}
+
+/* 6 sản phẩm */
+.sp-dau{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:20px}
+.sp-dau h2{font-size:clamp(24px,2.3vw,32px);font-weight:300}
+.sp-dau a{font-size:13.5px;border-bottom:1px solid;padding-bottom:2px}
+.luoi{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 14px}
+.sp .anh{background:#f1efe9;border-radius:6px;aspect-ratio:1/1.02;overflow:hidden}
+.sp img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.sp:hover img{transform:scale(1.05)}
+.sp h3{font-weight:400;font-size:13.5px;margin-top:12px}
+.sp p{font-size:13px;font-weight:500}
+.sp p small{font-weight:400;color:var(--phu)}
+
+/* 7 khối rêu */
+.reu{background:var(--reu);color:#f3f0e6;padding:clamp(80px,9vw,140px) 0 clamp(60px,7vw,100px);overflow:hidden}
+.reu .nho{padding:0 var(--le);font-size:13px;color:#b9c2b8}
+.reu h2{padding:0 var(--le);margin-top:22px;font-size:clamp(34px,4.6vw,68px);line-height:1.18;max-width:22ch}
+.reu .hang{margin-top:clamp(70px,8vw,120px);font-size:clamp(28px,3.4vw,50px)}
+.reu .hang span::after{content:"↗";margin-left:.5em;font-weight:200}
+
+/* 8 tiêu chuẩn */
+.tc{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,5vw,90px);margin-top:clamp(48px,6vw,80px)}
+.tc li{display:flex;align-items:center;gap:14px;border-top:1px solid var(--ke);padding:22px 0;font-weight:300;font-size:clamp(16px,1.4vw,19px)}
+.tc li::before{content:"";width:6px;height:6px;background:var(--chu);flex:none}
+.tc li span{color:var(--phu);font-size:14px;margin-left:auto}
+
+/* 9 hỏi đáp */
+.hd-trai a{display:inline-block;margin-top:18px;font-size:13.5px;border-bottom:1px solid;padding-bottom:2px}
+details{border-top:1px solid var(--ke)}
+details:last-child{border-bottom:1px solid var(--ke)}
+summary{list-style:none;cursor:pointer;padding:22px 0;font-size:16px;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:1.2px solid;border-bottom:1.2px solid;transform:rotate(45deg) translateY(-3px);transition:transform .25s;flex:none;margin-top:6px}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{padding:0 0 22px;color:#3b3a36;max-width:56ch}
+
+/* liên hệ */
+form{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+form label{display:flex;flex-direction:column;font-size:12.5px;color:var(--phu);border-bottom:1px solid var(--ke);padding:14px 0 4px}
+form label.ca{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;color:var(--chu);background:transparent;border:0;padding:6px 0;min-height:38px;width:100%;font-weight:300}
+textarea{resize:vertical;min-height:52px}
+input:focus,select:focus,textarea:focus{outline:none}
+form label:focus-within{border-color:var(--chu)}
+form .gui{grid-column:1/-1;margin-top:24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+form small{color:var(--phu);font-size:12.5px}
+.tb{grid-column:1/-1;display:none;margin-top:12px;font-size:14px}
+.so-lon{font-size:clamp(24px,2.4vw,34px);margin:8px 0 18px}
+
+/* 10 chân trang */
+footer{background:var(--be);padding:clamp(56px,7vw,96px) var(--le) 28px}
+footer .cau{font-size:clamp(28px,3.4vw,50px);line-height:1.2}
+.ft{display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px;margin-top:clamp(60px,8vw,120px)}
+.dau-xuong{width:clamp(110px,11vw,170px);color:var(--reu)}
+.o-vien{display:grid;grid-template-columns:repeat(3,clamp(130px,11vw,170px));gap:10px}
+.o-vien a{aspect-ratio:1/1.12;border:1px solid #8f8a7d;border-radius:8px;display:grid;place-items:center;text-align:center;font-size:14px;padding:10px;transition:background .25s}
+.o-vien a:hover{background:var(--nen)}
+.duoi{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:18px;border-top:1px solid #cbc6b8;font-size:12.5px;color:#55524b}
+.duoi nav{display:flex;gap:22px}
+
+.day{display:none}
+
+@media (max-width:980px){
+  .menu,.phai .so{display:none}
+  .phai{margin-left:auto}
+  .hai,.hang-o{grid-template-columns:1fr}
+  .luoi{grid-template-columns:repeat(2,1fr)}
+  .tc{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr}
+  .the-ds{overflow-x:auto;scroll-snap-type:x mandatory;align-items:center}
+  .the{scroll-snap-align:start}
+}
+@media (max-width:640px){
+  .phai .nut:not(.zalo){display:none}
+  .hero{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;background:var(--nen)}
+  .hero>img{position:relative;order:2;height:56vh;min-height:340px}
+  .hero h1{order:1;padding-bottom:22px}
+  .o3{position:relative;order:3;left:0;bottom:0;padding:12px var(--le) 0;grid-template-columns:repeat(3,1fr);gap:8px}
+  .o3 a{font-size:13px;padding:12px;aspect-ratio:1;font-weight:400;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--ke)}
+  .o3 a:nth-child(n){background:var(--be2);color:var(--chu)}
+  .chay{min-height:0;padding:72px 0 64px}
+  .chay p{padding:0 var(--le)}
+  .nganh{height:auto}
+  .nganh>img{position:relative;height:280px}
+  .the-ds{position:relative;flex-direction:column;padding:16px var(--le) 8px;background:var(--be);gap:10px}
+  .the,.the.dang{flex:none;width:100%;height:auto;background:var(--nen);color:var(--chu);justify-content:flex-start;align-items:stretch;backdrop-filter:none}
+  .the .mo{display:flex}
+  .the h3{font-size:22px;white-space:normal}
+  .mo p{margin-bottom:14px}
+  form{grid-template-columns:1fr}
+  .o-vien{grid-template-columns:repeat(3,1fr)}
+  footer{padding-bottom:100px}
+  .day{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--nen);border-top:1px solid var(--ke)}
+  .day .nut{flex:1;height:48px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hang.trai,.hang.phai{animation:none}
+  .the,.sp img,.o3 a{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Bản dựng thử của FwdLab · chưa phải website chính thức · ảnh minh hoạ Unsplash</div>
+
+<header>
+  <div class="thanh">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 30 30" fill="#1d1d1b" aria-hidden="true"><path d="M7 9h16l1.5 18h-19z"/><path d="M11 9a4 4 0 0 1 8 0" fill="none" stroke="#1d1d1b" stroke-width="2"/></svg>
+      <span>[Tên công ty]<br>Bao bì thực phẩm</span>
+    </a>
+    <nav class="menu" aria-label="Mục chính">
+      <a href="#san-pham">Sản phẩm</a><a href="#nganh">Theo ngành hàng</a><a href="#xuong">Về xưởng</a><a href="#hoi-dap">Hỏi đáp</a><a href="#lien-he">Liên hệ</a>
+    </nav>
+    <div class="phai">
+      <span class="so">Zalo [09xx xxx xxx]</span>
+      <a class="nut zalo" href="#lien-he">Nhắn Zalo</a>
+      <a class="nut" href="#lien-he">Nhận báo giá</a>
+    </div>
+  </div>
+  <div class="bao"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4.2M8 10.8v.6"/></svg>Nhận đơn in bao bì Tết đến hết [ngày __/__] · đơn đặt sau ngày này giao sau Tết</div>
+</header>
+
+<main>
+<!-- 2 hero -->
+<section class="hero">
+  <img src="anh/1695245503558-5cdb37f49092-2400.jpg" alt="Túi giấy kraft đáy đứng trên mặt bàn sáng">
+  <h1 class="mong">Bao bì in logo riêng. Làm cho hàng thực phẩm Việt.</h1>
+  <nav class="o3" aria-label="Theo ngành hàng">
+    <a href="#nganh">Cà phê và trà</a>
+    <a href="#nganh">Bánh và đặc sản</a>
+    <a href="#nganh">Hạt và đồ khô</a>
+  </nav>
+</section>
+
+<!-- 3 chữ chạy -->
+<section class="chay">
+  <img class="vat" src="anh/1790861286814-0fcb8ed0a4c9-800.jpg" alt="">
+  <div class="hang trai mong" aria-hidden="true">
+    <span>In logo riêng</span><span>Mẫu thử trước</span><span>Hoá đơn VAT</span><span>Giao toàn quốc</span>
+    <span>In logo riêng</span><span>Mẫu thử trước</span><span>Hoá đơn VAT</span><span>Giao toàn quốc</span>
+  </div>
+  <div class="hang phai mong" aria-hidden="true">
+    <span>Túi kraft</span><span>Túi zip</span><span>Hộp giấy</span><span>Túi giữ mùi</span><span>Túi hút chân không</span>
+    <span>Túi kraft</span><span>Túi zip</span><span>Hộp giấy</span><span>Túi giữ mùi</span><span>Túi hút chân không</span>
+  </div>
+  <p>Túi đẹp giúp món hàng lên kệ, lên sàn thương mại điện tử dễ hơn. Xưởng làm cùng anh chị từ mẫu thử đến lô hàng đầu tiên.</p>
+  <a class="nut nut-nho" href="#san-pham">Xem sản phẩm</a>
+</section>
+
+<!-- 4 ngành hàng -->
+<section class="nganh" id="nganh">
+  <img loading="lazy" src="anh/1652862730730-26712af6bcac-2400.jpg" alt="Bàn đồ ăn đựng trong hộp giấy kraft">
+  <div class="the-ds">
+    <article class="the dang" tabindex="0">
+      <h3>Cà phê và trà</h3>
+      <div class="mo"><p>Túi zip đáy đứng có van thoát khí, giữ mùi rang lâu. In logo, in thông tin xuất xứ, hạn dùng ngay trên túi.</p><a href="#lien-he">Hỏi giá túi cà phê <span>→</span></a></div>
+    </article>
+    <article class="the" tabindex="0">
+      <h3>Bánh và đặc sản</h3>
+      <div class="mo"><p>Hộp giấy, túi giấy mang đi, hộp quà biếu Tết. Bế theo khuôn riêng cho từng loại bánh.</p><a href="#lien-he">Hỏi giá hộp bánh <span>→</span></a></div>
+    </article>
+    <article class="the" tabindex="0">
+      <h3>Hạt và đồ khô</h3>
+      <div class="mo"><p>Túi kraft có cửa sổ, túi hút chân không. Chống ẩm cho hạt điều, mắc ca, nông sản sấy.</p><a href="#lien-he">Hỏi giá túi hạt <span>→</span></a></div>
+    </article>
+  </div>
+</section>
+
+<!-- 5 cam kết -->
+<section class="phan" id="xuong">
+  <div class="hai">
+    <h2 class="mong">Làm kỹ từng lô,<br>báo giá rõ từng đơn</h2>
+    <div class="ben">
+      <p>Mỗi lô in đều có bản duyệt trước khi chạy máy. Anh chị xem, sửa, ưng rồi xưởng mới in.</p>
+      <a class="nut nut-nho" href="#lien-he">Liên hệ xưởng</a>
+    </div>
+  </div>
+  <div class="hang-o"><h3>Xưởng làm gì</h3><p>In túi, hộp đựng thực phẩm có logo riêng cho cửa hàng, quán, cơ sở chế biến và đại lý. [Địa chỉ xưởng: ___]</p></div>
+  <div class="hang-o"><h3>Làm việc thế nào</h3><p>Báo giá theo số lượng, gửi mẫu thử, ký hợp đồng, xuất hoá đơn VAT. Trao đổi qua Zalo, không phải đi lại.</p></div>
+</section>
+
+<!-- 6 sản phẩm -->
+<section class="phan" id="san-pham" style="padding-top:0">
+  <div class="sp-dau"><h2>Sản phẩm</h2><a href="#lien-he">Hỏi giá cả danh mục</a></div>
+  <div class="luoi">
+    <a class="sp" href="#lien-he"><div class="anh"><img loading="lazy" src="anh/1695245503558-5cdb37f49092-700.jpg" alt="Túi kraft đáy đứng"></div><h3>Túi kraft đáy đứng có zip</h3><p>Từ [___]đ <small>/ cái</small></p></a>
+    <a class="sp" href="#lien-he"><div class="anh"><img loading="lazy" src="anh/1562051036-e0eea191d42f-700.jpg" alt="Túi giữ mùi đựng cà phê"></div><h3>Túi giữ mùi cà phê có van</h3><p>Từ [___]đ <small>/ cái</small></p></a>
+    <a class="sp" href="#lien-he"><div class="anh"><img loading="lazy" src="anh/1575833948662-cc99178abbb8-700.jpg" alt="Hộp giấy kraft"></div><h3>Hộp giấy đựng đồ ăn</h3><p>Từ [___]đ <small>/ cái</small></p></a>
+    <a class="sp" href="#lien-he"><div class="anh"><img loading="lazy" src="anh/1712402832925-d41c446883d3-700.jpg" alt="Túi đáy bằng 8 cạnh"></div><h3>Túi đáy bằng 8 cạnh</h3><p>Từ [___]đ <small>/ cái</small></p></a>
+    <a class="sp" href="#lien-he"><div class="anh"><img loading="lazy" src="anh/1790861286814-0fcb8ed0a4c9-700.jpg" alt="Túi kraft phẳng"></div><h3>Túi kraft phẳng hàn miệng</h3><p>Từ [___]đ <small>/ cái</small></p></a>
+    <a class="sp" href="#lien-he"><div class="anh"><img loading="lazy" style="object-position:62% 50%" src="anh/1648587456176-4969b0124b12-900.jpg" alt="Bộ hộp giấy, ly giấy, thìa gỗ mang đi"></div><h3>Bộ hộp, ly giấy mang đi</h3><p>Từ [___]đ <small>/ cái</small></p></a>
+    <a class="sp" href="#lien-he"><div class="anh"><img loading="lazy" src="anh/1602071444081-9b94844dbf88-700.jpg" alt="Giấy kraft gói hàng"></div><h3>Giấy kraft gói hàng</h3><p>Từ [___]đ <small>/ tờ</small></p></a>
+    <a class="sp" href="#lien-he"><div class="anh"><img loading="lazy" src="anh/1671225142630-6fd7deff0def-700.jpg" alt="Bao lớn đựng cà phê hạt"></div><h3>Bao lớn cho đại lý</h3><p>Từ [___]đ <small>/ cái</small></p></a>
+  </div>
+</section>
+
+<!-- 7 khối rêu -->
+<section class="reu">
+  <p class="nho">Thiết kế theo yêu cầu</p>
+  <h2 class="mong">Chưa có logo, chưa biết in gì? Gửi ý tưởng qua Zalo, xưởng phác bản in để anh chị duyệt.</h2>
+  <a class="hang trai mong" href="#lien-he" aria-label="Nhắn Zalo hỏi thử">
+    <span>Chưa rõ làm được gì? Nhắn Zalo hỏi thử.</span><span>Chưa rõ làm được gì? Nhắn Zalo hỏi thử.</span>
+    <span>Chưa rõ làm được gì? Nhắn Zalo hỏi thử.</span><span>Chưa rõ làm được gì? Nhắn Zalo hỏi thử.</span>
+  </a>
+</section>
+
+<!-- 8 tiêu chuẩn -->
+<section class="phan">
+  <div class="hai">
+    <h2 class="mong">Giấy tờ và tiêu chuẩn</h2>
+    <div class="ben"><p>Phòng mua hàng cần gì để duyệt nhà cung cấp, xưởng gửi kèm ngay khi báo giá.</p></div>
+  </div>
+  <ul class="tc">
+    <li>Chứng nhận cơ sở đủ điều kiện an toàn thực phẩm <span>[số ___]</span></li>
+    <li>Phiếu kiểm nghiệm vật liệu bao bì <span>[___]</span></li>
+    <li>Hoá đơn VAT cho mọi đơn hàng</li>
+    <li>Hợp đồng mua bán</li>
+    <li>Giấy phép đăng ký kinh doanh <span>[MST ___]</span></li>
+    <li>Mẫu lưu từng lô hàng <span>[nếu có]</span></li>
+  </ul>
+</section>
+
+<!-- 9 hỏi đáp -->
+<section class="phan" id="hoi-dap" style="padding-top:0">
+  <div class="hai">
+    <div class="hd-trai"><h2 class="mong">Anh chị hay hỏi</h2><a href="#lien-he">Hỏi thêm qua Zalo</a></div>
+    <div>
+      <details><summary>Đặt ít nhất bao nhiêu túi?</summary><p>[Túi trơn từ ___ cái. Túi in logo từ ___ cái.]</p></details>
+      <details><summary>Bao lâu thì có hàng?</summary><p>[Mẫu thử ___ ngày. Hàng in ___ ngày sau khi duyệt bản in.]</p></details>
+      <details><summary>Chưa có logo, xưởng thiết kế giúp được không?</summary><p>[Có. Xưởng phác bản in theo ý tưởng anh chị gửi, phí ___.]</p></details>
+      <details><summary>Có giao hàng đi tỉnh không?</summary><p>[Giao toàn quốc qua ___, phí tính theo khối lượng.]</p></details>
+      <details><summary>Đặt hàng thế nào?</summary><p>Nhắn Zalo kích thước, số lượng, ảnh sản phẩm đựng bên trong. Xưởng gửi báo giá và mẫu thử.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- liên hệ -->
+<section class="phan" id="lien-he" style="padding-top:0">
+  <div class="hai" style="border-top:1px solid var(--ke);padding-top:clamp(56px,7vw,96px)">
+    <div>
+      <h2 class="mong">Nhận báo giá</h2>
+      <p class="so-lon mong">Zalo [09xx xxx xxx]</p>
+      <a class="nut zalo" href="#lien-he">Nhắn Zalo</a>
+    </div>
+    <form onsubmit="event.preventDefault();this.querySelector('.tb').style.display='block'">
+      <label>Họ tên<input autocomplete="name" required></label>
+      <label>Số điện thoại / Zalo<input type="tel" autocomplete="tel" required></label>
+      <label>Loại bao bì<select><option>Túi kraft đáy đứng có zip</option><option>Túi giữ mùi cà phê</option><option>Hộp giấy đựng đồ ăn</option><option>Túi đáy bằng 8 cạnh</option><option>Bộ hộp, ly giấy mang đi</option><option>Chưa rõ, cần tư vấn</option></select></label>
+      <label>Số lượng<input inputmode="numeric" placeholder="VD: 2.000 túi"></label>
+      <label class="ca">Đựng sản phẩm gì<textarea placeholder="VD: hạt điều 500g, in logo 2 màu"></textarea></label>
+      <div class="gui"><button class="nut" type="submit">Gửi yêu cầu</button><small>Xưởng gọi lại trong giờ làm việc.</small></div>
+      <p class="tb" role="status">Đây là bản demo. Trên web thật, yêu cầu này báo ngay về Zalo phòng kinh doanh.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- 10 chân trang -->
+<footer>
+  <p class="cau mong">In logo riêng cho hàng thực phẩm Việt.</p>
+  <div class="ft">
+    <svg class="dau-xuong" viewBox="0 0 120 140" fill="currentColor" aria-hidden="true"><path d="M20 38h80l8 98H12z"/><path d="M40 38c0-28 40-28 40 0" fill="none" stroke="currentColor" stroke-width="12"/></svg>
+    <nav class="o-vien" aria-label="Theo ngành hàng"><a href="#nganh">Cà phê và trà</a><a href="#nganh">Bánh và đặc sản</a><a href="#nganh">Hạt và đồ khô</a></nav>
+  </div>
+  <div class="duoi"><span>[Tên công ty] 2026 · [Địa chỉ xưởng] · MST [___]</span><nav><a href="#lien-he">Liên hệ</a><a href="#lien-he">Zalo [09xx xxx xxx]</a><span>Bản demo do FwdLab dựng</span></nav></div>
+</footer>
+
+<div class="day">
+  <a class="nut" href="#lien-he">Gọi điện</a>
+  <a class="nut zalo" href="#lien-he">Nhắn Zalo</a>
+</div>
+
+<script>
+// Thẻ ngành hàng: bấm để mở trên màn cảm ứng (rê chuột đã mở bằng CSS)
+document.querySelectorAll('.the').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.the').forEach(x => x.classList.toggle('dang', x === t));
+}));
+</script>
+</body>
+</html>

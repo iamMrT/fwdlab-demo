@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website lớp dạy học · bản dựng thử FwdLab</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Bản dựng thử: giáo viên, lịch khai giảng, đăng ký học thử.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Website lớp dạy học · FwdLab">
+<meta property="og:description" content="Bản dựng thử: giáo viên, lịch khai giảng, đăng ký học thử.">
+<meta property="og:url" content="https://iammrt.github.io/fwdlab-demo/lop-day-hoc/">
+<meta property="og:image" content="https://iammrt.github.io/fwdlab-demo/lop-day-hoc/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='30' fill='%23ff6a1a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<!--
+Bám sát The Quaker School at Horsham (Awwwards Honorable Mention 15/09/2026, quakerschool.org), từng phần theo thứ tự:
+ 1 đầu trang trong suốt trên ảnh, nút trắng bo tròn · 2 hero ảnh tràn, chữ có chân rất lớn góc trái dưới, kẻ ngang + "kéo xuống"
+ 3 chữ khổng lồ "Everyday" + 4 ảnh trôi, nút xem · câu dẫn giữa trang · 4 mảng vàng bo góc trên: nhãn nhỏ, tiêu đề, ảnh trái + chữ phải + ảnh nhỏ
+ 5 ảnh lớn · 6 bốn cột ghi chú có vạch dọc · 7 mảng xanh "Upcoming events" thẻ trượt ngang · 8 chữ khổng lồ "Pathways" + 3 thẻ màu
+ 9 mảng hồng đất: ảnh trái + danh sách kẻ dòng · 10 "Is this the right fit?" chữ + ảnh · 11 ba cột lợi ích · 12 ảnh tràn + thẻ tím · 13 chân trang xanh dương, chữ tên cực lớn
+Nền #f9f9f0, chữ #1a1a1a, vàng #ffdc7e, xanh lá #d6deb9, hồng đất #de8a74, tím #bd9fc3, xanh dương #2c5c94.
+Font: Season Mix → Source Serif 4 (đủ dấu), Season Sans → Be Vietnam Pro.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nen:#f9f9f0; --chu:#1a1a1a; --phu:#57564f; --ke:#d9d8cc;
+  --vang:#ffdc7e; --la:#d6deb9; --dat:#de8a74; --tim:#bd9fc3; --xanh:#2c5c94; --zalo:#0068ff;
+  --le:clamp(16px,4.2vw,64px); --serif:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--nen);color:var(--chu);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.s{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-height:1.08}
+.nho{font-size:13.5px;font-weight:600;font-family:var(--serif)}
+.vien{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 18px;border-radius:100px;background:var(--chu);color:var(--nen);font-size:14px;font-weight:500;white-space:nowrap;transition:opacity .2s}
+.vien::after{content:"›";font-size:18px;line-height:1;margin-top:-2px}
+.vien:hover{opacity:.82}
+.vien.trang{background:#fff;color:var(--chu)}
+.vien.zalo{background:var(--zalo);color:#fff}
+
+.demo{background:var(--chu);color:#ecebe2;font-size:12px;text-align:center;padding:5px 16px}
+
+/* 1 đầu trang */
+header{position:fixed;left:0;right:0;top:var(--dai,26px);z-index:30;display:flex;align-items:center;gap:24px;padding:18px var(--le);color:#fff;transition:background .3s,color .3s,top .3s}
+header.cuon{background:var(--nen);color:var(--chu);top:0;border-bottom:1px solid var(--ke)}
+.logo{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.1;letter-spacing:-.01em}
+.logo small{display:block;font-family:"Be Vietnam Pro";font-weight:400;font-size:11.5px;letter-spacing:0;opacity:.8}
+header nav{display:flex;gap:30px;margin-left:auto;font-family:var(--serif);font-weight:600;font-size:16.5px}
+header nav a:hover{opacity:.7}
+header .so{font-size:14px;opacity:.9}
+header .vien{background:#fff;color:var(--chu)}
+header.cuon .vien{background:var(--chu);color:var(--nen)}
+
+/* 2 hero */
+.hero{position:relative;height:calc(100svh - var(--dai,26px));min-height:600px;max-height:1000px;color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.08) 55%,rgba(0,0,0,.55))}
+.hero .trong{position:absolute;left:var(--le);right:var(--le);bottom:28px;z-index:2}
+.hero h1{font-size:clamp(64px,13.2vw,210px);font-weight:300;line-height:.95;letter-spacing:-.035em}
+.hero .duoi{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.6);margin-top:22px;padding-top:14px;font-size:13.5px}
+
+/* 3 chữ khổng lồ + ảnh trôi */
+.moi{padding:clamp(60px,6vw,100px) 0 clamp(60px,7vw,110px);text-align:center;overflow:hidden}
+.kv{position:relative;padding:clamp(120px,13vw,200px) 0}
+.moi .chu-to{font-family:var(--serif);font-weight:400;font-size:clamp(90px,21vw,330px);letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.troi{position:absolute;overflow:hidden;will-change:transform}
+.troi img{width:100%;height:100%;object-fit:cover}
+.troi.a{width:clamp(80px,9vw,140px);aspect-ratio:1.15;left:13%;top:4%}
+.troi.b{width:clamp(70px,8vw,120px);aspect-ratio:.8;right:16%;top:22%}
+.troi.c{width:clamp(70px,8vw,120px);aspect-ratio:1;left:24%;bottom:2%}
+.troi.giua{width:clamp(180px,25vw,380px);aspect-ratio:1.6;left:50%;top:50%;margin-left:calc(clamp(180px,25vw,380px) / -2);transform-origin:center;translate:0 -50%}
+.troi.giua .vien{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.moi .dan{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.5vw,38px);line-height:1.3;max-width:34ch;margin:clamp(20px,3vw,50px) auto 0;padding:0 var(--le);letter-spacing:-.01em}
+
+/* mảng màu bo góc trên */
+.mang{border-radius:clamp(22px,2.8vw,40px) clamp(22px,2.8vw,40px) 0 0;padding:clamp(40px,4.5vw,64px) var(--le) clamp(60px,7vw,110px)}
+.mang h2{font-size:clamp(38px,4.6vw,66px);max-width:17ch;margin-top:12px}
+.vang{background:var(--vang)}
+.gv-luoi{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,70px);margin-top:clamp(50px,6vw,90px);align-items:start}
+.gv-luoi>img{width:100%;aspect-ratio:1/1.08;object-fit:cover}
+.gv-phai{display:flex;flex-direction:column;min-height:100%}
+.gv-phai .dam{font-family:var(--serif);font-weight:600;font-size:clamp(17px,1.4vw,20px);line-height:1.35;max-width:30ch}
+.gv-phai p{margin-top:18px;max-width:46ch;font-size:15.5px}
+.gv-phai .anh-nho{width:clamp(110px,11vw,170px);aspect-ratio:.82;object-fit:cover;margin-top:auto;align-self:flex-end}
+.gv-the{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:22px;font-size:14.5px;border-top:1px solid rgba(26,26,26,.25);padding-top:16px;max-width:46ch}
+.gv-the dt{font-weight:600}
+.gv-the dd{color:#3a3830}
+
+/* 5 ảnh lớn */
+.anh-lon{padding:clamp(60px,7vw,110px) var(--le) 0}
+.anh-lon img{width:100%;max-width:1060px;margin:0 auto;aspect-ratio:16/9;object-fit:cover}
+
+/* 6 bốn cột */
+.cot4{padding:clamp(60px,7vw,100px) var(--le) clamp(70px,8vw,120px)}
+.cot4 h2{font-size:clamp(34px,4vw,58px);margin-bottom:clamp(30px,4vw,56px)}
+.cot4 .hang{display:grid;grid-template-columns:repeat(4,1fr)}
+.cot4 .hang div{padding:4px 22px 4px 0;margin-right:22px;border-right:1px solid var(--ke)}
+.cot4 .hang div:last-child{border-right:0}
+.cot4 h3{font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.3}
+.cot4 p{font-size:14.5px;color:var(--phu);margin-top:8px}
+
+/* 7 lịch khai giảng */
+.la{background:var(--la)}
+.lich-dau{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.lich-dau h2{margin-top:0}
+.mui{display:flex;gap:8px}
+.mui button{width:46px;height:46px;border-radius:50%;border:1px solid var(--chu);font-size:18px;transition:background .2s}
+.mui button:hover{background:var(--chu);color:var(--nen)}
+.lich{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(260px,27vw,360px);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(30px,4vw,50px);padding-bottom:10px;scrollbar-width:none}
+.lich::-webkit-scrollbar{display:none}
+.lich article{scroll-snap-align:start;border-top:1px solid rgba(26,26,26,.3);padding-top:16px}
+.lich img{width:100%;aspect-ratio:1.25;object-fit:cover}
+.lich .ngay{font-family:var(--serif);font-size:15px;font-weight:600;margin-top:16px}
+.lich h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,1.9vw,27px);line-height:1.2;margin-top:4px;letter-spacing:-.01em}
+.lich p{font-size:14.5px;color:#3d4130;margin-top:8px}
+.lich a{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;border-bottom:1px solid;padding-bottom:1px}
+
+/* 8 các lớp */
+.lop{padding:clamp(80px,9vw,140px) var(--le) clamp(70px,8vw,120px)}
+.lop .chu-to{font-family:var(--serif);font-weight:400;font-size:clamp(76px,15vw,230px);letter-spacing:-.045em;line-height:1;text-align:center}
+.the3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(20px,3vw,40px)}
+.the3 a{border-radius:16px;padding:22px 22px 22px;display:flex;flex-direction:column;transition:transform .35s}
+.the3 a:hover{transform:translateY(-4px)}
+.the3 a:nth-child(1){background:var(--vang)}
+.the3 a:nth-child(2){background:var(--la)}
+.the3 a:nth-child(3){background:var(--dat)}
+.the3 .tren{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.the3 h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.3vw,34px);line-height:1.08;letter-spacing:-.015em}
+.the3 .vien{height:30px;font-size:12.5px;padding:0 12px 0 14px;flex:none}
+.the3 p{font-size:14.5px;margin:22px 0 20px;max-width:34ch}
+.the3 img{margin-top:auto;width:100%;aspect-ratio:1.45;object-fit:cover;border-radius:6px}
+
+/* 9 mảng hồng đất */
+.dat{background:var(--dat)}
+.dat-luoi{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,70px);margin-top:clamp(40px,5vw,70px);align-items:start}
+.dat-luoi img{width:100%;aspect-ratio:1.15;object-fit:cover}
+.dat-luoi>div>p{font-size:15.5px;max-width:46ch;margin-bottom:18px}
+.ds-ke{list-style:none;counter-reset:b}
+.ds-ke li{border-top:1px solid rgba(26,26,26,.35);padding:15px 0 15px 40px;position:relative;font-size:15.5px;counter-increment:b}
+.ds-ke li:last-child{border-bottom:1px solid rgba(26,26,26,.35)}
+.ds-ke li::before{content:counter(b,decimal-leading-zero);position:absolute;left:0;top:15px;font-family:var(--serif);font-weight:600;font-size:14px}
+
+/* 10 có hợp không */
+.hop{padding:clamp(80px,9vw,140px) var(--le) clamp(40px,5vw,70px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,90px);align-items:start}
+.hop h2{font-size:clamp(34px,4.2vw,60px);margin:12px 0 26px;max-width:18ch}
+.hop p{font-size:15.5px;max-width:48ch;margin-bottom:16px;color:#33322c}
+.hop img{width:100%;aspect-ratio:.9;object-fit:cover;margin-top:clamp(0px,6vw,90px)}
+
+/* 11 ba lợi ích */
+.loi{padding:clamp(30px,4vw,60px) var(--le) clamp(80px,9vw,130px)}
+.loi h2{font-size:clamp(30px,3.4vw,48px);border-bottom:1px solid var(--ke);padding-bottom:22px}
+.loi .hang{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px}
+.loi .hang div{padding-right:28px;margin-right:28px;border-right:1px solid var(--ke)}
+.loi .hang div:last-child{border-right:0}
+.loi h3{font-family:var(--serif);font-weight:600;font-size:18px}
+.loi p{font-size:14.5px;color:var(--phu);margin-top:8px}
+
+/* 12 ảnh tràn + thẻ tím */
+.moi-hoc{position:relative;padding:clamp(60px,7vw,110px) var(--le)}
+.moi-hoc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.the-tim{position:relative;background:var(--tim);max-width:980px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);padding:clamp(26px,3vw,40px)}
+.the-tim h2{font-size:clamp(34px,4vw,56px)}
+.the-tim .trai p{font-size:15.5px;margin-top:16px;max-width:34ch}
+.the-tim .so-lon{font-family:var(--serif);font-size:clamp(22px,2vw,28px);margin:22px 0 14px}
+form{display:grid;gap:10px;align-content:start}
+form label{display:flex;flex-direction:column;font-size:12.5px;font-weight:600;gap:4px}
+input,select{font:inherit;font-size:16px;height:46px;border:0;border-bottom:1px solid rgba(26,26,26,.5);background:rgba(255,255,255,.35);padding:0 12px;color:var(--chu);width:100%;border-radius:4px 4px 0 0}
+input:focus,select:focus{outline:none;background:rgba(255,255,255,.7);border-color:var(--chu)}
+form .vien{justify-self:start;margin-top:8px;height:44px}
+form small{font-size:12.5px;color:#3a3340}
+.tb{display:none;font-size:14px;background:rgba(255,255,255,.5);padding:10px 12px;border-radius:4px}
+
+/* 13 chân trang */
+footer{background:var(--xanh);color:#eef1f6;padding:clamp(40px,5vw,64px) var(--le) 0;overflow:hidden}
+.ft-tren{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:22px;font-size:14px}
+.ft-tren .gp{display:flex;gap:10px;flex-wrap:wrap}
+.ft-tren .gp span{border:1px solid rgba(255,255,255,.55);padding:6px 12px;font-size:12.5px}
+.ft-giua{display:grid;grid-template-columns:1.2fr repeat(3,.6fr);gap:24px;padding:36px 0 20px;font-size:14px}
+.ft-giua h3{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.3;max-width:20ch}
+.ft-giua p{margin-top:10px;opacity:.85}
+.ft-giua b{display:block;font-size:12.5px;font-weight:500;opacity:.65;margin-bottom:10px}
+.ft-giua a{display:block;margin:5px 0}
+.ten-lon{font-family:var(--serif);font-weight:600;font-size:clamp(70px,17vw,270px);letter-spacing:-.04em;line-height:.8;text-align:right;margin-top:10px;white-space:nowrap}
+.ft-duoi{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;opacity:.8;padding:16px 0 22px}
+
+.day{display:none}
+
+@media (max-width:1000px){
+  header nav{display:none}
+  header .so{margin-left:auto}
+  .gv-luoi,.dat-luoi,.hop,.the-tim{grid-template-columns:1fr}
+  .cot4 .hang{grid-template-columns:1fr 1fr;gap:24px 0}
+  .cot4 .hang div:nth-child(2){border-right:0}
+  .the3{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}
+  .loi .hang{grid-template-columns:1fr;gap:20px}
+  .loi .hang div{border-right:0;margin-right:0;padding-right:0;border-bottom:1px solid var(--ke);padding-bottom:18px}
+  .ft-giua{grid-template-columns:1fr 1fr}
+  .ft-giua>div:first-child{grid-column:1/-1}
+  .hop img{margin-top:0;aspect-ratio:1.3}
+}
+@media (max-width:640px){
+  header{padding:12px 16px;gap:12px}
+  header .so{display:none}
+  header .vien{margin-left:auto;height:34px;font-size:13px;padding:0 12px 0 14px}
+  .logo{font-size:17px}
+  .hero{height:78svh;min-height:520px}
+  .hero h1{font-size:clamp(54px,17vw,80px)}
+  .hero .duoi span:first-child{display:none}
+  .moi .chu-to{font-size:clamp(72px,25vw,110px)}
+  .troi.a{left:4%;top:7%}.troi.b{right:4%;top:14%}.troi.c{left:8%;bottom:16%}
+  .troi.giua{width:150px;margin-left:-75px}
+  .kv{padding:110px 0}
+  .cot4 .hang{grid-template-columns:1fr}
+  .cot4 .hang div{border-right:0;margin-right:0;border-bottom:1px solid var(--ke);padding-bottom:16px}
+  .lich{grid-auto-columns:78%}
+  .ft-giua{grid-template-columns:1fr}
+  footer{padding-bottom:84px}
+  .day{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--nen);border-top:1px solid var(--ke)}
+  .day a{flex:1;height:48px;display:grid;place-items:center;border-radius:100px;font-weight:600;font-size:15px;background:var(--chu);color:var(--nen)}
+  .day a.zalo{background:var(--zalo);color:#fff}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .troi{transform:none!important}
+  header,.the3 a,.vien{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Bản dựng thử của FwdLab · chưa phải website chính thức · ảnh minh hoạ Unsplash</div>
+
+<!-- 1 đầu trang -->
+<header id="dau">
+  <a class="logo" href="#">[Tên trung tâm]<small>Lớp học [Thầy / Cô ___]</small></a>
+  <nav aria-label="Mục chính"><a href="#giao-vien">Giáo viên</a><a href="#lich">Lịch khai giảng</a><a href="#lop">Các lớp</a><a href="#hoc-thu">Học thử</a></nav>
+  <span class="so">Zalo [09xx xxx xxx]</span>
+  <a class="vien" href="#hoc-thu">Đăng ký học thử</a>
+</header>
+
+<main>
+<!-- 2 hero -->
+<section class="hero">
+  <img src="anh/1511629091441-ee46146481b6-2400.jpg" alt="Thầy giáo giảng bài trên bảng xanh">
+  <div class="trong">
+    <h1 class="s">Kèm sát từng em</h1>
+    <div class="duoi"><span>↓ Kéo xuống để xem</span><span>Zalo [09xx xxx xxx]</span></div>
+  </div>
+</section>
+
+<!-- 3 chữ khổng lồ + câu dẫn -->
+<section class="moi" id="troi">
+  <div class="kv">
+  <div class="troi a" data-v=".18"><img loading="lazy" src="anh/1544776193-352d25ca82cd-400.jpg" alt="Cô giáo kèm học sinh làm bài"></div>
+  <div class="troi b" data-v="-.14"><img loading="lazy" src="anh/1680658538811-3baf94dcf7dc-400.jpg" alt="Học sinh làm bài"></div>
+  <div class="troi c" data-v=".1"><img loading="lazy" src="anh/1623287073501-8c849217c2fd-400.jpg" alt="Học sinh tiểu học viết bài"></div>
+  <p class="chu-to" aria-hidden="true">Mỗi buổi</p>
+  <div class="troi giua" data-v="-.06"><img loading="lazy" src="anh/1770096679844-57ca92c2b64b-800.jpg" alt="Cô giáo cùng học sinh trong lớp"><a class="vien trang" href="#mot-buoi">Xem một buổi học</a></div>
+  </div>
+  <p class="dan">Ở [Tên trung tâm], thầy cô biết tên từng em, biết em yếu chỗ nào, và kèm tới khi em tự làm được bài.</p>
+</section>
+
+<!-- 4 mảng vàng: giáo viên -->
+<section class="mang vang" id="giao-vien">
+  <p class="nho">Người đứng lớp</p>
+  <h2 class="s">[Thầy / Cô Tên Giáo Viên], [__] năm dạy [môn ___]</h2>
+  <div class="gv-luoi">
+    <img loading="lazy" src="anh/1660128356943-e1f893a56a89-1100.jpg" alt="Giáo viên hướng dẫn học sinh trong lớp" style="object-position:40% 50%">
+    <div class="gv-phai">
+      <p class="dam">Mỗi lớp có một giáo viên chính, dạy từ buổi đầu đến hết khoá. Phụ huynh biết rõ ai đang dạy con mình.</p>
+      <p>[Vài câu giáo viên tự giới thiệu: tốt nghiệp trường nào, từng dạy ở đâu, dạy theo cách nào.]</p>
+      <dl class="gv-the">
+        <dt>Bằng cấp</dt><dd>[Cử nhân / Thạc sĩ ___, Trường ___]</dd>
+        <dt>Từng dạy</dt><dd>[Trường ___, từ năm ___]</dd>
+        <dt>Học sinh</dt><dd>[Thành tích thật của học sinh, ví dụ số em đỗ vào lớp 10 năm ___]</dd>
+      </dl>
+      <img class="anh-nho" loading="lazy" src="anh/1586694681327-cc2144178860-400.jpg" alt="Học sinh chăm chú viết bài">
+    </div>
+  </div>
+</section>
+
+<!-- 5 ảnh lớn -->
+<div class="anh-lon"><img loading="lazy" src="anh/1786293424429-c181dea1d5f3-2000.jpg" alt="Cô giáo cầm sách giảng cho nhóm học sinh"></div>
+
+<!-- 6 bốn cột -->
+<section class="cot4">
+  <h2 class="s">Lớp học theo sức của từng em</h2>
+  <div class="hang">
+    <div><h3>Lớp nhỏ</h3><p>[__] học sinh một lớp, thầy cô xem được bài của từng em.</p></div>
+    <div><h3>Xếp lớp theo trình độ</h3><p>Làm bài kiểm tra ngắn trước khi vào lớp. [nếu có]</p></div>
+    <div><h3>Phụ huynh nắm tình hình</h3><p>Nhận xét gửi qua Zalo sau mỗi [tuần / tháng].</p></div>
+    <div><h3>Phụ huynh chọn lại</h3><p>[__] học sinh đã học từ năm [____].</p></div>
+  </div>
+</section>
+
+<!-- 7 mảng xanh: lịch khai giảng -->
+<section class="mang la" id="lich">
+  <div class="lich-dau">
+    <h2 class="s">Lịch khai giảng</h2>
+    <div class="mui"><button id="lui" aria-label="Lớp trước">←</button><button id="toi" aria-label="Lớp sau">→</button></div>
+  </div>
+  <div class="lich" id="lich-ds">
+    <article><img loading="lazy" src="anh/1623287072502-de478853dc0f-700.jpg" alt="Học sinh nhỏ viết bài"><p class="ngay">Khai giảng [__/__]</p><h3>[Lớp ___] · [Môn ___]</h3><p>Tối thứ [2, 4, 6] · [18:00–19:30] · còn [__] chỗ</p><a href="#hoc-thu">Đăng ký học thử</a></article>
+    <article><img loading="lazy" src="anh/1586694680938-9682c9e1f736-700.jpg" alt="Học sinh làm bài tập"><p class="ngay">Khai giảng [__/__]</p><h3>[Lớp ___] · [Môn ___]</h3><p>Chiều thứ [3, 5] · [17:00–18:30] · còn [__] chỗ</p><a href="#hoc-thu">Đăng ký học thử</a></article>
+    <article><img loading="lazy" src="anh/1625889944911-5e6e9d2d4c28-700.jpg" alt="Học sinh ngồi học tại bàn"><p class="ngay">Khai giảng [__/__]</p><h3>[Lớp ___] · [Môn ___]</h3><p>Sáng [thứ 7, chủ nhật] · [8:00–9:30] · còn [__] chỗ</p><a href="#hoc-thu">Đăng ký học thử</a></article>
+    <article><img loading="lazy" src="anh/1587323655395-b1c77a12c89a-700.jpg" alt="Cô giáo và học sinh cùng làm bài"><p class="ngay">Khai giảng [__/__]</p><h3>[Lớp ___] · [Môn ___]</h3><p>Tối thứ [3, 5, 7] · [19:30–21:00] · còn [__] chỗ</p><a href="#hoc-thu">Đăng ký học thử</a></article>
+  </div>
+</section>
+
+<!-- 8 các lớp -->
+<section class="lop" id="lop">
+  <p class="chu-to s" aria-hidden="true">Các lớp</p>
+  <div class="the3">
+    <a href="#lich"><div class="tren"><h3>Tiểu học</h3><span class="vien">Xem lịch</span></div><p>Nắm chắc kiến thức cơ bản, tập thói quen tự làm bài. [Môn: ___]</p><img loading="lazy" src="anh/1623287072519-d224cfbac5a1-700.jpg" alt="Học sinh tiểu học trong lớp"></a>
+    <a href="#lich"><div class="tren"><h3>Trung học cơ sở</h3><span class="vien">Xem lịch</span></div><p>Bám chương trình trên lớp, lấp chỗ hổng từ các năm trước. [Môn: ___]</p><img loading="lazy" src="anh/1488254491307-10ca8fa174c8-700.jpg" alt="Học sinh cầm bút làm bài"></a>
+    <a href="#lich"><div class="tren"><h3>Luyện thi vào 10</h3><span class="vien">Xem lịch</span></div><p>Ôn theo dạng đề, làm đề có chấm điểm hằng tuần. [Môn: ___]</p><img loading="lazy" src="anh/1514369118554-e20d93546b30-700.jpg" alt="Học sinh ôn thi bên bàn học"></a>
+  </div>
+</section>
+
+<!-- 9 mảng hồng đất: một buổi học -->
+<section class="mang dat" id="mot-buoi">
+  <p class="nho">Một buổi học</p>
+  <h2 class="s">Một buổi học diễn ra thế nào</h2>
+  <div class="dat-luoi">
+    <img loading="lazy" src="anh/1623287073837-5b07d79739a3-1000.jpg" alt="Cô giáo xem bài của học sinh">
+    <div>
+      <p>Mỗi buổi [90] phút. Thầy cô chia buổi học thành bốn phần:</p>
+      <ol class="ds-ke">
+        <li>Chữa bài về nhà của buổi trước</li>
+        <li>Giảng phần mới, có ví dụ trên bảng</li>
+        <li>Làm bài tại lớp, thầy cô xem bài từng em</li>
+        <li>Giao bài về nhà, ghi nhận xét gửi phụ huynh</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 10 có hợp không -->
+<section class="hop">
+  <div>
+    <p class="nho">Phụ huynh đang tìm lớp cho con?</p>
+    <h2 class="s">Có thể đây là lớp hợp với con anh chị</h2>
+    <p>Tìm được lớp hợp với con không dễ. Có em cần học chậm lại, có em cần thêm bài khó.</p>
+    <p>Anh chị cứ cho con học thử một buổi, ngồi xem thầy cô dạy, rồi hãy quyết định.</p>
+  </div>
+  <img loading="lazy" src="anh/1729095181716-67c05e26bc94-1000.jpg" alt="Các bạn học sinh ngồi cạnh nhau cười">
+</section>
+
+<!-- 11 ba lợi ích: uy tín -->
+<section class="loi">
+  <h2 class="s">Vì sao phụ huynh yên tâm</h2>
+  <div class="hang">
+    <div><h3>Có giấy phép</h3><p>Giấy phép hoạt động số [___] do [Sở / Phòng GD&amp;ĐT ___] cấp.</p></div>
+    <div><h3>Học phí rõ ràng</h3><p>[___]đ / [tháng / khoá]. Đóng tiền có biên nhận.</p></div>
+    <div><h3>Học thử trước</h3><p>Học thử [1 buổi] rồi mới đóng học phí.</p></div>
+  </div>
+</section>
+
+<!-- 12 ảnh tràn + thẻ tím: đăng ký học thử -->
+<section class="moi-hoc" id="hoc-thu">
+  <img loading="lazy" src="anh/1490424660416-359912d314b3-2200.jpg" alt="">
+  <div class="the-tim">
+    <div class="trai">
+      <h2 class="s">Cho con học thử một buổi</h2>
+      <p>Chưa cần biết hết mọi thứ. Anh chị để lại số, thầy cô gọi lại hỏi con đang học lớp mấy rồi xếp buổi học thử.</p>
+      <p class="so-lon">Zalo [09xx xxx xxx]</p>
+      <a class="vien zalo" href="#hoc-thu">Nhắn Zalo</a>
+    </div>
+    <form onsubmit="event.preventDefault();this.querySelector('.tb').style.display='block'">
+      <label>Tên phụ huynh<input autocomplete="name" required></label>
+      <label>Số điện thoại / Zalo<input type="tel" autocomplete="tel" required></label>
+      <label>Con đang học lớp<select><option>Lớp 1–5</option><option>Lớp 6–9</option><option>Ôn thi vào 10</option><option>Khác</option></select></label>
+      <label>Môn muốn học<input placeholder="VD: Toán, Tiếng Anh"></label>
+      <button class="vien" type="submit">Đăng ký học thử</button>
+      <small>Thầy cô gọi lại trong giờ làm việc.</small>
+      <p class="tb" role="status">Đây là bản demo. Trên web thật, đăng ký này báo ngay về Zalo của thầy cô.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- 13 chân trang -->
+<footer>
+  <div class="ft-tren">
+    <p>Trung tâm được cấp phép hoạt động và đặt tại [địa chỉ ___].</p>
+    <div class="gp"><span>Giấy phép số [___]</span><span>[Sở / Phòng GD&amp;ĐT ___]</span></div>
+  </div>
+  <div class="ft-giua">
+    <div><h3>Nhận lịch khai giảng mới qua Zalo</h3><p>Zalo [09xx xxx xxx] · [Địa chỉ lớp học]</p></div>
+    <div><b>Lớp học</b><a href="#lop">Các lớp</a><a href="#lich">Lịch khai giảng</a><a href="#mot-buoi">Một buổi học</a></div>
+    <div><b>Trung tâm</b><a href="#giao-vien">Giáo viên</a><a href="#hoc-thu">Học thử</a></div>
+    <div><b>Liên hệ</b><a href="#hoc-thu">Zalo</a><a href="#hoc-thu">Facebook</a><a href="#hoc-thu">Bản đồ</a></div>
+  </div>
+  <p class="ten-lon" aria-hidden="true">[Tên]</p>
+  <div class="ft-duoi"><span>© 2026 [Tên trung tâm] · [Địa chỉ]</span><span>Bản demo do FwdLab dựng</span></div>
+</footer>
+
+<div class="day">
+  <a href="#hoc-thu">Gọi điện</a>
+  <a class="zalo" href="#hoc-thu">Nhắn Zalo</a>
+</div>
+
+<script>
+// Đầu trang đổi nền khi cuộn qua ảnh lớn
+const dau=document.getElementById('dau');
+const daiDemo=()=>document.documentElement.style.setProperty('--dai',document.querySelector('.demo').offsetHeight+'px');
+daiDemo();addEventListener('resize',daiDemo);
+const doiDau=()=>dau.classList.toggle('cuon',scrollY>window.innerHeight*.6);
+addEventListener('scroll',doiDau,{passive:true});doiDau();
+
+// Ảnh trôi quanh chữ khổng lồ (tắt khi người dùng giảm chuyển động)
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const vung=document.getElementById('troi'),anh=[...vung.querySelectorAll('.troi')];
+  const chay=()=>{const r=vung.getBoundingClientRect(),d=(r.top+r.height/2-innerHeight/2);anh.forEach(a=>a.style.transform=`translateY(${(d*+a.dataset.v).toFixed(1)}px)`);};
+  addEventListener('scroll',()=>requestAnimationFrame(chay),{passive:true});chay();
+}
+
+// Mũi tên lịch khai giảng
+const ds=document.getElementById('lich-ds');
+const buoc=()=>ds.querySelector('article').offsetWidth+22;
+document.getElementById('toi').onclick=()=>ds.scrollBy({left:buoc(),behavior:'smooth'});
+document.getElementById('lui').onclick=()=>ds.scrollBy({left:-buoc(),behavior:'smooth'});
+</script>
+</body>
+</html>

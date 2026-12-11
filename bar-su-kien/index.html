@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website quán bar và sự kiện · bản dựng thử FwdLab</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Bản dựng thử: lịch sự kiện tuần, các khu trong quán, đặt bàn qua Zalo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Website quán bar và sự kiện · FwdLab">
+<meta property="og:description" content="Bản dựng thử: lịch sự kiện tuần, các khu trong quán, đặt bàn qua Zalo.">
+<meta property="og:url" content="https://iammrt.github.io/fwdlab-demo/bar-su-kien/">
+<meta property="og:image" content="https://iammrt.github.io/fwdlab-demo/bar-su-kien/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='30' fill='%23ff6a1a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<!--
+Bám bố cục The Rechabite (therechabite.com.au) — Awwwards Honorable Mention 12/11/2026, danh mục Events. Từng phần theo thứ tự:
+ 1 thanh viên thuốc giữa trang (menu · tên quán · biểu tượng) + 3 nút dính dưới khi cuộn
+ 2 hero: chữ đặc hẹp rất lớn 3 dòng, chữ "nhấp nháy như biển hiệu cũ", 2 nhãn hai bên, 3 nút ở đáy
+ 3 ảnh toàn cảnh mở ra từ khung bầu dục khi cuộn
+ 4 lịch sự kiện: tab + "xem tất cả" + thẻ sự kiện cuộn ngang + mũi tên
+ 5 dải quảng bá hồng bo góc · 6 ăn uống 2 thẻ ảnh lớn · 7 dải quảng bá tím
+ 8 các khu: mỗi khu một nền màu, tên khu 2 dòng cực lớn, ảnh cắt hình (tam giác/thoi/vòm) trôi qua chữ khi cuộn
+ 9 câu giới thiệu chữ lớn · 10 ảnh + chữ (ở đây là gallery) · 11 khối đỏ bo góc có form · 12 chân trang tên quán chữ có chân, 5 cột, dải màu
+Màu lấy từ CSS gốc: #0f0f0f, #fe2902, #ff5598, #9947b7, #007ad8; chữ tối trên nền màu #641d14 #5b0226 #2e093c #032c4b.
+Font gốc Founders Grotesk Condensed → Barlow Condensed 800 (có dấu tiếng Việt); Founders Grotesk → Be Vietnam Pro.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --den:#0f0f0f; --den2:#1a1a17; --trang:#fff; --mo:rgba(255,255,255,.62); --ke:rgba(255,255,255,.15);
+  --do:#fe2902; --do-dam:#641d14; --hong:#ff5598; --hong-dam:#5b0226; --tim:#9947b7; --tim-dam:#2e093c;
+  --xanh:#007ad8; --xanh-dam:#032c4b; --vang:#ffe71c; --zalo:#0068ff;
+  --le:clamp(16px,2.3vw,32px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--den);color:var(--trang);font-size:15px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--vang);outline-offset:3px}
+.dac{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.ky{font-weight:600;text-transform:uppercase;font-size:12.5px;letter-spacing:.04em}
+
+.demo{position:relative;z-index:60;background:var(--vang);color:var(--den);font-size:12px;text-align:center;padding:5px 16px}
+
+/* 1 thanh trên */
+.dau{position:fixed;top:44px;left:50%;transform:translateX(-50%);z-index:50;width:min(512px,calc(100% - 32px));transition:top .3s}
+.dau.dinh{top:16px}
+.vien{display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 18px;background:var(--den);border-radius:4px}
+.vien .ten{font-family:"Cormorant Garamond",serif;font-size:25px;letter-spacing:.14em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.vien .ten small{font-size:11px;letter-spacing:.2em;margin-right:6px;vertical-align:middle}
+.mo-menu{width:34px;height:34px;display:grid;place-content:center;gap:6px}
+.mo-menu i{display:block;width:32px;height:2px;background:#fff;transition:transform .3s}
+.dau.menu-mo .mo-menu i:first-child{transform:translateY(4px) rotate(45deg)}
+.dau.menu-mo .mo-menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.dau .goi{width:34px;height:34px;display:grid;place-items:center}
+.dau .goi svg{width:22px;height:22px}
+.ba{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .3s,transform .3s}
+.dau.dinh .ba{opacity:1;transform:none;pointer-events:auto}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 22px;background:var(--trang);color:var(--den);border:1.5px solid var(--den);border-radius:3px;font-family:"Be Vietnam Pro",sans-serif;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;transition:background .2s,color .2s}
+.nut:hover{background:var(--den);color:var(--trang);border-color:var(--trang)}
+.nut .mui{font-weight:400;font-size:15px;transform:translateY(-1px)}
+.nut.zalo{background:var(--zalo);color:#fff;border-color:var(--zalo)}
+.ba .nut{height:46px;padding:0 8px;font-size:12.5px}
+.trinh{display:none;background:var(--den);border-radius:4px;margin-top:2px;padding:8px 22px 20px;max-height:calc(100svh - 140px);overflow:auto}
+.dau.menu-mo .trinh{display:block}
+.trinh li{list-style:none;border-top:1px solid var(--ke);padding:14px 0;display:grid;grid-template-columns:1fr 1.3fr;gap:12px}
+.trinh li:first-child{border-top:0}
+.trinh li>a{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:24px;text-transform:uppercase;line-height:1.1}
+.trinh li div{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mo)}
+.trinh li div a:hover,.trinh li>a:hover{color:var(--vang)}
+
+/* 2 hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:150px var(--le) 120px;overflow:hidden}
+.hero h1{position:relative;z-index:2;font-size:clamp(64px,11vw,172px);line-height:1.02;text-align:center}
+.hero h1 span{display:block}
+.nhay{animation:nhay 5.5s steps(1) infinite}
+.nhay.b{animation-duration:7.3s;animation-delay:1.7s}
+.nhay.c{animation-duration:9.1s;animation-delay:3.1s}
+@keyframes nhay{0%,100%{opacity:1}90%{opacity:.18}91%{opacity:1}93%{opacity:.25}95%{opacity:1}}
+.hinh{position:absolute;z-index:1;overflow:hidden;background:var(--den2)}
+.hinh img{width:100%;height:100%;object-fit:cover}
+.tron{border-radius:50%}
+.vom{border-radius:999px 999px 0 0}
+.tamgiac{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.thoi{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.hero .h1{width:clamp(110px,11vw,170px);aspect-ratio:1;left:calc(50% - clamp(330px,37vw,560px));top:30%}
+.hero .h2{width:clamp(90px,8vw,124px);aspect-ratio:.8;right:calc(50% - clamp(300px,34vw,520px));top:24%}
+.hero .h3{width:clamp(130px,12vw,190px);aspect-ratio:1.05;right:calc(50% - clamp(320px,36vw,540px));bottom:16%}
+.hero .h4{width:clamp(100px,9vw,140px);aspect-ratio:1;left:calc(50% - clamp(300px,33vw,500px));bottom:14%}
+.hero .h1,.hero .h2,.hero .h3,.hero .h4{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.canh{position:absolute;top:50%;transform:translateY(-50%);font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;line-height:1.15;z-index:2}
+.canh.trai{left:var(--le)}
+.canh.phai{right:var(--le);text-align:right}
+.canh small{display:block;font-family:"Be Vietnam Pro",sans-serif;font-weight:500;font-size:11px;letter-spacing:.06em;color:var(--mo)}
+.hero .ba-duoi{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:min(512px,calc(100% - 32px));z-index:3}
+.hero .ba-duoi .nut{height:48px;padding:0 8px}
+
+/* 3 ảnh bầu dục */
+.bau{position:relative;height:150vh}
+.bau .dinh-khung{position:sticky;top:0;height:100vh;overflow:hidden}
+.bau img{width:100%;height:100%;object-fit:cover;clip-path:ellipse(var(--rx,34%) var(--ry,40%) at 50% 55%)}
+.bau p{position:absolute;left:var(--le);bottom:28px;font-size:13px;color:#e6e6e2;max-width:40ch;background:rgba(15,15,15,.72);padding:6px 10px;border-radius:3px}
+
+/* 4 lịch */
+.lich{padding:clamp(70px,8vw,120px) 0 clamp(60px,7vw,100px)}
+.lich-dau{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:0 var(--le);margin-bottom:22px;flex-wrap:wrap}
+h2.dac{font-size:clamp(30px,3vw,44px);line-height:1}
+.tab{display:inline-flex;margin-top:16px;background:var(--den2);border-radius:4px;padding:4px}
+.tab button{height:38px;padding:0 18px;border-radius:3px;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mo)}
+.tab button[aria-selected="true"]{background:var(--trang);color:var(--den)}
+.xem-het{font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;display:flex;gap:8px;align-items:center}
+.xem-het:hover{color:var(--vang)}
+.ray{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--le) 4px;scrollbar-width:none}
+.ray::-webkit-scrollbar{display:none}
+.ray[hidden]{display:none}
+.the{flex:0 0 clamp(270px,23.4vw,336px);scroll-snap-align:start;border:1px solid #262624;border-radius:12px;padding:16px;display:flex;flex-direction:column;background:var(--den)}
+.the .anh{position:relative;aspect-ratio:1/1.08;border-radius:4px;overflow:hidden;background:var(--den2)}
+.the .anh img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.the:hover .anh img{transform:scale(1.04)}
+.nhan{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:6px}
+.nhan span{background:var(--trang);color:var(--den);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;padding:3px 7px;border:1px solid var(--den);border-radius:2px}
+.the h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:25px;text-transform:uppercase;text-align:center;line-height:1.14;margin:18px 0 0;min-height:2.1em;display:flex;align-items:center;justify-content:center}
+.the ul{list-style:none;border-top:1px solid var(--ke);margin-top:16px;padding-top:14px;display:grid;gap:5px;font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;color:#d8d8d4;flex:1}
+.the li{display:flex;gap:9px;align-items:flex-start}
+.the li svg{width:14px;height:14px;flex:none;margin-top:3px}
+.the .nut{margin-top:22px;width:100%}
+.mui-ray{display:flex;justify-content:flex-end;gap:8px;padding:22px var(--le) 0}
+.mui-ray button{width:64px;height:40px;border:1px solid var(--trang);border-radius:3px;display:grid;place-items:center;font-size:18px}
+.mui-ray button:disabled{opacity:.35;cursor:default}
+
+/* 5, 7 dải quảng bá */
+.dai{margin:0 var(--le) clamp(70px,8vw,110px);border-radius:18px;display:grid;grid-template-columns:1fr 1.15fr auto;align-items:center;gap:clamp(20px,4vw,60px);padding:clamp(28px,3vw,44px) clamp(28px,4vw,72px);min-height:285px;position:relative}
+.dai.hong{background:var(--hong)}
+.dai.tim{background:var(--tim)}
+.dai .hinh{position:relative;width:clamp(170px,17vw,250px);aspect-ratio:1;justify-self:center;margin:-74px 0 -40px}
+.dai h2{font-size:clamp(34px,3.6vw,54px);line-height:1.06}
+.dai p{font-size:14px;margin-top:14px;max-width:46ch}
+.dai .nut{width:250px;background:transparent;color:var(--trang);border-color:var(--trang)}
+.dai .nut:hover{background:var(--trang);color:var(--den)}
+
+/* 6 ăn uống */
+.an{padding:0 var(--le) clamp(70px,8vw,110px)}
+.an h2{margin-bottom:22px}
+.hai-the{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.the-lon{position:relative;aspect-ratio:1/.95;border-radius:10px;overflow:hidden;display:grid;place-items:center;text-align:center}
+.the-lon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
+.the-lon:hover img{transform:scale(1.04);filter:brightness(.45)}
+.the-lon div{position:relative;padding:20px}
+.the-lon h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(30px,3vw,44px);text-transform:uppercase;line-height:1}
+.the-lon p{font-size:13.5px;max-width:34ch;margin:10px auto 16px;color:#eee}
+.the-lon span{font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+
+/* 8 khu */
+.khu{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px var(--le);overflow:hidden}
+.khu.xanh{background:var(--xanh);color:var(--xanh-dam)}
+.khu.hong{background:var(--hong);color:var(--hong-dam)}
+.khu.do{background:var(--do);color:var(--do-dam)}
+.khu.tim{background:var(--tim);color:var(--tim-dam)}
+.khu .tang{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(20px,1.9vw,28px);text-transform:uppercase;position:relative;z-index:1}
+.khu h2{font-size:clamp(84px,12.5vw,190px);line-height:.98;margin-top:6px;position:relative;z-index:1}
+.khu p{max-width:44ch;margin:34px auto 26px;font-size:14px;position:relative;z-index:1}
+.khu .nut{background:var(--trang);color:var(--den);border-color:var(--den);position:relative;z-index:3;min-width:200px}
+.khu .nut:hover{background:var(--den);color:var(--trang)}
+.khu .troi{position:absolute;z-index:2;left:50%;top:50%;width:clamp(220px,22vw,330px);aspect-ratio:1;margin:calc(clamp(220px,22vw,330px) / -2) 0 0 calc(clamp(220px,22vw,330px) / -2);transform:translateY(var(--y,0px));will-change:transform;pointer-events:none}
+.khu .troi.vom{aspect-ratio:.82}
+.khu:nth-child(odd) .troi{left:calc(50% + min(30vw,440px))}
+.khu:nth-child(even) .troi{left:calc(50% - min(30vw,440px))}
+.khu .troi{overflow:hidden;background:rgba(0,0,0,.2)}
+.khu .troi img{width:100%;height:100%;object-fit:cover}
+
+/* 9 giới thiệu */
+.gt{padding:clamp(90px,10vw,150px) var(--le);text-align:center}
+.gt .ky{color:var(--mo)}
+.gt h2{font-size:clamp(46px,6.4vw,100px);line-height:1.08;max-width:15ch;margin:16px auto 34px}
+
+/* 10 gallery */
+.anh-dem{padding:0 var(--le) clamp(70px,8vw,110px);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.luoi-anh{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(120px,12vw,190px);gap:8px}
+.luoi-anh img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.luoi-anh img:nth-child(1){grid-row:span 2}
+.luoi-anh img:nth-child(5){grid-column:span 2}
+.anh-dem h2{font-size:clamp(40px,4.6vw,72px);line-height:1.04}
+.anh-dem p{color:#d8d8d4;max-width:40ch;margin:16px 0 26px}
+
+/* 11 đặt bàn */
+.dat{margin:0 var(--le) clamp(70px,8vw,110px);background:var(--do);border-radius:18px;padding:clamp(28px,3.4vw,52px);display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(20px,4vw,60px);align-items:center;color:var(--den)}
+.dat h2{font-size:clamp(34px,3.6vw,54px);line-height:.95}
+.dat .so{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(22px,2vw,28px);margin:8px 0 22px;text-transform:uppercase}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+form label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+form .ca{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--den);background:var(--trang);border:1.5px solid var(--den);border-radius:3px;height:46px;padding:0 12px;width:100%}
+textarea{height:70px;padding:10px 12px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--den);outline-offset:1px}
+.gui{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.gui .nut{border-color:var(--den)}
+.gui .nut:not(.zalo){background:var(--den);color:var(--trang)}
+.gui .nut:not(.zalo):hover{background:var(--trang);color:var(--den)}
+.tb{grid-column:1/-1;display:none;font-size:14px;font-weight:500;background:var(--trang);padding:10px 12px;border-radius:3px}
+.dat .hinh{position:relative;width:100%;max-width:330px;aspect-ratio:.82;justify-self:center}
+
+/* 12 chân trang */
+footer{padding:clamp(40px,5vw,70px) var(--le) 0;border-top:1px solid var(--ke)}
+.chu-ten{font-family:"Cormorant Garamond",serif;font-weight:500;text-transform:uppercase;font-size:clamp(54px,10.4vw,170px);line-height:1;letter-spacing:.02em;text-align:center;white-space:nowrap}
+.gach{width:120px;height:4px;background:var(--trang);margin:18px auto 0}
+.cot{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:28px;margin-top:clamp(40px,5vw,70px);font-size:13.5px}
+.cot h4{font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+.cot a,.cot span{display:block;color:#cfcfca;margin-bottom:6px}
+.cot a:hover{color:var(--vang)}
+.giay{margin-top:34px;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:#a9a9a4;max-width:70ch}
+.cuoi{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px;padding:18px 0;border-top:1px solid var(--ke);font-size:12px;color:#a9a9a4}
+.cau-vong{display:grid;grid-template-columns:repeat(7,1fr);height:8px}
+.cau-vong i:nth-child(1){background:var(--do)}.cau-vong i:nth-child(2){background:#ff6f00}.cau-vong i:nth-child(3){background:var(--vang)}
+.cau-vong i:nth-child(4){background:var(--hong)}.cau-vong i:nth-child(5){background:var(--tim)}.cau-vong i:nth-child(6){background:var(--xanh)}.cau-vong i:nth-child(7){background:#00ddb9}
+
+.day{display:none}
+
+@media (max-width:1100px){
+  .hero .h1,.hero .h4{left:var(--le)}
+  .hero .h2,.hero .h3{right:var(--le)}
+  .canh{top:auto;bottom:86px;transform:none}
+}
+@media (max-width:900px){
+  .dai{grid-template-columns:auto 1fr;padding-top:34px}
+  .dai .hinh{grid-row:span 2;margin:0;width:150px}
+  .dai .nut{width:auto;justify-self:start}
+  .anh-dem,.dat{grid-template-columns:1fr}
+  .dat .hinh{display:none}
+  .cot{grid-template-columns:1fr 1fr}
+  .cot>div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .dau{top:38px}
+  .vien{height:46px;padding:0 12px}
+  .vien .ten{font-size:19px;letter-spacing:.1em}
+  .vien .ten small{display:none}
+  .dau .ba{display:none}
+  .hero{min-height:0;flex-direction:column;padding:118px var(--le) 26px}
+  .hero h1{font-size:clamp(50px,15.5vw,96px);order:2}
+  .hinh-hero{order:1;display:flex;justify-content:center;gap:10px;margin-bottom:24px}
+  .hero .hinh{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:22vw!important;max-width:96px}
+  .canh{position:static;transform:none;order:3;font-size:17px;text-align:center!important;margin-top:20px}
+  .canh.trai{margin-top:26px}
+  .canh.phai{margin-top:10px}
+  .hero .ba-duoi{position:static;transform:none;order:4;width:100%;margin-top:24px}
+  .hero .ba-duoi .nut{font-size:11.5px;padding:0 4px;letter-spacing:.02em}
+  .bau{height:auto}
+  .bau .dinh-khung{position:relative;height:62vh;min-height:340px}
+  .bau img{clip-path:none}
+  .the{flex-basis:80vw}
+  .mui-ray{display:none}
+  .dai{grid-template-columns:1fr;text-align:left;padding:26px 22px 28px}
+  .dai .hinh{grid-row:auto;width:120px;justify-self:start}
+  .dai .nut{width:100%}
+  .hai-the{grid-template-columns:1fr}
+  .the-lon{aspect-ratio:1/.8}
+  .khu{min-height:0;padding:56px var(--le) 64px}
+  .khu .troi{position:relative;left:auto!important;top:auto;margin:0 0 22px;transform:none;width:58vw;max-width:240px}
+  .khu h2{font-size:clamp(58px,19vw,110px)}
+  .luoi-anh{grid-auto-rows:28vw}
+  form{grid-template-columns:1fr}
+  .gui .nut{flex:1}
+  .chu-ten{font-size:12.5vw;white-space:normal}
+  footer{padding-bottom:84px}
+  .day{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--den);border-top:1px solid var(--ke)}
+  .day .nut{flex:1;height:48px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .nhay{animation:none}
+  .bau{height:auto}
+  .bau .dinh-khung{position:relative}
+  .bau img{clip-path:none}
+  .khu .troi{transform:none!important}
+  .hero .hinh,.the .anh img,.the-lon img,.dau,.ba{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Bản dựng thử của FwdLab · chưa phải website chính thức · ảnh minh hoạ Unsplash</div>
+
+<!-- 1 thanh trên -->
+<header class="dau" id="dau">
+  <div class="vien">
+    <button class="mo-menu" aria-label="Mở menu" aria-expanded="false" aria-controls="trinh"><i></i><i></i></button>
+    <a class="ten" href="#"><small>Bar</small>[Tên quán]</a>
+    <a class="goi" href="#dat-ban" aria-label="Đặt bàn qua Zalo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M12 2.5 21.5 20h-19z"/><circle cx="12" cy="14" r="2.6"/><path d="M12 8.6v1.6"/></svg></a>
+  </div>
+  <div class="ba">
+    <a class="nut" href="#lich">Lịch tuần này</a>
+    <a class="nut" href="#khu">Không gian</a>
+    <a class="nut" href="#dat-ban">Đặt bàn</a>
+  </div>
+  <ul class="trinh" id="trinh">
+    <li><a href="#lich">Lịch</a><div><a href="#lich">Tuần này</a><a href="#lich">Tối nào cũng có</a></div></li>
+    <li><a href="#khu">Không gian</a><div><a href="#khu">Sân thượng</a><a href="#khu-san">Sàn chính</a><a href="#khu-quay">Quầy cocktail</a><a href="#khu-phong">Phòng riêng</a></div></li>
+    <li><a href="#an-uong">Đồ uống</a><div><a href="#an-uong">Menu cocktail</a><a href="#an-uong">Rượu và bia</a></div></li>
+    <li><a href="#tiec">Đặt tiệc</a><div><a href="#tiec">Tất niên, sinh nhật</a><a href="#tiec">Bao trọn tầng</a></div></li>
+    <li><a href="#dat-ban">Liên hệ</a><div><span>Zalo [09xx xxx xxx]</span><span>[Địa chỉ quán]</span></div></li>
+  </ul>
+</header>
+
+<main>
+<!-- 2 hero -->
+<section class="hero">
+  <div class="hinh-hero">
+    <div class="hinh tron h1"><img src="anh/1768357515167-b32285450188-500.jpg" alt="Ca sĩ hát trên sân khấu nhỏ"></div>
+    <div class="hinh vom h2"><img src="anh/1768943913426-d83863a0b51e-500.jpg" style="object-position:28% 50%" alt="Nữ DJ chơi nhạc dưới đèn xanh"></div>
+    <div class="hinh tamgiac h3"><img src="anh/1696627958251-775068a8ddbc-600.jpg" alt="Hai cô gái cười bên bàn rượu"></div>
+    <div class="hinh thoi h4"><img src="anh/1500217052183-bc01eee1a74e-500.jpg" alt="Ly cocktail trên bàn gỗ"></div>
+  </div>
+  <h1 class="dac"><span>Tối <span class="nhay" style="display:inline">n</span>ay</span><span>Rủ nh<span class="nhay b" style="display:inline">a</span>u tới</span><span>[Tên q<span class="nhay c" style="display:inline">u</span>án]</span></h1>
+  <p class="canh trai"><small>Mở cửa</small>[19:00 – 02:00]</p>
+  <p class="canh phai"><small>Đặt bàn qua Zalo</small>[09xx xxx xxx]</p>
+  <nav class="ba-duoi" aria-label="Lối tắt">
+    <a class="nut" href="#lich">Lịch tuần này</a>
+    <a class="nut" href="#khu">Không gian</a>
+    <a class="nut" href="#dat-ban">Đặt bàn</a>
+  </nav>
+</section>
+
+<!-- 3 ảnh toàn cảnh mở khung bầu dục -->
+<section class="bau" id="bau">
+  <div class="dinh-khung">
+    <img loading="lazy" src="anh/1589394857527-07c9c14fc87f-2400.jpg" alt="Thành phố về đêm nhìn từ trên cao">
+    <p>[Địa chỉ quán] · cách [mốc dễ tìm] [__] phút đi bộ</p>
+  </div>
+</section>
+
+<!-- 4 lịch -->
+<section class="lich" id="lich">
+  <div class="lich-dau">
+    <div>
+      <h2 class="dac">Lịch tuần này</h2>
+      <div class="tab" role="tablist">
+        <button role="tab" aria-selected="true" aria-controls="ray-tuan" id="t1">Tuần này</button>
+        <button role="tab" aria-selected="false" aria-controls="ray-thuong" id="t2">Tối nào cũng có</button>
+      </div>
+    </div>
+    <a class="xem-het" href="#dat-ban"><span class="mui">↳</span> Xem cả tháng</a>
+  </div>
+
+  <div class="ray" id="ray-tuan" role="tabpanel" aria-labelledby="t1">
+    <article class="the">
+      <div class="anh"><img loading="lazy" src="anh/1695771079402-dfac9a60203f-700.jpg" alt="DJ chơi nhạc trước đám đông"><div class="nhan"><span>House</span><span>Sàn chính</span></div></div>
+      <h3>Đêm House</h3>
+      <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="5" r="2.8"/><path d="M2.5 14.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/></svg>[DJ resident] · [DJ khách mời]</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="11" rx="1"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>Thứ Sáu 11/12</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.5V8l2.4 1.6"/></svg>[22:00]</li></ul>
+      <a class="nut" href="#dat-ban"><span class="mui">↳</span> Giữ bàn</a>
+    </article>
+    <article class="the">
+      <div class="anh"><img loading="lazy" src="anh/1766650577263-cb851cae4b01-700.jpg" alt="Nhóm bạn trẻ nhảy dưới đèn đỏ"><div class="nhan"><span>Hip-hop</span><span>Sàn chính</span></div></div>
+      <h3>Hip-hop tối thứ Bảy</h3>
+      <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="5" r="2.8"/><path d="M2.5 14.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/></svg>[DJ ___] · [MC ___]</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="11" rx="1"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>Thứ Bảy 12/12</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.5V8l2.4 1.6"/></svg>[22:00]</li></ul>
+      <a class="nut" href="#dat-ban"><span class="mui">↳</span> Giữ bàn</a>
+    </article>
+    <article class="the">
+      <div class="anh"><img loading="lazy" src="anh/1663512670691-6865be9bae0c-700.jpg" alt="Ca sĩ nam hát mộc"><div class="nhan"><span>Acoustic</span><span>Sân thượng</span></div></div>
+      <h3>Hát mộc trên sân thượng</h3>
+      <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="5" r="2.8"/><path d="M2.5 14.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/></svg>[Ca sĩ ___] · [Guitar ___]</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="11" rx="1"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>Chủ Nhật 13/12</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.5V8l2.4 1.6"/></svg>[20:30]</li></ul>
+      <a class="nut" href="#dat-ban"><span class="mui">↳</span> Giữ bàn</a>
+    </article>
+    <article class="the">
+      <div class="anh"><img loading="lazy" src="anh/1560297035-0ed84c4175f6-700.jpg" style="object-position:60% 50%" alt="Nữ ca sĩ hát dưới đèn hồng"><div class="nhan"><span>R&amp;B</span><span>Quầy cocktail</span></div></div>
+      <h3>Ladies night</h3>
+      <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="5" r="2.8"/><path d="M2.5 14.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/></svg>[Host ___] · [DJ ___]</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="11" rx="1"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>Thứ Tư 16/12</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.5V8l2.4 1.6"/></svg>[21:00]</li></ul>
+      <a class="nut" href="#dat-ban"><span class="mui">↳</span> Giữ bàn</a>
+    </article>
+    <article class="the">
+      <div class="anh"><img loading="lazy" src="anh/1766650552263-3b0d2ee5f01e-700.jpg" alt="Hai chàng trai cười dưới đèn đỏ"><div class="nhan"><span>Disco</span><span>Quầy cocktail</span></div></div>
+      <h3>Đĩa than tối thứ Năm</h3>
+      <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="5" r="2.8"/><path d="M2.5 14.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/></svg>[DJ ___]</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="11" rx="1"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>Thứ Năm 17/12</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.5V8l2.4 1.6"/></svg>[21:00]</li></ul>
+      <a class="nut" href="#dat-ban"><span class="mui">↳</span> Giữ bàn</a>
+    </article>
+  </div>
+
+  <div class="ray" id="ray-thuong" role="tabpanel" aria-labelledby="t2" hidden>
+    <article class="the">
+      <div class="anh"><img loading="lazy" src="anh/1777791375006-2384a0d27c23-700.jpg" alt="Bartender pha cocktail"><div class="nhan"><span>Đồ uống</span><span>Quầy cocktail</span></div></div>
+      <h3>Giờ vàng đầu tối</h3>
+      <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.5V8l2.4 1.6"/></svg>[19:00 – 21:00] mỗi tối</li><li>[Ưu đãi: ___]</li></ul>
+      <a class="nut" href="#dat-ban"><span class="mui">↳</span> Giữ bàn</a>
+    </article>
+    <article class="the">
+      <div class="anh"><img loading="lazy" src="anh/1783882509948-2f8cd8722a22-700.jpg" alt="Bàn DJ trên sân thượng lúc hoàng hôn"><div class="nhan"><span>Nhạc</span><span>Sân thượng</span></div></div>
+      <h3>Nhạc nền sân thượng</h3>
+      <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="5" r="2.8"/><path d="M2.5 14.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/></svg>[DJ resident]</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.5V8l2.4 1.6"/></svg>Từ [20:00]</li></ul>
+      <a class="nut" href="#dat-ban"><span class="mui">↳</span> Giữ bàn</a>
+    </article>
+    <article class="the">
+      <div class="anh"><img loading="lazy" src="anh/1731596153338-dd52df3e63c1-700.jpg" alt="Nhóm bạn nhảy trong phòng riêng"><div class="nhan"><span>Sinh nhật</span><span>Phòng riêng</span></div></div>
+      <h3>Bàn sinh nhật</h3>
+      <ul><li>Nhắn trước để quán chuẩn bị bánh, bóng bay</li><li>[Phí: ___]</li></ul>
+      <a class="nut" href="#dat-ban"><span class="mui">↳</span> Hỏi Zalo</a>
+    </article>
+  </div>
+
+  <div class="mui-ray"><button type="button" id="lui" aria-label="Lùi">↵</button><button type="button" id="toi" aria-label="Tới">↳</button></div>
+</section>
+
+<!-- 5 dải hồng -->
+<section class="dai hong">
+  <div class="hinh tron"><img loading="lazy" src="anh/1708449530105-ea7d453a6f89-600.jpg" alt="Pháo que trong bữa tiệc"></div>
+  <div>
+    <h2 class="dac">Đêm 31/12: giữ bàn đón năm mới</h2>
+    <p>[Chương trình đêm giao thừa: line-up, giờ đếm ngược, giá gói bàn]. Bàn đặt trước giữ đến [__:__].</p>
+  </div>
+  <a class="nut" href="#dat-ban"><span class="mui">↳</span> Xem chương trình</a>
+</section>
+
+<!-- 6 đồ uống -->
+<section class="an" id="an-uong">
+  <h2 class="dac">Đồ uống</h2>
+  <div class="hai-the">
+    <a class="the-lon" href="#dat-ban"><img loading="lazy" src="anh/1470337458703-46ad1756a187-1200.jpg" alt="Rót cocktail vào ly đá viên lớn"><div><h3>Cocktail</h3><p>[__] món pha theo mùa và vài món quen. [Có món ít cồn, không cồn: ___]</p><span>↳ Xem menu</span></div></a>
+    <a class="the-lon" href="#dat-ban"><img loading="lazy" src="anh/1572116469696-31de0f17cc34-1200.jpg" alt="Quầy bar với dãy đèn treo"><div><h3>Rượu và bia</h3><p>Rượu theo chai cho bàn đông người, bia lon và bia tươi. [Giá chai từ ___]</p><span>↳ Xem bảng giá</span></div></a>
+  </div>
+</section>
+
+<!-- 7 dải tím -->
+<section class="dai tim" id="tiec">
+  <div class="hinh vom"><img loading="lazy" src="anh/1742890187030-1fbe30b2b298-600.jpg" alt="Đồng nghiệp nâng ly trong buổi tiệc"></div>
+  <div>
+    <h2 class="dac">Cuối năm rồi, công ty đặt tiệc chưa?</h2>
+    <p>Tất niên, sinh nhật, ra mắt sản phẩm. Bao một khu hoặc cả tầng. [Âm thanh, đèn, MC: ___ · nhận từ __ khách]</p>
+  </div>
+  <a class="nut" href="#dat-ban"><span class="mui">↳</span> Hỏi lịch trống</a>
+</section>
+
+<!-- 8 các khu -->
+<div id="khu">
+<section class="khu xanh">
+  <div class="troi tamgiac"><img loading="lazy" src="anh/1573047330199-9a915400744f-800.jpg" alt="Bàn sân thượng nhìn ra thành phố về đêm"></div>
+  <p class="tang">Tầng [__] · Sân thượng</p>
+  <h2 class="dac">Sân<br>thượng</h2>
+  <p>Ngồi ngoài trời, nhìn xuống phố. Hợp hẹn hò và nhóm nhỏ ngồi nói chuyện. [__ bàn]</p>
+  <a class="nut" href="#dat-ban"><span class="mui">↳</span> Đặt bàn ở đây</a>
+</section>
+<section class="khu hong" id="khu-san">
+  <div class="troi vom"><img loading="lazy" src="anh/1764510377343-e5b12385791b-800.jpg" alt="Sàn nhảy đông người dưới đèn sân khấu"></div>
+  <p class="tang">Tầng [__] · Sàn nhảy</p>
+  <h2 class="dac">Sàn<br>chính</h2>
+  <p>Chỗ DJ chơi các tối cuối tuần. [Bàn đứng sát sàn, sofa phía sau · sức chứa ___]</p>
+  <a class="nut" href="#dat-ban"><span class="mui">↳</span> Đặt bàn ở đây</a>
+</section>
+<section class="khu do" id="khu-quay">
+  <div class="troi thoi"><img loading="lazy" src="anh/1785632944232-2857a948dd8f-800.jpg" style="object-position:50% 60%" alt="Bartender đứng sau quầy"></div>
+  <p class="tang">Tầng [__] · Quầy bar</p>
+  <h2 class="dac">Quầy<br>cocktail</h2>
+  <p>Ngồi ghế quầy xem pha chế, hỏi bartender món hợp khẩu vị. Đi một mình cũng không lạc lõng.</p>
+  <a class="nut" href="#dat-ban"><span class="mui">↳</span> Đặt bàn ở đây</a>
+</section>
+<section class="khu tim" id="khu-phong">
+  <div class="troi tron"><img loading="lazy" src="anh/1781955781178-6ea29c66e860-800.jpg" alt="Phòng riêng ánh nến tối"></div>
+  <p class="tang">Tầng [__] · Phòng riêng</p>
+  <h2 class="dac">Phòng<br>riêng</h2>
+  <p>Cửa đóng, nhạc tự chọn. Cho sinh nhật và tiệc công ty. [__ – __ khách · phí phòng ___]</p>
+  <a class="nut" href="#dat-ban"><span class="mui">↳</span> Hỏi phòng trống</a>
+</section>
+</div>
+
+<!-- 9 giới thiệu -->
+<section class="gt">
+  <p class="ky">Về quán</p>
+  <h2 class="dac">Chỗ quen sau chín giờ tối của dân [thành phố].</h2>
+  <a class="nut" href="#dat-ban"><span class="mui">↳</span> Câu chuyện của quán</a>
+</section>
+
+<!-- 10 ảnh mấy đêm gần đây -->
+<section class="anh-dem" id="anh">
+  <div class="luoi-anh">
+    <img loading="lazy" src="anh/1783869085350-8e801ec86fcf-700.jpg" alt="Bạn trẻ trong phòng đèn đỏ">
+    <img loading="lazy" src="anh/1578736641330-3155e606cd40-600.jpg" alt="Đèn laser xanh trên sàn nhảy">
+    <img loading="lazy" src="anh/1545128485-c400e7702796-600.jpg" alt="Đám đông dưới đèn đỏ">
+    <img loading="lazy" src="anh/1618167117202-ec92175ff847-600.jpg" alt="Phố về đêm nhìn từ trên cao">
+    <img loading="lazy" src="anh/1708449530105-ea7d453a6f89-900.jpg" alt="Pháo que trong bữa tiệc">
+  </div>
+  <div>
+    <p class="ky" style="color:var(--mo)">Ảnh mấy đêm gần đây</p>
+    <h2 class="dac" style="margin-top:12px">Tối qua ở quán trông thế này</h2>
+    <p>Ảnh chụp ở quán sau mỗi đêm có sự kiện, cập nhật [trên Facebook / Instagram của quán].</p>
+    <a class="nut" href="#dat-ban"><span class="mui">↳</span> Xem thêm ảnh</a>
+  </div>
+</section>
+
+<!-- 11 đặt bàn -->
+<section class="dat" id="dat-ban">
+  <div>
+    <h2 class="dac">Đặt bàn tối nay</h2>
+    <p class="so">Zalo [09xx xxx xxx]</p>
+    <form onsubmit="event.preventDefault();this.querySelector('.tb').style.display='block'">
+      <label>Họ tên<input autocomplete="name" required></label>
+      <label>Số điện thoại / Zalo<input type="tel" autocomplete="tel" required></label>
+      <label>Ngày<input type="date"></label>
+      <label>Số người<input inputmode="numeric" placeholder="VD: 6"></label>
+      <label class="ca">Muốn ngồi khu nào<select><option>Sân thượng</option><option>Sàn chính</option><option>Quầy cocktail</option><option>Phòng riêng</option><option>Quán xếp giúp</option></select></label>
+      <div class="gui"><button class="nut" type="submit"><span class="mui">↳</span> Gửi yêu cầu</button><a class="nut zalo" href="#dat-ban">Nhắn Zalo</a></div>
+      <p class="tb" role="status">Đây là bản demo. Trên web thật, yêu cầu này báo ngay về Zalo của quán.</p>
+    </form>
+  </div>
+  <div class="hinh tamgiac"><img loading="lazy" src="anh/1777791375006-2384a0d27c23-700.jpg" alt="Bartender pha đồ uống"></div>
+</section>
+</main>
+
+<!-- 12 chân trang -->
+<footer>
+  <p class="chu-ten">[Tên quán]</p>
+  <div class="gach"></div>
+  <div class="cot">
+    <div><h4>Liên hệ</h4><span>Zalo [09xx xxx xxx]</span><span>[Địa chỉ quán]</span><span>Mở cửa [19:00 – 02:00]</span></div>
+    <div><h4>Lịch</h4><a href="#lich">Tuần này</a><a href="#lich">Tối nào cũng có</a><a href="#tiec">Đặt tiệc</a></div>
+    <div><h4>Không gian</h4><a href="#khu">Sân thượng</a><a href="#khu-san">Sàn chính</a><a href="#khu-quay">Quầy cocktail</a><a href="#khu-phong">Phòng riêng</a></div>
+    <div><h4>Đồ uống</h4><a href="#an-uong">Cocktail</a><a href="#an-uong">Rượu và bia</a></div>
+    <div><h4>Về quán</h4><a href="#anh">Ảnh</a><a href="#dat-ban">Đặt bàn</a></div>
+  </div>
+  <p class="giay">[Tên hộ kinh doanh / công ty] · [Giấy phép kinh doanh số ___] · Không phục vụ đồ uống có cồn cho người dưới 18 tuổi</p>
+  <div class="cuoi"><span>[Tên quán] 2026</span><span>Bản demo do FwdLab dựng</span></div>
+</footer>
+<div class="cau-vong" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="day">
+  <a class="nut" href="#dat-ban">Gọi điện</a>
+  <a class="nut zalo" href="#dat-ban">Nhắn Zalo</a>
+</div>
+
+<script>
+const dau = document.getElementById('dau');
+const nutMenu = dau.querySelector('.mo-menu');
+nutMenu.addEventListener('click', () => {
+  const mo = dau.classList.toggle('menu-mo');
+  nutMenu.setAttribute('aria-expanded', mo);
+});
+dau.querySelectorAll('.trinh a').forEach(a => a.addEventListener('click', () => { dau.classList.remove('menu-mo'); nutMenu.setAttribute('aria-expanded', false); }));
+
+// Tab lịch
+const tabs = document.querySelectorAll('[role=tab]');
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  capNhatMui();
+}));
+const rayDangMo = () => document.querySelector('.ray:not([hidden])');
+const lui = document.getElementById('lui'), toi = document.getElementById('toi');
+function capNhatMui(){ const r = rayDangMo(); lui.disabled = r.scrollLeft < 8; toi.disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 8; }
+document.querySelectorAll('.ray').forEach(r => r.addEventListener('scroll', capNhatMui, {passive:true}));
+lui.addEventListener('click', () => rayDangMo().scrollBy({left:-rayDangMo().clientWidth * .8, behavior:'smooth'}));
+toi.addEventListener('click', () => rayDangMo().scrollBy({left:rayDangMo().clientWidth * .8, behavior:'smooth'}));
+capNhatMui();
+
+const giamDong = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dt = matchMedia('(max-width:640px)');
+const bau = document.querySelector('#bau img');
+const troi = [...document.querySelectorAll('.khu .troi')];
+const heroAnh = [...document.querySelectorAll('.hero .hinh')];
+function cuon(){
+  const y = scrollY, h = innerHeight;
+  dau.classList.toggle('dinh', y > h * .6 && !dt.matches);
+  if (giamDong || dt.matches) return;
+  // khung bầu dục mở rộng khi cuộn qua
+  const b = bau.closest('.bau').getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, (h - b.top) / (b.height)));
+  bau.style.setProperty('--rx', (34 + p * 60) + '%');
+  bau.style.setProperty('--ry', (40 + p * 55) + '%');
+  // ảnh cắt hình trôi qua tên khu
+  troi.forEach(t => {
+    const r = t.parentElement.getBoundingClientRect();
+    const q = (h - r.top) / (h + r.height);            // 0 → 1 khi khu đi qua màn hình
+    t.style.setProperty('--y', ((0.5 - q) * r.height * 1.1) + 'px');
+  });
+}
+addEventListener('scroll', cuon, {passive:true}); addEventListener('resize', cuon); cuon();
+
+// ảnh quanh chữ hero nghiêng theo con trỏ
+if (!giamDong) addEventListener('pointermove', e => {
+  if (dt.matches || scrollY > innerHeight) return;
+  const dx = e.clientX / innerWidth - .5, dy = e.clientY / innerHeight - .5;
+  heroAnh.forEach((a, i) => { const k = (i % 2 ? -1 : 1) * (14 + i * 6); a.style.transform = `translate(${dx * k}px, ${dy * k}px) rotate(${dx * (i % 2 ? -6 : 6)}deg)`; });
+});
+</script>
+</body>
+</html>

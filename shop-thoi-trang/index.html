@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website shop thời trang · bản dựng thử FwdLab</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Bản dựng thử: lookbook, chọn size, giỏ hàng, đặt qua Zalo hoặc COD.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Website shop thời trang · FwdLab">
+<meta property="og:description" content="Bản dựng thử: lookbook, chọn size, giỏ hàng, đặt qua Zalo hoặc COD.">
+<meta property="og:url" content="https://iammrt.github.io/fwdlab-demo/shop-thoi-trang/">
+<meta property="og:image" content="https://iammrt.github.io/fwdlab-demo/shop-thoi-trang/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='30' fill='%23ff6a1a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<!--
+Bám bố cục Almada Label (almadalabel.com — Awwwards Honorable Mention 22/10/2026, danh mục Fashion), theo đúng thứ tự trang chủ,
+cộng trang danh mục và trang sản phẩm của chính site đó cho phần mua hàng:
+ 1 dải thông báo trắng chữ nhỏ · 2 đầu trang: menu trái, chữ thương hiệu serif giãn chữ ở giữa, Tìm/Bảng size/Giỏ bên phải
+ 3 hero chia đôi 2 ảnh tràn, tên bộ sưu tập serif nghiêng + "Xem ngay" gạch chân
+ 4 hai ảnh đứng có khung trắng, chú thích nhỏ gạch chân ở dưới
+ 5 danh sách sản phẩm (trang Knitwear): tên + giá cùng hàng, dòng phụ xám, tab lọc, chọn 3/4 cột
+ 6 ảnh tràn khung, tiêu đề nghiêng góc phải dưới (khối "The Gift Edit")
+ 7 trang sản phẩm: ảnh trái, phải là đường dẫn, tên nghiêng, giá, màu, size + "Bảng size ›", nút đen, mục gập
+ 8 một ảnh đứng có khung + chú thích · 9 chân trang: đăng ký nhận tin nghiêng, cột liên kết, chữ thương hiệu khổng lồ
+Giỏ hàng và bảng size mở dạng ngăn kéo bên phải như Almada (cartMode: drawer).
+Font gốc Henry (serif) + Untitled Sans → Cormorant Garamond + Be Vietnam Pro (đủ dấu tiếng Việt).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--nen:#fff;--chu:#17140f;--phu:#8a8780;--ke:#e4e2de;--xam:#efeeeb;--zalo:#0068ff;--le:32px;
+  --serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--nen);color:var(--chu);font-size:13px;line-height:1.55;font-weight:400;font-variant-numeric:lining-nums}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--chu);outline-offset:3px}
+.ng{font-family:var(--serif);font-style:italic;font-weight:400}
+.gach{display:inline-block;border-bottom:1px solid currentColor;padding-bottom:2px;line-height:1.3}
+.gach:hover{opacity:.65}
+
+.demo{background:var(--chu);color:#e8e5de;font-size:11.5px;text-align:center;padding:5px 16px}
+.bao{font-size:11.5px;text-align:center;padding:5px 16px;border-bottom:1px solid var(--ke)}
+
+/* 2 đầu trang */
+header{position:sticky;top:0;z-index:30;background:var(--nen)}
+.thanh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:66px;padding:0 var(--le)}
+.thanh nav{display:flex;gap:30px;font-size:13px}
+.thanh nav a:hover,.phai button:hover{opacity:.6}
+.logo{font-family:var(--serif);font-size:25px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;padding-left:.2em}
+.phai{display:flex;justify-content:flex-end;align-items:center;gap:30px;font-size:13px}
+.phai .so{color:var(--chu)}
+
+/* 3 hero chia đôi */
+.hero{display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - 66px - 24px - 27px);min-height:560px;max-height:980px}
+.hero a{position:relative;overflow:hidden;color:#fff;display:block}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .chu{position:absolute;left:var(--le);top:54%}
+.hero h2{font-size:25px;line-height:1.2;margin-bottom:12px;text-shadow:0 0 18px rgba(0,0,0,.25)}
+.hero .gach{font-size:12.5px}
+
+/* 4 hai ảnh khung */
+.doi{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1200px;margin:0 auto;padding:120px var(--le) 110px}
+.doi a,.mot a{display:flex;flex-direction:column;align-items:center;gap:16px;font-size:12.5px}
+.doi .anh,.mot .anh{width:100%;aspect-ratio:588/784;overflow:hidden;background:var(--xam)}
+.doi img,.mot img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.doi a:hover img,.mot a:hover img{transform:scale(1.03)}
+
+/* 5 danh sách sản phẩm */
+.ds{padding:20px var(--le) 110px}
+.ds h2{font-size:22px;margin-bottom:62px}
+.loc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:12.5px;margin-bottom:18px;gap:20px}
+.loc .tab{display:flex;gap:26px}
+.loc .tab button[aria-pressed=true],.cot button[aria-pressed=true]{border-bottom:1px solid;padding-bottom:2px}
+.cot{display:flex;gap:16px;justify-content:flex-end;color:var(--chu)}
+.cot span{margin-right:6px}
+.luoi{display:grid;grid-template-columns:repeat(4,1fr);gap:56px 24px}
+.luoi.c3{grid-template-columns:repeat(3,1fr)}
+.sp{display:block;text-align:left;width:100%;align-self:start}
+.sp .anh{aspect-ratio:3/4;background:var(--xam);overflow:hidden}
+.sp img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.sp:hover img{opacity:.88}
+.sp .dong{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:13px}
+.sp .dong span:last-child{white-space:nowrap}
+.sp small{display:block;color:var(--phu);font-size:12.5px;margin-top:4px}
+.sp[hidden]{display:none}
+
+/* 6 ảnh tràn */
+.tran{position:relative;height:min(100svh,900px);min-height:520px;overflow:hidden}
+.tran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.tran::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,rgba(23,20,15,.42))}
+.tran .chu{position:absolute;right:var(--le);bottom:44px;text-align:right;color:#fff;z-index:1}
+.tran h2{font-size:25px;line-height:1.2;margin-bottom:10px}
+.tran p{font-size:12.5px;margin-bottom:12px}
+
+/* 7 trang sản phẩm */
+.ct{display:grid;grid-template-columns:minmax(0,620px) minmax(0,490px);justify-content:center;gap:72px;padding:120px var(--le) 110px}
+.ct .anh{aspect-ratio:620/830;background:var(--xam);overflow:hidden}
+.ct .anh img{width:100%;height:100%;object-fit:cover}
+.duong{font-size:12px;display:flex;gap:10px;color:var(--chu)}
+.duong i{font-style:normal;color:var(--phu)}
+.ct h2{font-size:24px;margin-top:46px;line-height:1.2}
+.ct .gia{margin-top:10px;font-size:13px}
+.mau{display:flex;align-items:center;gap:10px;margin-top:54px;font-size:13px}
+.mau b{width:15px;height:15px;border-radius:50%;border:1px solid #bbb8b0}
+.mau b.on{outline:1px solid var(--chu);outline-offset:2px}
+.size{display:flex;align-items:center;gap:0;margin-top:26px;font-size:13px}
+.size button{padding:4px 0;margin-right:26px;border-bottom:1px solid transparent}
+.size button[aria-pressed=true]{border-color:var(--chu)}
+.size .bs{margin-left:auto;margin-right:0;border:0}
+.bs:hover{opacity:.6}
+.them{display:flex;width:100%;height:40px;align-items:center;justify-content:center;background:var(--chu);color:#fff;margin-top:22px;font-size:13px;transition:opacity .2s}
+.them:hover{opacity:.88}
+.bao-size{font-size:12.5px;margin-top:10px;min-height:20px;color:var(--phu)}
+.ct .mo-ta{margin-top:34px;font-size:13px;line-height:1.65}
+.ct .mo-ta p+p{margin-top:14px}
+.gap{margin-top:46px}
+.gap details summary{list-style:none;cursor:pointer;padding:5px 0;font-size:13px}
+.gap summary::-webkit-details-marker{display:none}
+.gap details[open] summary{text-decoration:underline;text-underline-offset:4px}
+.gap details p{padding:4px 0 12px;color:#55524b;max-width:52ch}
+
+/* 8 một ảnh */
+.mot{max-width:610px;margin:0 auto;padding:0 var(--le) 120px}
+
+/* đặt hàng · đổi trả */
+.dh{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;padding:90px var(--le);border-top:1px solid var(--ke)}
+.dh h2{font-size:22px;line-height:1.2;margin-bottom:16px}
+.dh p{max-width:40ch;color:#3e3b35}
+.dh p+p{margin-top:10px}
+
+/* 9 chân trang */
+footer{padding:80px var(--le) 18px;border-top:1px solid var(--ke)}
+.ft{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;font-size:12.5px}
+.ft h2{font-size:21px;line-height:1.2}
+.ft .nho{margin-top:6px;color:#3e3b35}
+.ft h3{font-weight:400;color:var(--phu);font-size:12px;margin-bottom:10px}
+.ft ul{list-style:none;display:grid;gap:7px}
+form label{display:flex;flex-direction:column;border-bottom:1px solid var(--chu);margin-top:18px;font-size:11.5px;color:var(--phu)}
+form input,form textarea{font:inherit;font-size:16px;font-weight:300;color:var(--chu);border:0;background:transparent;padding:6px 0;width:100%;min-height:34px;resize:vertical}
+form input:focus,form textarea:focus{outline:none}
+.gui{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-size:13px}
+.tb{display:none;margin-top:12px;font-size:12.5px;color:#3e3b35}
+.chu-lon{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:8vw;letter-spacing:.04em;line-height:.95;text-align:center;white-space:nowrap;margin-top:110px}
+.chu-lon{overflow:hidden}
+.chu-lon span{display:inline-block;margin-right:-.04em}
+.cuoi{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:22px;font-size:11.5px;color:var(--phu)}
+
+/* ngăn kéo: giỏ hàng, bảng size */
+.man{position:fixed;inset:0;background:rgba(23,20,15,.28);opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
+.keo{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--nen);z-index:60;transform:translateX(100%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s .38s;display:flex;flex-direction:column}
+body.mo-gio .man,body.mo-size .man{opacity:1;pointer-events:auto}
+body.mo-gio #gio,body.mo-size #bang-size{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.2,.7,.2,1)}
+.keo .dau{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-bottom:1px solid var(--ke);font-size:13px}
+.keo .than{flex:1;overflow:auto;padding:8px 28px 24px}
+.keo .day-keo{padding:18px 28px 24px;border-top:1px solid var(--ke)}
+.mon{display:grid;grid-template-columns:78px 1fr auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--ke);font-size:12.5px}
+.mon img{width:78px;aspect-ratio:3/4;object-fit:cover;background:var(--xam)}
+.mon .sl{display:flex;gap:14px;align-items:center;margin-top:12px}
+.mon .sl button{width:20px}
+.mon .xoa{color:var(--phu);align-self:start}
+.trong{padding:40px 0;color:var(--phu)}
+.tong{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.keo .ghi{font-size:12px;color:var(--phu);margin-bottom:16px}
+.nut{display:flex;width:100%;height:42px;align-items:center;justify-content:center;font-size:13px;background:var(--chu);color:#fff;transition:opacity .2s}
+.nut:hover{opacity:.88}
+.nut.zalo{background:var(--zalo)}
+.nut.vien{background:transparent;color:var(--chu);border:1px solid var(--chu);margin-top:8px}
+.cod{display:none;margin-top:6px}
+.cod.hien{display:block}
+.tin-zalo{display:none;margin-top:12px;font-size:12px;background:var(--xam);padding:12px 14px;white-space:pre-line;color:#3e3b35}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:14px}
+th,td{text-align:left;padding:11px 6px 11px 0;border-bottom:1px solid var(--ke);font-weight:400}
+th{color:var(--phu)}
+.keo h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;margin-top:22px}
+.keo .than p{margin-top:8px;color:#3e3b35}
+
+.day{display:none}
+
+@media (max-width:1100px){
+  .thanh nav a:nth-child(n+3),.phai .so{display:none}
+  .luoi{grid-template-columns:repeat(3,1fr)}
+  .ct{grid-template-columns:1fr 1fr;gap:40px}
+  .ft{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  :root{--le:18px}
+  .thanh{grid-template-columns:auto 1fr auto;gap:12px}
+  .thanh nav{gap:16px}
+  .thanh nav a:nth-child(n+2){display:none}
+  .logo{font-size:17px;letter-spacing:.12em;text-align:center}
+  .phai{gap:16px}
+  .phai .tim{display:none}
+  .hero{grid-template-columns:1fr;height:auto;max-height:none;min-height:0}
+  .hero a{height:78svh;min-height:440px;max-height:680px}
+  .doi{grid-template-columns:1fr 1fr;gap:10px;padding:64px var(--le) 60px}
+  .tran{height:72svh;min-height:460px}
+  .ds{padding-bottom:70px}
+  .ds h2{margin-bottom:28px}
+  .loc{grid-template-columns:1fr;gap:12px}
+  .loc .duong,.cot{display:none}
+  .loc .tab{overflow-x:auto;gap:20px;white-space:nowrap}
+  .luoi,.luoi.c3{grid-template-columns:1fr 1fr;gap:34px 10px}
+  .sp .dong{flex-direction:column;gap:2px;font-size:12.5px}
+  .ct{grid-template-columns:1fr;padding:64px var(--le) 70px;gap:28px}
+  .ct h2{margin-top:26px}
+  .mau{margin-top:30px}
+  .size button{margin-right:20px}
+  .dh{grid-template-columns:1fr;gap:34px;padding:64px var(--le)}
+  .mot{padding-bottom:70px}
+  .ft{grid-template-columns:1fr 1fr;gap:34px 20px}
+  .ft>div:first-child{grid-column:1/-1}
+  .chu-lon{margin-top:64px}
+  footer{padding-bottom:96px}
+  .day{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--nen);border-top:1px solid var(--ke)}
+  .day a{flex:1;height:46px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .keo,.man,.doi img,.mot img,.sp img{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Bản dựng thử của FwdLab · chưa phải website chính thức · ảnh minh hoạ Unsplash</div>
+<p class="bao">Đặt hàng qua Zalo [09xx xxx xxx] · Nhận hàng rồi trả tiền (COD)</p>
+
+<header>
+  <div class="thanh">
+    <nav aria-label="Mục chính">
+      <a href="#san-pham">Cửa hàng</a><a href="#bo-suu-tap">Bộ sưu tập</a><a href="#doi-tra">Đổi trả</a>
+    </nav>
+    <a class="logo" href="#">[Tên thương hiệu]</a>
+    <div class="phai">
+      <a class="so" href="#lien-he">Zalo [09xx xxx xxx]</a>
+      <button class="tim" type="button" data-mo="size">Bảng size</button>
+      <button type="button" data-mo="gio">Giỏ (<span class="dem">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 3 hero chia đôi -->
+<section class="hero" id="bo-suu-tap">
+  <a href="#san-pham" data-loc="ao-dai">
+    <img src="anh/1772443324738-952f47bb52f4-1600.jpg" alt="Người mẫu mặc áo dài cách tân màu xanh ngọc" style="object-position:50% 22%">
+    <div class="chu"><h2 class="ng">Áo dài cách tân</h2><span class="gach">Xem ngay</span></div>
+  </a>
+  <a href="#san-pham" data-loc="vay">
+    <img src="anh/1676777514490-dec5a7e08fc7-1600.jpg" alt="Người mẫu mặc áo sơ mi trắng, chân váy đen đi dọc hành lang" style="object-position:50% 40%">
+    <div class="chu"><h2 class="ng">Đồ dạo phố</h2><span class="gach">Xem ngay</span></div>
+  </a>
+</section>
+
+<!-- 4 hai ảnh khung -->
+<section class="doi">
+  <a href="#san-pham" data-loc="ao-khoac">
+    <div class="anh"><img loading="lazy" src="anh/1762605135012-56a59a059e60-1200.jpg" alt="Áo măng tô màu be trong phòng chụp sáng" style="object-position:50% 45%"></div>
+    <span class="gach">Áo khoác</span>
+  </a>
+  <a href="#lien-he">
+    <div class="anh"><img loading="lazy" src="anh/1767968037382-8eb9c564339f-1200.jpg" alt="Giá treo quần áo tông kem trong cửa hàng"></div>
+    <span class="gach">Cửa hàng</span>
+  </a>
+</section>
+
+<!-- 5 danh sách sản phẩm -->
+<section class="ds" id="san-pham">
+  <h2 class="ng">Hàng mới về</h2>
+  <div class="loc">
+    <div class="duong">Cửa hàng <i>›</i> Hàng mới về</div>
+    <div class="tab" role="group" aria-label="Lọc theo loại">
+      <button type="button" data-loc="tat-ca" aria-pressed="true">Tất cả</button>
+      <button type="button" data-loc="ao-dai" aria-pressed="false">Áo dài</button>
+      <button type="button" data-loc="ao" aria-pressed="false">Áo</button>
+      <button type="button" data-loc="vay" aria-pressed="false">Váy</button>
+      <button type="button" data-loc="ao-khoac" aria-pressed="false">Áo khoác</button>
+    </div>
+    <div class="cot" role="group" aria-label="Số cột"><span>Xem</span><button type="button" data-cot="3" aria-pressed="false">3</button><button type="button" data-cot="4" aria-pressed="true">4</button></div>
+  </div>
+  <div class="luoi" id="luoi"></div>
+</section>
+
+<!-- 6 ảnh tràn -->
+<section class="tran">
+  <img loading="lazy" src="anh/1769107805465-bfd41863f1a0-2400.jpg" alt="Cửa hàng quần áo sáng, giá treo đồ tông kem">
+  <div class="chu"><h2 class="ng">Thử đồ tại cửa hàng</h2><p>[Địa chỉ cửa hàng] · [Giờ mở cửa]</p><a class="gach" href="#lien-he">Hỏi đường qua Zalo</a></div>
+</section>
+
+<!-- 7 trang sản phẩm -->
+<section class="ct" id="chi-tiet" aria-label="Chi tiết sản phẩm">
+  <div class="anh"><img id="ct-anh" src="anh/1772443323806-7c1fdadea57c-1300.jpg" alt=""></div>
+  <div>
+    <div class="duong">Cửa hàng <i>›</i> <span id="ct-loai">Áo dài</span></div>
+    <h2 class="ng" id="ct-ten">Áo dài cách tân, xanh ngọc</h2>
+    <p class="gia" id="ct-gia">[___]đ</p>
+    <div class="mau"><b class="on" id="ct-cham"></b><span id="ct-mau">Xanh ngọc</span></div>
+    <div class="size" role="group" aria-label="Chọn size">
+      <button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button>
+      <button type="button" class="bs" data-mo="size">Bảng size ›</button>
+    </div>
+    <button type="button" class="them" id="them">Thêm vào giỏ</button>
+    <p class="bao-size" id="bao-size" role="status"></p>
+    <div class="mo-ta">
+      <p>[Mô tả sản phẩm: chất liệu, dáng áo, mặc dịp nào.]</p>
+      <p>Người mẫu cao [___] cm, mặc size [__].</p>
+    </div>
+    <div class="gap">
+      <details><summary>Chất liệu</summary><p>[Tên vải, thành phần, xuất xứ.]</p></details>
+      <details><summary>Cách giặt</summary><p>[Giặt tay hay giặt máy, nhiệt độ ủi.]</p></details>
+      <details><summary>Size và dáng</summary><p>Chưa chắc size thì nhắn Zalo chiều cao, cân nặng, shop chọn giúp. Số đo từng size xem ở Bảng size.</p></details>
+      <details><summary>Giao hàng và đổi trả</summary><p>Giao toàn quốc, nhận hàng rồi trả tiền. Đổi size trong [__] ngày nếu còn tem mác. Chi tiết ở mục Đổi trả cuối trang.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8 một ảnh -->
+<section class="mot">
+  <a href="#san-pham" data-loc="ao">
+    <div class="anh"><img loading="lazy" src="anh/1764298493197-a1c1cce57800-1200.jpg" alt="Áo choàng linen màu kem, nhìn từ phía sau"></div>
+    <span class="gach">Đồ linen</span>
+  </a>
+</section>
+
+<!-- đặt hàng · đổi trả -->
+<section class="dh" id="doi-tra">
+  <div>
+    <h2 class="ng">Đặt qua Zalo</h2>
+    <p>Chọn size, bỏ vào giỏ, bấm "Gửi đơn qua Zalo". Shop nhận đủ tên món, size, số lượng, rồi nhắn lại xác nhận.</p>
+    <p>Zalo [09xx xxx xxx]</p>
+  </div>
+  <div>
+    <h2 class="ng">Nhận hàng rồi trả tiền</h2>
+    <p>Thanh toán khi nhận hàng (COD). Phí giao [___]đ, [miễn phí cho đơn từ ___đ].</p>
+    <p>Giao trong [__] ngày, tuỳ tỉnh.</p>
+  </div>
+  <div>
+    <h2 class="ng">Đổi trả</h2>
+    <p>Đổi size hoặc đổi mẫu trong [__] ngày kể từ khi nhận, hàng còn tem mác, chưa giặt.</p>
+    <p>[Phí ship đổi hàng: ___] · [Hàng giảm giá: ___]</p>
+  </div>
+</section>
+</main>
+
+<!-- 9 chân trang -->
+<footer id="lien-he">
+  <div class="ft">
+    <div>
+      <h2 class="ng">Hỏi shop</h2>
+      <p class="nho">Để lại số, shop gọi hoặc nhắn Zalo tư vấn size, báo hàng về.</p>
+      <form id="form-lh">
+        <label>Họ tên<input autocomplete="name" required></label>
+        <label>Số điện thoại / Zalo<input type="tel" autocomplete="tel" required></label>
+        <label>Cần hỏi gì<textarea rows="1" placeholder="VD: cao 1m58, nặng 48kg, mặc size nào?"></textarea></label>
+        <div class="gui"><button type="submit" class="gach">Gửi</button><span>Zalo [09xx xxx xxx]</span></div>
+        <p class="tb" role="status">Đây là bản demo. Trên web thật, tin này báo ngay về Zalo của shop.</p>
+      </form>
+    </div>
+    <div>
+      <h3>Cửa hàng</h3>
+      <ul><li>[Địa chỉ cửa hàng]</li><li>[Giờ mở cửa]</li><li><a href="#lien-he">Zalo [09xx xxx xxx]</a></li></ul>
+    </div>
+    <div>
+      <h3>Mua hàng</h3>
+      <ul><li><a href="#san-pham">Hàng mới về</a></li><li><a href="#bo-suu-tap">Bộ sưu tập</a></li><li><button type="button" data-mo="size">Bảng size</button></li><li><button type="button" data-mo="gio">Giỏ hàng</button></li></ul>
+    </div>
+    <div>
+      <h3>Hỗ trợ</h3>
+      <ul><li><a href="#doi-tra">Đặt hàng</a></li><li><a href="#doi-tra">Giao hàng</a></li><li><a href="#doi-tra">Đổi trả</a></li><li>[Facebook] · [TikTok]</li></ul>
+    </div>
+  </div>
+  <p class="chu-lon" aria-hidden="true"><span>[Tên thương hiệu]</span></p>
+  <div class="cuoi"><span>©2026 [Tên thương hiệu]</span><span>Bản demo do FwdLab dựng</span></div>
+</footer>
+
+<!-- ngăn kéo giỏ hàng -->
+<div class="man" data-dong></div>
+<aside class="keo" id="gio" aria-label="Giỏ hàng">
+  <div class="dau"><span>Giỏ hàng (<span class="dem">0</span>)</span><button type="button" data-dong>Đóng</button></div>
+  <div class="than" id="gio-than"></div>
+  <div class="day-keo">
+    <div class="tong"><span>Tạm tính</span><span>[___]đ</span></div>
+    <p class="ghi">Giá thật sẽ tự cộng khi shop điền giá. Phí giao báo khi xác nhận đơn.</p>
+    <button type="button" class="nut zalo" id="gui-zalo">Gửi đơn qua Zalo</button>
+    <button type="button" class="nut vien" id="mo-cod">Đặt hàng, trả tiền khi nhận</button>
+    <p class="tin-zalo" id="tin-zalo" role="status"></p>
+    <form class="cod" id="cod">
+      <label>Họ tên<input autocomplete="name" required></label>
+      <label>Số điện thoại<input type="tel" autocomplete="tel" required></label>
+      <label>Địa chỉ nhận hàng<input autocomplete="street-address" required></label>
+      <div class="gui"><button type="submit" class="gach">Xác nhận đặt hàng</button></div>
+      <p class="tb" role="status">Đây là bản demo. Trên web thật, đơn này báo về Zalo của shop để gọi xác nhận.</p>
+    </form>
+  </div>
+</aside>
+
+<!-- ngăn kéo bảng size -->
+<aside class="keo" id="bang-size" aria-label="Bảng size">
+  <div class="dau"><span>Bảng size</span><button type="button" data-dong>Đóng</button></div>
+  <div class="than">
+    <h3>Áo, váy nữ</h3>
+    <table>
+      <tr><th>Size</th><th>Ngực</th><th>Eo</th><th>Mông</th><th>Cân nặng</th></tr>
+      <tr><td>S</td><td>[__]</td><td>[__]</td><td>[__]</td><td>[__] kg</td></tr>
+      <tr><td>M</td><td>[__]</td><td>[__]</td><td>[__]</td><td>[__] kg</td></tr>
+      <tr><td>L</td><td>[__]</td><td>[__]</td><td>[__]</td><td>[__] kg</td></tr>
+      <tr><td>XL</td><td>[__]</td><td>[__]</td><td>[__]</td><td>[__] kg</td></tr>
+    </table>
+    <p>Số đo tính bằng cm.</p>
+    <h3>Cách đo</h3>
+    <p>Ngực: đo vòng qua chỗ đầy nhất. Eo: đo chỗ nhỏ nhất. Mông: đo chỗ to nhất.</p>
+    <p>Nằm giữa hai size thì nhắn Zalo chiều cao, cân nặng, shop chọn giúp.</p>
+  </div>
+</aside>
+
+<div class="day">
+  <a class="nut" href="#lien-he">Gọi điện</a>
+  <a class="nut zalo" href="#lien-he">Nhắn Zalo</a>
+</div>
+
+<script>
+const U = (id, w) => `anh/${id}-${w}.jpg`;
+const SP = [
+  {ten:'Áo dài cách tân', mau:'Xanh ngọc', cham:'#b9c8b4', loai:'ao-dai', nhom:'Áo dài', anh:'1772443323806-7c1fdadea57c', vt:'50% 20%'},
+  {ten:'Bộ vest', mau:'Trắng kem', cham:'#efebe2', loai:'ao-khoac', nhom:'Áo khoác', anh:'1776273920158-510b171e936f', vt:'50% 30%'},
+  {ten:'Blazer và chân váy', mau:'Đen', cham:'#1c1b19', loai:'vay', nhom:'Váy', anh:'1781762846005-d3c5fe9a4a2f', vt:'50% 40%'},
+  {ten:'Váy suông thắt eo', mau:'Trắng', cham:'#f4f2ec', loai:'vay', nhom:'Váy', anh:'1789110520302-3df8ce0410f0', vt:'50% 30%'},
+  {ten:'Sơ mi dáng rộng', mau:'Trắng', cham:'#f4f2ec', loai:'ao', nhom:'Áo', anh:'1770363758573-98f2642c667d', vt:'50% 25%'},
+  {ten:'Blazer hai hàng khuy', mau:'Xám than', cham:'#4a4a4c', loai:'ao-khoac', nhom:'Áo khoác', anh:'1770364022652-f3af53a889d0', vt:'50% 25%'},
+  {ten:'Chân váy xếp ly dài', mau:'Be', cham:'#d9cdb6', loai:'vay', nhom:'Váy', anh:'1602421574387-97d8a6162766', vt:'50% 75%'},
+  {ten:'Áo dài trơn', mau:'Trắng', cham:'#f4f2ec', loai:'ao-dai', nhom:'Áo dài', anh:'1776064351450-5edd23bdc2c2', vt:'50% 25%'}
+];
+const luoi = document.getElementById('luoi');
+luoi.innerHTML = SP.map((s,i) => `
+  <button type="button" class="sp" data-i="${i}" data-loai="${s.loai}">
+    <div class="anh"><img loading="lazy" src="${U(s.anh,800)}" alt="${s.ten}, màu ${s.mau.toLowerCase()}" style="object-position:${s.vt}"></div>
+    <div class="dong"><span>${s.ten}, ${s.mau.toLowerCase()}</span><span>[___]đ</span></div>
+    <small>${s.nhom}</small>
+  </button>`).join('');
+
+// lọc theo loại
+function loc(k){
+  document.querySelectorAll('.tab button').forEach(b => b.setAttribute('aria-pressed', b.dataset.loc === k));
+  luoi.querySelectorAll('.sp').forEach(c => c.hidden = !(k === 'tat-ca' || c.dataset.loai === k));
+}
+document.querySelectorAll('.tab button').forEach(b => b.addEventListener('click', () => loc(b.dataset.loc)));
+document.querySelectorAll('a[data-loc]').forEach(a => a.addEventListener('click', () => loc(a.dataset.loc)));
+document.querySelectorAll('.cot button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.cot button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  luoi.classList.toggle('c3', b.dataset.cot === '3');
+}));
+
+// xem chi tiết
+let dang = 0, size = '';
+const nutSize = [...document.querySelectorAll('.size button:not(.bs)')];
+function xem(i, cuon){
+  const s = SP[i]; dang = i; chonSize('');
+  const a = document.getElementById('ct-anh');
+  a.src = U(s.anh, 1300); a.alt = `${s.ten}, màu ${s.mau.toLowerCase()}`; a.style.objectPosition = s.vt;
+  document.getElementById('ct-ten').textContent = `${s.ten}, ${s.mau.toLowerCase()}`;
+  document.getElementById('ct-loai').textContent = s.nhom;
+  document.getElementById('ct-mau').textContent = s.mau;
+  document.getElementById('ct-cham').style.background = s.cham;
+  if (cuon) document.getElementById('chi-tiet').scrollIntoView();
+}
+luoi.addEventListener('click', e => { const c = e.target.closest('.sp'); if (c) xem(+c.dataset.i, true); });
+xem(0, false);
+
+// chọn size
+function chonSize(v){
+  size = v;
+  nutSize.forEach(b => b.setAttribute('aria-pressed', b.textContent === v));
+  document.getElementById('bao-size').textContent = '';
+}
+nutSize.forEach(b => b.addEventListener('click', () => chonSize(b.textContent)));
+
+// giỏ hàng (chỉ minh hoạ, lưu trong trang)
+const gio = [];
+function veGio(){
+  const n = gio.reduce((t,m) => t + m.sl, 0);
+  document.querySelectorAll('.dem').forEach(d => d.textContent = n);
+  const than = document.getElementById('gio-than');
+  if (!gio.length){ than.innerHTML = '<p class="trong">Giỏ đang trống.</p>'; return; }
+  than.innerHTML = gio.map((m,k) => {
+    const s = SP[m.i];
+    return `<div class="mon"><img src="${U(s.anh,200)}" alt="" style="object-position:${s.vt}">
+      <div><div>${s.ten}, ${s.mau.toLowerCase()}</div><div style="color:var(--phu)">Size ${m.size} · [___]đ</div>
+      <div class="sl"><button type="button" data-k="${k}" data-d="-1" aria-label="Bớt một">−</button><span>${m.sl}</span><button type="button" data-k="${k}" data-d="1" aria-label="Thêm một">+</button></div></div>
+      <button type="button" class="xoa" data-x="${k}">Xoá</button></div>`;
+  }).join('');
+}
+document.getElementById('gio-than').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.x !== undefined) gio.splice(+b.dataset.x, 1);
+  else { const m = gio[+b.dataset.k]; m.sl += +b.dataset.d; if (m.sl < 1) gio.splice(+b.dataset.k, 1); }
+  veGio();
+});
+document.getElementById('them').addEventListener('click', () => {
+  if (!size){ document.getElementById('bao-size').textContent = 'Anh chị chọn size trước nhé.'; return; }
+  const co = gio.find(m => m.i === dang && m.size === size);
+  co ? co.sl++ : gio.push({i: dang, size, sl: 1});
+  veGio(); mo('gio');
+});
+
+// gửi đơn qua Zalo: soạn sẵn nội dung đơn
+document.getElementById('gui-zalo').addEventListener('click', () => {
+  const t = document.getElementById('tin-zalo');
+  t.style.display = 'block';
+  if (!gio.length){ t.textContent = 'Giỏ đang trống, anh chị chọn món trước nhé.'; return; }
+  t.textContent = 'Nội dung gửi shop:\n' + gio.map(m => `- ${SP[m.i].ten}, ${SP[m.i].mau.toLowerCase()}, size ${m.size}, SL ${m.sl}`).join('\n')
+    + '\n\nBản demo: trên web thật, nút này mở Zalo của shop với nội dung trên.';
+});
+document.getElementById('mo-cod').addEventListener('click', () => document.getElementById('cod').classList.toggle('hien'));
+document.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.querySelector('.tb').style.display = 'block'; }));
+
+// mở / đóng ngăn kéo
+function mo(k){ document.body.classList.remove('mo-gio','mo-size'); document.body.classList.add('mo-' + k); }
+function dong(){ document.body.classList.remove('mo-gio','mo-size'); }
+document.querySelectorAll('[data-mo]').forEach(b => b.addEventListener('click', () => mo(b.dataset.mo)));
+document.querySelectorAll('[data-dong]').forEach(b => b.addEventListener('click', dong));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') dong(); });
+veGio();
+
+// chữ thương hiệu cuối trang: co cho vừa đúng bề ngang
+const lon = document.querySelector('.chu-lon');
+function vua(){ lon.style.fontSize = '100px'; const w = lon.clientWidth; lon.style.fontSize = Math.min(100 * w / lon.firstChild.offsetWidth, 260) + 'px'; }
+document.fonts.load('400 100px "Cormorant Garamond"').then(vua); document.fonts.ready.then(vua); addEventListener('load', vua); addEventListener('resize', vua); document.fonts.addEventListener('loadingdone', vua); setTimeout(vua, 1500); vua();
+</script>
+</body>
+</html>

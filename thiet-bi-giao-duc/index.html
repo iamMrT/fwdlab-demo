@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website thiết bị giáo dục · bản dựng thử FwdLab</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Bản dựng thử: danh mục theo cấp học, thông số, báo giá cho trường và dự án.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Website thiết bị giáo dục · FwdLab">
+<meta property="og:description" content="Bản dựng thử: danh mục theo cấp học, thông số, báo giá cho trường và dự án.">
+<meta property="og:url" content="https://iammrt.github.io/fwdlab-demo/thiet-bi-giao-duc/">
+<meta property="og:image" content="https://iammrt.github.io/fwdlab-demo/thiet-bi-giao-duc/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='30' fill='%23ff6a1a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<!--
+v1 · bám bố cục Maglin Site Furniture (maglin.com, Awwwards Nominee 21/04/2022 — hãng nội thất công cộng B2B, có nút Quick Quote, danh mục, công trình).
+Thứ tự từng phần giống trang mẫu:
+ 1 đầu trang: menu + tìm bên trái, logo giữa, nút báo giá viên thuốc bên phải
+ 2 ảnh tràn, góc dưới phải bo cong lớn, không chữ
+ 3 tiêu đề nét 200 cỡ lớn, dòng cuối màu xanh lá · gạch cam · đoạn văn bên phải + 2 nút viên thuốc
+ 4 khối xanh ô liu, góc trên trái bo cong, nét viền viên thuốc trang trí, chữ trắng
+ 5 danh mục 2 cột, mỗi dòng một kẻ dưới
+ 6 nền kem: thanh lọc dạng viên thuốc + dải ảnh trượt ngang, ảnh bo một góc, chú thích dưới ảnh
+ 7 3 cột ảnh bo góc trên + tiêu đề + đoạn + link cam gạch chân (Projects → báo giá cho trường/dự án)
+ 8 nền kem: bảng hàng kẻ tên | nơi | ngày (Events → hồ sơ năng lực)
+ 9 hỏi đáp (thêm theo nhu cầu, cùng kiểu hàng kẻ)
+10 ảnh lớn bo góc, chữ trắng nét 200
+11 chân trang: khối đăng ký chữ cam + ô gạch chân (→ form báo giá) + 4 cột link
+Font gốc Sofia Pro (không đủ dấu Việt) → Be Vietnam Pro 200/300/400. Màu: #2c3e00 ô liu, #55790a xanh lá, #e8812b cam, #f3f4ea kem.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chu:#242526; --phu:#545454; --nhat:#7a7b75; --ke:#d9dad2; --olive:#2c3e00; --xanh:#55790a;
+  --cam:#e8812b; --cam2:#c25700; --kem:#f3f4ea; --zalo:#0068ff; --le:clamp(18px,3.2vw,46px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;background:#fff;color:var(--chu);font-size:15px;line-height:1.6;font-weight:300;font-variant-numeric:lining-nums}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cam);outline-offset:3px}
+.mong{font-weight:200;letter-spacing:-.02em}
+
+.demo{background:var(--olive);color:#e6ead8;font-size:12px;text-align:center;padding:5px 16px}
+
+/* nút viên thuốc như Maglin */
+.vien{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 22px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;white-space:nowrap;cursor:pointer;background:transparent;transition:background .2s,color .2s}
+.vien.dac{background:var(--olive);border-color:var(--olive);color:#fff}
+.vien.dac:hover{background:#3b5300}
+.vien.vang:hover{background:var(--chu);color:#fff;border-color:var(--chu)}
+.vien.zalo{background:var(--zalo);border-color:var(--zalo);color:#fff;text-transform:none;letter-spacing:0;font-size:14px}
+
+/* 1 đầu trang */
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid transparent}
+.thanh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;padding:0 var(--le);gap:16px}
+.trai{display:flex;align-items:center;gap:22px}
+.ico{width:26px;height:26px;display:grid;place-items:center;background:none;border:0;cursor:pointer}
+.ico svg{width:24px;height:24px}
+.trai .mn{font-size:13.5px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;line-height:1.15;color:var(--olive)}
+.logo svg{width:34px;height:34px;flex:none}
+.logo small{display:block;font-weight:300;font-size:12px;color:var(--phu)}
+.phai{display:flex;align-items:center;justify-content:flex-end;gap:16px;font-size:13.5px}
+.phai .so{color:var(--phu)}
+.phai .vien{height:38px;padding:0 18px;color:var(--chu)}
+.mo-menu{display:none;border-top:1px solid var(--ke);padding:14px var(--le) 22px;background:#fff}
+.mo-menu.hien{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 28px}
+.mo-menu a{padding:8px 0;border-bottom:1px solid var(--ke);font-size:15px}
+
+/* 2 ảnh tràn bo góc */
+.hero{position:relative;height:calc(100svh - 72px - 26px);min-height:520px;max-height:880px;overflow:hidden;border-bottom-right-radius:min(34vw,460px);background:#cfd3c4}
+.hero img{position:absolute;left:0;bottom:0;width:100%;height:152%;object-fit:cover;object-position:50% 100%}
+
+/* 3 lời mở */
+.mo-dau{padding:clamp(80px,10vw,150px) var(--le) clamp(70px,8vw,120px)}
+.mo-dau h1{font-size:clamp(38px,5.6vw,80px);line-height:1.2;color:var(--olive);max-width:17ch}
+.mo-dau h1 em{font-style:normal;color:var(--xanh)}
+.mo-dau .ben{margin-left:auto;width:min(100%,520px);margin-top:clamp(36px,4vw,56px)}
+.gach{width:200px;height:6px;background:var(--cam);margin-bottom:40px}
+.mo-dau p{font-size:16px;color:var(--phu);line-height:1.75}
+.nut2{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+
+/* 4 khối ô liu */
+.olive{position:relative;background:var(--olive);color:#fff;border-top-left-radius:min(26vw,300px);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;min-height:clamp(520px,52vw,720px);margin-top:clamp(10px,3vw,40px)}
+.olive .chu{position:relative;z-index:1;align-self:end;padding:0 var(--le) clamp(56px,6vw,90px)}
+.olive svg.net{position:absolute;left:0;top:0;width:min(46vw,560px);height:100%;opacity:.35;pointer-events:none}
+.olive h2{font-size:clamp(30px,3.4vw,48px);font-weight:300;line-height:1.2;max-width:15ch}
+.olive p{margin:22px 0 28px;max-width:44ch;color:#e3e8d4;font-size:15px}
+.olive .vien{color:#fff;height:36px;font-size:12px}
+.olive .vien:hover{background:#fff;color:var(--olive)}
+.olive figure{position:relative}
+.olive figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 40%}
+
+/* 5 danh mục */
+.phan{padding:clamp(80px,9vw,140px) var(--le)}
+h2.tieu{font-size:clamp(30px,3.4vw,48px);font-weight:300;color:var(--olive);line-height:1.2}
+.dm{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin-top:clamp(40px,5vw,72px)}
+.dm a{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid #8b8c86;padding:26px 0 14px;font-size:clamp(19px,1.75vw,25px);color:#3a3b3c;transition:color .2s,padding .3s}
+.dm a span{margin-left:auto;font-size:13px;color:var(--nhat)}
+.dm a:hover{color:var(--xanh);padding-left:8px}
+
+/* 6 sản phẩm theo cấp học */
+.kem{background:var(--kem)}
+.loc{display:inline-flex;flex-wrap:wrap;gap:4px;margin-top:clamp(30px,3.5vw,48px);padding:5px;border:1px solid #d6d8c8;border-radius:999px;background:var(--kem)}
+.loc button{border:0;background:none;border-radius:999px;padding:11px 20px;font-size:12.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;color:#3a3b3c}
+.loc button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.truot-wrap{position:relative;margin-top:clamp(36px,4vw,60px)}
+.truot{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.truot::-webkit-scrollbar{display:none}
+.sp{flex:0 0 clamp(250px,27vw,390px);scroll-snap-align:start}
+.sp.an{display:none}
+.sp .anh{aspect-ratio:4/3.1;overflow:hidden;border-top-right-radius:clamp(60px,9vw,130px);background:#e2e4d6}
+.sp img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.sp:hover img{transform:scale(1.04)}
+.sp h3{font-size:15px;font-weight:500;margin-top:14px}
+.sp .cap{font-size:12.5px;color:var(--nhat);font-weight:400}
+.sp dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin-top:10px;font-size:13px;color:var(--phu)}
+.sp dt{color:var(--nhat)}
+.sp .hoi{display:inline-block;margin-top:12px;font-size:13px;color:var(--cam2);text-decoration:underline;text-underline-offset:3px}
+.ten{position:absolute;right:16px;top:calc((clamp(250px,27vw,390px) * 3.1 / 4) / 2 - 22px);width:44px;height:44px;border-radius:50%;background:#fff;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ten svg{width:16px;height:16px}
+
+/* 7 báo giá cho trường / dự án */
+.ba{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:clamp(28px,3vw,44px)}
+.ba .anh{aspect-ratio:1/0.95;overflow:hidden;border-radius:clamp(50px,6vw,90px) clamp(50px,6vw,90px) 0 0}
+.ba img{width:100%;height:100%;object-fit:cover}
+.ba h3{font-size:clamp(24px,2.3vw,32px);font-weight:300;color:#545454;line-height:1.2;margin-top:36px;max-width:12ch}
+.ba p{font-size:14px;color:var(--phu);margin-top:20px;max-width:34ch}
+.ba a.lk{display:inline-block;margin-top:24px;color:var(--cam2);text-decoration:underline;text-underline-offset:3px;font-size:14.5px}
+
+/* 8 hồ sơ năng lực: hàng kẻ như Events */
+.bang{margin-top:clamp(36px,4vw,60px);border-top:1px solid var(--ke)}
+.bang .h{display:grid;grid-template-columns:1.3fr 1fr 170px;gap:24px;padding:16px 0;border-bottom:1px solid var(--ke);font-size:15px;align-items:baseline}
+.bang .h b{font-weight:400;text-decoration:underline;text-underline-offset:3px}
+.bang .h span{color:var(--phu)}
+.bang .h i{font-style:normal;color:var(--phu);text-align:right}
+.ghi{margin-top:22px;font-size:13.5px;color:var(--phu);max-width:60ch}
+
+/* 9 hỏi đáp */
+.hd{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(24px,5vw,90px);align-items:start}
+.hd .lk{display:inline-block;margin-top:18px;color:var(--cam2);text-decoration:underline;text-underline-offset:3px;font-size:14.5px}
+details{border-top:1px solid var(--ke)}
+details:last-child{border-bottom:1px solid var(--ke)}
+summary{list-style:none;cursor:pointer;padding:22px 0;font-size:17px;font-weight:300;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:1.3px solid;border-bottom:1.3px solid;transform:rotate(45deg) translateY(-3px);transition:transform .25s;flex:none;margin-top:7px}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{padding:0 0 22px;color:var(--phu);max-width:58ch}
+
+/* 10 ảnh lớn chữ trắng */
+.lon{position:relative;height:clamp(420px,50vw,700px);overflow:hidden;border-bottom-right-radius:min(30vw,420px);background:#9aa08c}
+.lon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.lon::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,26,6,.62),rgba(20,26,6,0) 55%)}
+.lon h2{position:absolute;z-index:1;left:var(--le);bottom:clamp(30px,4vw,56px);color:#fff;font-size:clamp(40px,5.6vw,80px);line-height:1.1;max-width:20ch}
+
+/* 11 chân trang */
+footer{padding:clamp(60px,7vw,100px) var(--le) 28px}
+.ft{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:clamp(24px,3vw,48px)}
+.dk h2{color:var(--cam2);font-size:clamp(28px,2.6vw,34px);font-weight:400;line-height:1.2}
+.dk>p{color:var(--cam2);font-size:14px;margin-top:14px;max-width:34ch}
+.dk .so-lon{color:var(--chu);font-size:clamp(20px,1.8vw,24px);font-weight:300;margin-top:14px}
+form{margin-top:22px;display:grid;gap:4px;max-width:380px}
+form label{display:flex;flex-direction:column;font-size:12px;color:var(--cam2);border-bottom:1px solid #b9b9b3;padding:12px 0 2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--chu);background:transparent;border:0;padding:5px 0;min-height:36px;width:100%;font-weight:300}
+textarea{resize:vertical;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:none}
+form label:focus-within{border-color:var(--cam2)}
+form .vien{margin-top:22px;justify-self:start;color:var(--cam2)}
+form .vien:hover{background:var(--cam2);color:#fff;border-color:var(--cam2)}
+.tb{display:none;margin-top:12px;font-size:14px;color:var(--chu)}
+.dc{margin-top:34px;font-size:14px;color:var(--phu);display:grid;gap:14px}
+.dc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+.cot h3{font-size:16px;font-weight:400;margin-bottom:14px}
+.cot a{display:block;font-size:14px;color:var(--phu);padding:4px 0}
+.cot a:hover{color:var(--chu)}
+.cot+.cot{}
+.duoi{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:clamp(50px,6vw,80px);font-size:13px;color:var(--phu)}
+
+.day{display:none}
+
+@media (max-width:1100px){
+  .ft{grid-template-columns:1fr 1fr 1fr}
+  .dk{grid-column:1/-1}
+}
+@media (max-width:980px){
+  .phai .so,.trai .mn{display:none}
+  .olive{grid-template-columns:1fr;border-top-left-radius:120px}
+  .olive figure{height:320px;order:-1}
+  .olive figure img{border-top-left-radius:120px}
+  .olive .chu{padding-top:44px}
+  .ba{grid-template-columns:1fr 1fr}
+  .hd{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .thanh{grid-template-columns:auto 1fr auto;height:64px;gap:10px}
+  .trai{gap:12px}
+  .trai .tim{display:none}
+  .logo{justify-self:start;font-size:14px}
+  .logo svg{width:30px;height:30px}
+  .phai .vien{display:none}
+  .phai .zl{display:inline-flex;height:36px;padding:0 14px;font-size:13px}
+  .hero{height:58vh;min-height:340px;border-bottom-right-radius:38vw}
+  .mo-dau h1{font-size:36px}
+  .gach{width:120px;margin-bottom:28px}
+  .dm{grid-template-columns:1fr}
+  .dm a{padding:20px 0 12px}
+  .loc{border-radius:22px}
+  .loc button{padding:9px 14px;font-size:11.5px}
+  .sp{flex-basis:80vw}
+  .ten{display:none}
+  .ba{grid-template-columns:1fr;gap:44px}
+  .ba h3{margin-top:22px;max-width:none}
+  .bang .h{grid-template-columns:1fr;gap:2px}
+  .bang .h i{text-align:left}
+  .lon{border-bottom-right-radius:36vw}
+  .lon{height:440px}
+  .lon img{object-position:62% 20%}
+  .lon h2{font-size:32px;max-width:12ch}
+  .dm a span{white-space:nowrap}
+  .ft{grid-template-columns:1fr 1fr}
+  form{max-width:none}
+  footer{padding-bottom:100px}
+  .day{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--ke)}
+  .day a{flex:1;height:48px;font-size:15px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--olive);color:#fff}
+  .day a.z{background:var(--zalo)}
+}
+.phai .zl{display:none}
+@media (max-width:640px){.phai .zl{display:inline-flex}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sp img,.dm a,.vien{transition:none}
+  .truot{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Bản dựng thử của FwdLab · chưa phải website chính thức · ảnh minh hoạ Unsplash</div>
+
+<header>
+  <div class="thanh">
+    <div class="trai">
+      <button class="ico" id="nut-menu" aria-expanded="false" aria-controls="mo-menu" aria-label="Mở danh mục"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+      <a class="mn" href="#danh-muc">Danh mục</a>
+      <a class="ico tim" href="#danh-muc" aria-label="Tìm thiết bị"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l6 6"/></svg></a>
+    </div>
+    <a class="logo" href="#">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#e8812b"/><path d="M8 13h18M10 13v12M24 13v12M8 19h18" stroke="#fff" stroke-width="2.2" fill="none"/></svg>
+      <span>[Tên công ty]<small>Thiết bị giáo dục</small></span>
+    </a>
+    <div class="phai">
+      <span class="so">Zalo [09xx xxx xxx]</span>
+      <a class="vien" href="#bao-gia">Nhận báo giá</a>
+      <a class="vien zalo zl" href="#bao-gia">Zalo [09xx…]</a>
+    </div>
+  </div>
+  <nav class="mo-menu" id="mo-menu" aria-label="Danh mục">
+    <a href="#danh-muc">Bàn ghế học sinh</a><a href="#danh-muc">Bảng lớp học</a><a href="#danh-muc">Phòng thí nghiệm</a><a href="#danh-muc">Đồ dùng mầm non</a><a href="#danh-muc">Máy chiếu, màn hình</a><a href="#cho-truong">Báo giá cho trường</a><a href="#ho-so">Hồ sơ năng lực</a><a href="#hoi-dap">Hỏi đáp</a>
+  </nav>
+</header>
+
+<main>
+<!-- 2 ảnh tràn -->
+<section class="hero" aria-label="Ảnh lớp học">
+  <img src="anh/1719159381962-4170890ada4e-2400.jpg" alt="Lớp học sáng với dãy bàn ghế gỗ và bảng xanh">
+</section>
+
+<!-- 3 lời mở -->
+<section class="mo-dau">
+  <h1 class="mong">Bàn ghế, bảng và thiết bị dạy học cho trường <em>từ mầm non đến THPT.</em></h1>
+  <div class="ben">
+    <div class="gach"></div>
+    <p>Trường cần trang bị thêm vài lớp hay làm mới cả khu phòng học, anh chị gửi danh sách qua Zalo. Bên em báo giá theo từng mã hàng, kèm thông số và giấy tờ để trường làm hồ sơ mua sắm.</p>
+    <div class="nut2">
+      <a class="vien dac" href="#danh-muc">Xem danh mục</a>
+      <a class="vien vang" href="#bao-gia">Gửi danh sách cần báo giá</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4 khối ô liu -->
+<section class="olive" id="ho-so-ngan">
+  <svg class="net" viewBox="0 0 560 700" fill="none" stroke="#fff" stroke-width="1" aria-hidden="true">
+    <rect x="96" y="120" width="60" height="230" rx="30"/><rect x="220" y="-40" width="60" height="760" rx="30"/><rect x="280" y="-40" width="60" height="400" rx="30"/><rect x="342" y="-40" width="60" height="330" rx="30"/><rect x="-30" y="300" width="60" height="460" rx="30"/>
+  </svg>
+  <div class="chu">
+    <h2>Có hồ sơ, có thông số. Trường làm thủ tục mua sắm không bị thiếu giấy.</h2>
+    <p>Mỗi mã hàng đi kèm bảng thông số, ảnh thật, chứng nhận [hợp chuẩn / hợp quy nếu có]. Hàng giao đến trường có biên bản bàn giao và hoá đơn VAT.</p>
+    <a class="vien" href="#ho-so">Xem hồ sơ năng lực</a>
+  </div>
+  <figure><img loading="lazy" src="anh/1511629091441-ee46146481b6-1600.jpg" alt="Thầy giáo viết bài trên bảng xanh trong lớp"></figure>
+</section>
+
+<!-- 5 danh mục -->
+<section class="phan" id="danh-muc">
+  <h2 class="tieu">Danh mục thiết bị</h2>
+  <div class="dm">
+    <a href="#san-pham" data-loc="tieu-hoc">Bàn ghế học sinh <span>[__ mã]</span></a>
+    <a href="#san-pham" data-loc="mam-non">Đồ dùng, đồ chơi mầm non <span>[__ mã]</span></a>
+    <a href="#san-pham" data-loc="tieu-hoc">Bàn ghế giáo viên <span>[__ mã]</span></a>
+    <a href="#san-pham" data-loc="thi-nghiem">Thiết bị phòng thí nghiệm <span>[__ mã]</span></a>
+    <a href="#san-pham" data-loc="tieu-hoc">Bảng lớp học <span>[__ mã]</span></a>
+    <a href="#san-pham" data-loc="thi-nghiem">Dụng cụ thực hành Lý, Hoá, Sinh <span>[__ mã]</span></a>
+    <a href="#san-pham" data-loc="trinh-chieu">Máy chiếu, màn hình tương tác <span>[__ mã]</span></a>
+    <a href="#san-pham" data-loc="tat-ca">Tủ, kệ đựng đồ dùng học tập <span>[__ mã]</span></a>
+    <a href="#san-pham" data-loc="trinh-chieu">Thiết bị phòng tin học <span>[__ mã]</span></a>
+    <a href="#bao-gia">Làm theo kích thước riêng <span>hỏi qua Zalo</span></a>
+  </div>
+</section>
+
+<!-- 6 sản phẩm theo cấp học -->
+<section class="phan kem" id="san-pham">
+  <h2 class="tieu">Sản phẩm theo cấp học</h2>
+  <div class="loc" role="group" aria-label="Lọc theo cấp học">
+    <button aria-pressed="true" data-loc="tat-ca">Tất cả</button>
+    <button aria-pressed="false" data-loc="mam-non">Mầm non</button>
+    <button aria-pressed="false" data-loc="tieu-hoc">Tiểu học – THCS – THPT</button>
+    <button aria-pressed="false" data-loc="thi-nghiem">Phòng thí nghiệm</button>
+    <button aria-pressed="false" data-loc="trinh-chieu">Trình chiếu</button>
+  </div>
+  <div class="truot-wrap">
+    <div class="truot" id="truot">
+      <article class="sp" data-cap="tieu-hoc">
+        <div class="anh"><img loading="lazy" src="anh/1735616284972-82da6f5b3be2-900.jpg" alt="Bàn ghế học sinh khung thép mặt gỗ"></div>
+        <h3>Bàn ghế học sinh 2 chỗ</h3><p class="cap">Tiểu học – THCS – THPT · mã [___]</p>
+        <dl><dt>Khung</dt><dd>[Thép hộp sơn tĩnh điện]</dd><dt>Mặt bàn</dt><dd>[Gỗ ___ dày __ mm]</dd><dt>Cỡ</dt><dd>[__ × __ cm, chỉnh cao theo lớp]</dd></dl>
+        <a class="hoi" href="#bao-gia">Hỏi giá mã này</a>
+      </article>
+      <article class="sp" data-cap="tieu-hoc">
+        <div class="anh"><img loading="lazy" src="anh/1777259759623-b39589cfff9b-900.jpg" alt="Phòng học có bảng đen và dãy bàn gỗ"></div>
+        <h3>Bảng lớp học treo tường</h3><p class="cap">Mọi cấp học · mã [___]</p>
+        <dl><dt>Loại</dt><dd>[Bảng từ xanh / trắng chống loá]</dd><dt>Cỡ</dt><dd>[__ × __ cm]</dd><dt>Khung</dt><dd>[Nhôm, có máng phấn]</dd></dl>
+        <a class="hoi" href="#bao-gia">Hỏi giá mã này</a>
+      </article>
+      <article class="sp" data-cap="mam-non">
+        <div class="anh"><img loading="lazy" src="anh/1567746455504-cb3213f8f5b8-900.jpg" alt="Phòng mầm non với bàn ghế nhỏ và kệ đồ chơi"></div>
+        <h3>Bàn ghế mầm non</h3><p class="cap">Mầm non · mã [___]</p>
+        <dl><dt>Chất liệu</dt><dd>[Gỗ / nhựa ___]</dd><dt>Cao ghế</dt><dd>[__ cm theo độ tuổi]</dd><dt>Góc cạnh</dt><dd>[Bo tròn]</dd></dl>
+        <a class="hoi" href="#bao-gia">Hỏi giá mã này</a>
+      </article>
+      <article class="sp" data-cap="mam-non">
+        <div class="anh"><img loading="lazy" src="anh/1484820540004-14229fe36ca4-900.jpg" alt="Khối xếp hình in hình con vật"></div>
+        <h3>Bộ khối xếp hình</h3><p class="cap">Mầm non · mã [___]</p>
+        <dl><dt>Số khối</dt><dd>[__ khối]</dd><dt>Chất liệu</dt><dd>[Bìa cứng / gỗ ___]</dd><dt>Độ tuổi</dt><dd>[__ – __ tuổi]</dd></dl>
+        <a class="hoi" href="#bao-gia">Hỏi giá mã này</a>
+      </article>
+      <article class="sp" data-cap="thi-nghiem">
+        <div class="anh"><img loading="lazy" src="anh/1602052577122-f73b9710adba-900.jpg" alt="Bàn thí nghiệm có kính hiển vi trong phòng sáng"></div>
+        <h3>Bàn thí nghiệm có bồn rửa</h3><p class="cap">Phòng thí nghiệm · mã [___]</p>
+        <dl><dt>Mặt bàn</dt><dd>[Chịu hoá chất ___]</dd><dt>Cỡ</dt><dd>[__ × __ × __ cm]</dd><dt>Kèm</dt><dd>[Bồn rửa, ổ điện]</dd></dl>
+        <a class="hoi" href="#bao-gia">Hỏi giá mã này</a>
+      </article>
+      <article class="sp" data-cap="thi-nghiem">
+        <div class="anh"><img loading="lazy" style="object-position:50% 90%" src="anh/1766297247072-93fd815afef3-900.jpg" alt="Kệ dụng cụ thuỷ tinh phòng thí nghiệm"></div>
+        <h3>Bộ dụng cụ thuỷ tinh</h3><p class="cap">Hoá – Sinh · mã [___]</p>
+        <dl><dt>Gồm</dt><dd>[Cốc, bình tam giác, ống nghiệm…]</dd><dt>Thuỷ tinh</dt><dd>[Loại chịu nhiệt ___]</dd></dl>
+        <a class="hoi" href="#bao-gia">Hỏi giá mã này</a>
+      </article>
+      <article class="sp" data-cap="thi-nghiem">
+        <div class="anh"><img loading="lazy" src="anh/1572884267966-02340ebc90ac-900.jpg" alt="Kính hiển vi chụp cận"></div>
+        <h3>Kính hiển vi học sinh</h3><p class="cap">Sinh học · mã [___]</p>
+        <dl><dt>Độ phóng</dt><dd>[__× – __×]</dd><dt>Đèn</dt><dd>[LED ___]</dd></dl>
+        <a class="hoi" href="#bao-gia">Hỏi giá mã này</a>
+      </article>
+      <article class="sp" data-cap="trinh-chieu">
+        <div class="anh"><img loading="lazy" src="anh/1728771175581-3cb1e21fac92-900.jpg" alt="Máy chiếu đang bật đèn"></div>
+        <h3>Máy chiếu lớp học</h3><p class="cap">Trình chiếu · mã [___]</p>
+        <dl><dt>Độ sáng</dt><dd>[____ lumen]</dd><dt>Kết nối</dt><dd>[HDMI, ___]</dd><dt>Kèm</dt><dd>[Giá treo, màn chiếu]</dd></dl>
+        <a class="hoi" href="#bao-gia">Hỏi giá mã này</a>
+      </article>
+    </div>
+    <button class="ten" id="ten" aria-label="Xem tiếp sản phẩm"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button>
+  </div>
+</section>
+
+<!-- 7 báo giá cho trường / dự án -->
+<section class="phan" id="cho-truong">
+  <h2 class="tieu" style="color:var(--chu)">Báo giá cho trường và dự án</h2>
+  <div class="ba">
+    <article>
+      <div class="anh"><img loading="lazy" src="anh/1757193714692-44cdf07a5377-900.jpg" alt="Phòng học trống với bàn ghế cạnh cửa sổ"></div>
+      <h3>Trường mua bổ sung vài lớp</h3>
+      <p>Gửi số lớp, số học sinh mỗi lớp và loại bàn ghế đang dùng. Bên em báo giá theo đúng số lượng, giao một lần.</p>
+      <a class="lk" href="#bao-gia">Gửi số lượng cần</a>
+    </article>
+    <article>
+      <div class="anh"><img loading="lazy" src="anh/1723186051621-5c9de14e1a1b-900.jpg" alt="Phòng học ở Việt Nam với bàn ghế và bảng đen"></div>
+      <h3>Trang bị trọn trường mới</h3>
+      <p>Từ phòng học, phòng thí nghiệm đến phòng mầm non. Có bảng kê theo từng phòng để ban giám hiệu dễ duyệt.</p>
+      <a class="lk" href="#bao-gia">Gửi danh sách phòng</a>
+    </article>
+    <article>
+      <div class="anh"><img loading="lazy" src="anh/1763098844157-d0fffcc966a1-900.jpg" alt="Phòng học có bảng xanh và bàn giáo viên"></div>
+      <h3>Dự án, gói thầu thiết bị</h3>
+      <p>Báo giá theo danh mục của hồ sơ mời thầu, kèm thông số kỹ thuật và giấy tờ năng lực. [Phạm vi nhận dự án: ___]</p>
+      <a class="lk" href="#bao-gia">Gửi danh mục dự án</a>
+    </article>
+  </div>
+</section>
+
+<!-- 8 hồ sơ năng lực -->
+<section class="phan kem" id="ho-so">
+  <h2 class="tieu">Hồ sơ năng lực và chứng nhận</h2>
+  <div class="bang">
+    <div class="h"><b>Giấy chứng nhận đăng ký doanh nghiệp</b><span>[MST ___]</span><i>[Bản chụp]</i></div>
+    <div class="h"><b>Chứng nhận hợp chuẩn / hợp quy sản phẩm</b><span>[Số ___, cơ quan cấp ___]</span><i>[Nếu có]</i></div>
+    <div class="h"><b>Chứng nhận hệ thống quản lý chất lượng</b><span>[ISO ___ nếu có]</span><i>[Bản chụp]</i></div>
+    <div class="h"><b>Phiếu kết quả thử nghiệm</b><span>[Mã hàng ___]</span><i>[PDF]</i></div>
+    <div class="h"><b>Catalogue và bảng thông số</b><span>[Năm ___]</span><i>[Tải PDF]</i></div>
+    <div class="h"><b>Hợp đồng đã cung cấp</b><span>[Gửi khi trường yêu cầu]</span><i>[___ hợp đồng]</i></div>
+  </div>
+  <p class="ghi">Bên em gửi kèm bộ giấy tờ này cùng báo giá, để trường không phải hỏi lại nhiều lần.</p>
+</section>
+
+<!-- 9 hỏi đáp -->
+<section class="phan" id="hoi-dap">
+  <div class="hd">
+    <div><h2 class="tieu">Thầy cô hay hỏi</h2><a class="lk" href="#bao-gia">Hỏi thêm qua Zalo</a></div>
+    <div>
+      <details><summary>Bàn ghế có đúng cỡ theo từng lớp không?</summary><p>[Có. Chiều cao bàn ghế chia theo cỡ ___, theo quy định ___.] Anh chị cho biết khối lớp, bên em chọn cỡ phù hợp.</p></details>
+      <details><summary>Có xuất hoá đơn VAT và làm hợp đồng không?</summary><p>[Có. Xuất hoá đơn VAT, hợp đồng, biên bản bàn giao cho mọi đơn.]</p></details>
+      <details><summary>Có giao và lắp đặt tận trường không?</summary><p>[Giao và lắp tại trường trong khu vực ___. Tỉnh xa tính phí ___.]</p></details>
+      <details><summary>Bảo hành bao lâu?</summary><p>[Bàn ghế bảo hành ___ tháng, thiết bị điện tử theo hãng ___.]</p></details>
+      <details><summary>Muốn xem hàng mẫu trước khi đặt?</summary><p>[Xem mẫu tại ___ hoặc gửi mẫu đến trường với đơn từ ___.] Anh chị nhắn Zalo để hẹn.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10 ảnh lớn -->
+<section class="lon" aria-label="Học sinh">
+  <img loading="lazy" src="anh/1759143101324-d375443f1955-2400.jpg" alt="Học sinh mặc đồng phục ngồi trong lớp">
+  <h2 class="mong">Đủ đồ cho từng lớp học.</h2>
+</section>
+</main>
+
+<!-- 11 chân trang -->
+<footer id="bao-gia">
+  <div class="ft">
+    <div class="dk">
+      <h2>Nhận báo giá</h2>
+      <p>Gửi danh sách thiết bị, bên em báo giá theo từng mã và gọi lại trong giờ làm việc.</p>
+      <p class="so-lon">Zalo [09xx xxx xxx]</p>
+      <form onsubmit="event.preventDefault();this.querySelector('.tb').style.display='block'">
+        <label>Họ tên<input autocomplete="name" required></label>
+        <label>Số điện thoại / Zalo<input type="tel" autocomplete="tel" required></label>
+        <label>Trường / đơn vị<input placeholder="VD: Trường Tiểu học ___"></label>
+        <label>Cấp học<select><option>Mầm non</option><option>Tiểu học</option><option>THCS</option><option>THPT</option><option>Nhiều cấp / dự án</option></select></label>
+        <label>Cần những gì<textarea placeholder="VD: 40 bộ bàn ghế lớp 3, 2 bảng từ"></textarea></label>
+        <button class="vien" type="submit">Gửi yêu cầu</button>
+        <p class="tb" role="status">Đây là bản demo. Trên web thật, yêu cầu này báo ngay về Zalo phòng kinh doanh.</p>
+      </form>
+      <div class="dc">
+        <p>[Địa chỉ văn phòng / kho: ___]</p>
+        <dl><dt>Zalo</dt><dd>[09xx xxx xxx]</dd><dt>Email</dt><dd>[___@___]</dd></dl>
+      </div>
+    </div>
+    <nav class="cot" aria-label="Công ty"><h3>Công ty</h3><a href="#ho-so">Hồ sơ năng lực</a><a href="#cho-truong">Báo giá cho trường</a><a href="#bao-gia">Liên hệ</a><a href="#bao-gia">Tuyển dụng</a></nav>
+    <nav class="cot" aria-label="Danh mục"><h3>Danh mục</h3><a href="#danh-muc">Bàn ghế học sinh</a><a href="#danh-muc">Bảng lớp học</a><a href="#danh-muc">Phòng thí nghiệm</a><a href="#danh-muc">Đồ dùng mầm non</a><a href="#danh-muc">Máy chiếu, màn hình</a></nav>
+    <nav class="cot" aria-label="Theo cấp học"><h3>Theo cấp học</h3><a href="#san-pham">Mầm non</a><a href="#san-pham">Tiểu học</a><a href="#san-pham">THCS</a><a href="#san-pham">THPT</a></nav>
+    <nav class="cot" aria-label="Hỗ trợ"><h3>Hỗ trợ</h3><a href="#hoi-dap">Hỏi đáp</a><a href="#hoi-dap">Bảo hành</a><a href="#hoi-dap">Giao và lắp đặt</a><a href="#ho-so">Tải catalogue</a></nav>
+  </div>
+  <div class="duoi"><span>© 2026 [Tên công ty] · MST [___]</span><span>Bản demo do FwdLab dựng</span></div>
+</footer>
+
+<div class="day">
+  <a href="#bao-gia">Gọi điện</a>
+  <a class="z" href="#bao-gia">Nhắn Zalo</a>
+</div>
+
+<script>
+// menu danh mục
+const nm=document.getElementById('nut-menu'),mm=document.getElementById('mo-menu');
+nm.addEventListener('click',()=>{const h=mm.classList.toggle('hien');nm.setAttribute('aria-expanded',h)});
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('hien');nm.setAttribute('aria-expanded',false)}));
+// lọc theo cấp học
+const tr=document.getElementById('truot');
+function loc(k){
+  document.querySelectorAll('.loc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.loc===k));
+  tr.querySelectorAll('.sp').forEach(s=>s.classList.toggle('an',k!=='tat-ca'&&s.dataset.cap!==k));
+  tr.scrollLeft=0;
+}
+document.querySelectorAll('.loc button').forEach(b=>b.addEventListener('click',()=>loc(b.dataset.loc)));
+document.querySelectorAll('.dm a[data-loc]').forEach(a=>a.addEventListener('click',()=>loc(a.dataset.loc)));
+// nút trượt
+const giam=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.getElementById('ten').addEventListener('click',()=>{
+  const w=tr.querySelector('.sp:not(.an)')?.offsetWidth||300;
+  const het=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;
+  tr.scrollTo({left:het?0:tr.scrollLeft+w+16,behavior:giam?'auto':'smooth'});
+});
+</script>
+</body>
+</html>

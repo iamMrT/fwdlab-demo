@@ -14,15 +14,8 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='30' fill='%23ff6a1a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
-<!--
-Bám sát The Quaker School at Horsham (Awwwards Honorable Mention 15/09/2026, quakerschool.org), từng phần theo thứ tự:
- 1 đầu trang trong suốt trên ảnh, nút trắng bo tròn · 2 hero ảnh tràn, chữ có chân rất lớn góc trái dưới, kẻ ngang + "kéo xuống"
- 3 chữ khổng lồ "Everyday" + 4 ảnh trôi, nút xem · câu dẫn giữa trang · 4 mảng vàng bo góc trên: nhãn nhỏ, tiêu đề, ảnh trái + chữ phải + ảnh nhỏ
- 5 ảnh lớn · 6 bốn cột ghi chú có vạch dọc · 7 mảng xanh "Upcoming events" thẻ trượt ngang · 8 chữ khổng lồ "Pathways" + 3 thẻ màu
- 9 mảng hồng đất: ảnh trái + danh sách kẻ dòng · 10 "Is this the right fit?" chữ + ảnh · 11 ba cột lợi ích · 12 ảnh tràn + thẻ tím · 13 chân trang xanh dương, chữ tên cực lớn
-Nền #f9f9f0, chữ #1a1a1a, vàng #ffdc7e, xanh lá #d6deb9, hồng đất #de8a74, tím #bd9fc3, xanh dương #2c5c94.
-Font: Season Mix → Source Serif 4 (đủ dấu), Season Sans → Be Vietnam Pro.
--->
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.className="fx"</script>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -233,13 +226,34 @@ footer{background:var(--xanh);color:#eef1f6;padding:clamp(40px,5vw,64px) var(--l
   .troi{transform:none!important}
   header,.the3 a,.vien{transition:none}
 }
+/* ===== hiệu ứng FwdLab (html.fx; tự tắt khi máy đặt giảm chuyển động) ===== */
+html,body{overflow-x:clip}
+.kc{position:relative}.kk{position:relative;overflow:hidden;padding:clamp(60px,8vw,110px) var(--le)}
+.fx .kc.ghim{height:calc(var(--cao,420)*1vh)}
+.fx .kc.ghim>.kk{position:sticky;top:0;height:100vh;height:100svh;padding:calc(var(--tren,76px) + 14px) var(--le) calc(var(--duoi,0px) + 18px)}
+.kb{list-style:none;padding:0;margin:0}
+.tv .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.16em .04em .26em;margin:-.16em -.04em -.26em}.tv .w>i{display:inline-block;font-style:normal}
+.fx .tv .w>i{transform:translateY(130%);transition:transform 1.1s cubic-bezier(.16,1,.3,1) calc(var(--i)*70ms + .25s)}.fx .tv.vao .w>i{transform:none}
+.fx .mo-a{clip-path:inset(100% 0 0 0);transition:clip-path 1.15s cubic-bezier(.16,1,.3,1) calc(var(--i,0)*90ms)}.fx .mo-a.vao{clip-path:inset(0)}
+.fx .len-a{opacity:0;transform:translateY(38px);transition:opacity .7s calc(var(--i,0)*90ms),transform 1s cubic-bezier(.16,1,.3,1) calc(var(--i,0)*90ms)}.fx .len-a.vao{opacity:1;transform:none}
+:root{--duoi:0px}@media(max-width:640px){:root{--duoi:69px}}
+
+.kc{--tren:74px;background:#1f3b31}
+.kk{background:radial-gradient(900px 420px at 22% 30%,rgba(255,255,255,.055),transparent 70%),radial-gradient(800px 500px at 78% 70%,rgba(255,255,255,.045),transparent 70%),#1f3b31;color:#f3f2e6;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
+.kk::after{content:"";position:absolute;left:0;right:0;bottom:var(--duoi);height:12px;background:linear-gradient(#b98450,#7d5228)}
+.kk h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4vw,58px);line-height:1.1;letter-spacing:-.02em}
+.bang{min-height:380px;position:relative}.ghim .bang{min-height:0}.bang svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bang text{font-family:"Patrick Hand",cursive;fill:#f6f5ea;font-size:46px}.bang .n{fill:none;stroke:#f6f5ea;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.bang .v{stroke:#ffdc7e}.bang text.v{fill:#ffdc7e;stroke:none}.bang .h{stroke:#ff9d8a}.bang text.h{fill:#ff9d8a;stroke:none}
+.giay{position:absolute;right:0;bottom:6%;width:min(350px,88%);background:#fffdf4;color:#1a1a1a;border-radius:4px;padding:20px 22px;box-shadow:0 22px 50px rgba(0,0,0,.35);transform:translateY(calc((1 - var(--g,0))*130%)) rotate(calc(3deg - (1 - var(--g,0))*12deg));opacity:min(1,calc(var(--g,0)*4))}
+.giay b{font-family:var(--serif);font-size:20px;font-weight:600;display:block;margin-bottom:8px}.giay p{font-size:15.5px;line-height:1.55;border-top:1px solid #dcdacb;padding:8px 0}.giay .d{position:absolute;right:14px;top:8px;font:400 44px/1 "Patrick Hand",cursive;color:#d8432e;transform:rotate(-9deg) scale(var(--dm,0))}
+.kk .kb{display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;padding-bottom:16px}.kk .kb li{position:relative;border-top:1px solid rgba(255,255,255,.3);padding-top:13px;font-size:17px;line-height:1.45}.kk .kb li::before{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;background:var(--vang);transform:scaleX(var(--q,0));transform-origin:0 0}.ghim .kb li{opacity:.45;transition:opacity .4s}.ghim .kb li.dang{opacity:1}
+@media(max-width:820px){.kk h2{font-size:32px}.kk .kb{grid-template-columns:1fr 1fr;gap:20px}.ghim .kk .kb{display:block}.ghim .kk .kb li{display:none}.ghim .kk .kb li.dang{display:block;font-size:18px;min-height:74px}.giay{left:6%;right:auto;bottom:2%}}
 </style>
 </head>
 <body>
 
 <div class="demo">Bản dựng thử của FwdLab · ảnh minh hoạ · Muốn làm web như này? <a href="https://zalo.me/0896207741" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap">Zalo FwdLab 0896 207 741</a></div>
 
-<!-- 1 đầu trang -->
 <header id="dau">
   <a class="logo" href="#">[Tên trung tâm]<small>Lớp học [Thầy / Cô ___]</small></a>
   <nav aria-label="Mục chính"><a href="#giao-vien">Giáo viên</a><a href="#lich">Lịch khai giảng</a><a href="#lop">Các lớp</a><a href="#hoc-thu">Học thử</a></nav>
@@ -248,7 +262,6 @@ footer{background:var(--xanh);color:#eef1f6;padding:clamp(40px,5vw,64px) var(--l
 </header>
 
 <main>
-<!-- 2 hero -->
 <section class="hero">
   <img src="anh/1511629091441-ee46146481b6-2400.jpg" alt="Thầy giáo giảng bài trên bảng xanh">
   <div class="trong">
@@ -257,7 +270,6 @@ footer{background:var(--xanh);color:#eef1f6;padding:clamp(40px,5vw,64px) var(--l
   </div>
 </section>
 
-<!-- 3 chữ khổng lồ + câu dẫn -->
 <section class="moi" id="troi">
   <div class="kv">
   <div class="troi a" data-v=".18"><img loading="lazy" src="anh/1544776193-352d25ca82cd-400.jpg" alt="Cô giáo kèm học sinh làm bài"></div>
@@ -269,7 +281,6 @@ footer{background:var(--xanh);color:#eef1f6;padding:clamp(40px,5vw,64px) var(--l
   <p class="dan">Ở [Tên trung tâm], thầy cô biết tên từng em, biết em yếu chỗ nào, và kèm tới khi em tự làm được bài.</p>
 </section>
 
-<!-- 4 mảng vàng: giáo viên -->
 <section class="mang vang" id="giao-vien">
   <p class="nho">Người đứng lớp</p>
   <h2 class="s">[Thầy / Cô Tên Giáo Viên], [__] năm dạy [môn ___]</h2>
@@ -288,10 +299,8 @@ footer{background:var(--xanh);color:#eef1f6;padding:clamp(40px,5vw,64px) var(--l
   </div>
 </section>
 
-<!-- 5 ảnh lớn -->
 <div class="anh-lon"><img loading="lazy" src="anh/1786293424429-c181dea1d5f3-2000.jpg" alt="Cô giáo cầm sách giảng cho nhóm học sinh"></div>
 
-<!-- 6 bốn cột -->
 <section class="cot4">
   <h2 class="s">Lớp học theo sức của từng em</h2>
   <div class="hang">
@@ -302,7 +311,6 @@ footer{background:var(--xanh);color:#eef1f6;padding:clamp(40px,5vw,64px) var(--l
   </div>
 </section>
 
-<!-- 7 mảng xanh: lịch khai giảng -->
 <section class="mang la" id="lich">
   <div class="lich-dau">
     <h2 class="s">Lịch khai giảng</h2>
@@ -316,7 +324,6 @@ footer{background:var(--xanh);color:#eef1f6;padding:clamp(40px,5vw,64px) var(--l
   </div>
 </section>
 
-<!-- 8 các lớp -->
 <section class="lop" id="lop">
   <p class="chu-to s" aria-hidden="true">Các lớp</p>
   <div class="the3">
@@ -326,25 +333,18 @@ footer{background:var(--xanh);color:#eef1f6;padding:clamp(40px,5vw,64px) var(--l
   </div>
 </section>
 
-<!-- 9 mảng hồng đất: một buổi học -->
-<section class="mang dat" id="mot-buoi">
-  <p class="nho">Một buổi học</p>
-  <h2 class="s">Một buổi học diễn ra thế nào</h2>
-  <div class="dat-luoi">
-    <img loading="lazy" src="anh/1623287073837-5b07d79739a3-1000.jpg" alt="Cô giáo xem bài của học sinh">
-    <div>
-      <p>Mỗi buổi [90] phút. Thầy cô chia buổi học thành bốn phần:</p>
-      <ol class="ds-ke">
-        <li>Chữa bài về nhà của buổi trước</li>
-        <li>Giảng phần mới, có ví dụ trên bảng</li>
-        <li>Làm bài tại lớp, thầy cô xem bài từng em</li>
-        <li>Giao bài về nhà, ghi nhận xét gửi phụ huynh</li>
-      </ol>
-    </div>
-  </div>
-</section>
+<section class="kc" id="mot-buoi"><div class="kk">
+  <h2>Một buổi học diễn ra thế nào</h2>
+  <div class="bang" aria-hidden="true"><svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid meet">
+    <g class="gA"><g data-a=".01" data-b=".07"><text x="10" y="60">Bài cũ:  3<tspan dy="-17" font-size=".62em">2</tspan><tspan dy="17">​</tspan> + 4<tspan dy="-17" font-size=".62em">2</tspan><tspan dy="17">​</tspan> = ?</text></g><g data-a=".08" data-b=".14"><text x="58" y="124">= 9 + 16 = 25</text></g><path class="n h ve" data-a=".15" data-b=".19" d="M300 108l16 20 34-48"/><path class="n v ve" data-a=".19" data-b=".22" d="M10 152c90-7 250 6 400-3"/></g>
+    <g class="gB"><path class="n ve" data-a=".25" data-b=".35" d="M760 150V400H1094Z"/><path class="n v ve" data-a=".35" data-b=".37" d="M760 374h26v26"/><text class="mo" data-a=".36" x="722" y="140">B</text><text class="mo" data-a=".365" x="722" y="428">A</text><text class="mo" data-a=".37" x="1104" y="428">C</text><text class="mo v" data-a=".385" x="716" y="290">3</text><text class="mo v" data-a=".395" x="910" y="452">4</text><text class="mo h" data-a=".41" x="946" y="256">?</text><path class="n h ve" data-a=".41" data-b=".45" d="M962 240m-34 0a34 34 0 1 0 68 0a34 34 0 1 0-68 0"/></g>
+    <g class="gC"><g data-a=".5" data-b=".56"><text x="10" y="232">BC<tspan dy="-17" font-size=".62em">2</tspan><tspan dy="17">​</tspan> = AB<tspan dy="-17" font-size=".62em">2</tspan><tspan dy="17">​</tspan> + AC<tspan dy="-17" font-size=".62em">2</tspan><tspan dy="17">​</tspan></text></g><g data-a=".57" data-b=".62"><text x="84" y="296">= 3<tspan dy="-17" font-size=".62em">2</tspan><tspan dy="17">​</tspan> + 4<tspan dy="-17" font-size=".62em">2</tspan><tspan dy="17">​</tspan> = 25</text></g><g data-a=".63" data-b=".67"><text x="10" y="372" class="v" style="font-size:58px">BC = 5</text></g><path class="n h ve" data-a=".67" data-b=".72" d="M-6 388c60 10 130 8 182-4M2 400c56 8 110 6 160-3"/></g>
+    <g class="phan" ><rect x="-7" y="-46" width="14" height="46" rx="6" fill="#fffef6"/><rect x="-7" y="-46" width="14" height="15" rx="6" fill="#ffdc7e"/></g>
+  </svg>
+  <div class="giay"><span class="d">10</span><b>Nhận xét buổi học</b><p>Con [tên học sinh] làm đúng bài tính cạnh huyền.</p><p>Về nhà: bài [__], trang [__].</p><p>Gửi phụ huynh qua Zalo sau giờ học.</p></div></div>
+  <ol class="kb"><li>Chữa bài về nhà của buổi trước</li><li>Giảng phần mới, có ví dụ trên bảng</li><li>Làm bài tại lớp, thầy cô xem bài từng em</li><li>Giao bài về nhà, ghi nhận xét gửi phụ huynh</li></ol>
+</div></section>
 
-<!-- 10 có hợp không -->
 <section class="hop">
   <div>
     <p class="nho">Phụ huynh đang tìm lớp cho con?</p>
@@ -355,7 +355,6 @@ footer{background:var(--xanh);color:#eef1f6;padding:clamp(40px,5vw,64px) var(--l
   <img loading="lazy" src="anh/1729095181716-67c05e26bc94-1000.jpg" alt="Các bạn học sinh ngồi cạnh nhau cười">
 </section>
 
-<!-- 11 ba lợi ích: uy tín -->
 <section class="loi">
   <h2 class="s">Vì sao phụ huynh yên tâm</h2>
   <div class="hang">
@@ -365,7 +364,6 @@ footer{background:var(--xanh);color:#eef1f6;padding:clamp(40px,5vw,64px) var(--l
   </div>
 </section>
 
-<!-- 12 ảnh tràn + thẻ tím: đăng ký học thử -->
 <section class="moi-hoc" id="hoc-thu">
   <img loading="lazy" src="anh/1490424660416-359912d314b3-2200.jpg" alt="">
   <div class="the-tim">
@@ -388,7 +386,6 @@ footer{background:var(--xanh);color:#eef1f6;padding:clamp(40px,5vw,64px) var(--l
 </section>
 </main>
 
-<!-- 13 chân trang -->
 <footer>
   <div class="ft-tren">
     <p>Trung tâm được cấp phép hoạt động và đặt tại [địa chỉ ___].</p>
@@ -429,6 +426,43 @@ const ds=document.getElementById('lich-ds');
 const buoc=()=>ds.querySelector('article').offsetWidth+22;
 document.getElementById('toi').onclick=()=>ds.scrollBy({left:buoc(),behavior:'smooth'});
 document.getElementById('lui').onclick=()=>ds.scrollBy({left:-buoc(),behavior:'smooth'});
+</script>
+<script>
+window.CANH={moc:[0,.24,.48,.75],cao:480,chu:'.hero h1',anh:'.lop .anh img,.lich-ds img,.dat-luoi>img',no:'.anh-lon',troi:'.hero>img',len:'.cot4>*,.loi article',
+dung(A){const N='http://www.w3.org/2000/svg',s=A.$('.bang svg');A.chu=A.$$('.bang g[data-a]').map((g,i)=>{const c=document.createElementNS(N,'clipPath'),r=document.createElementNS(N,'rect');c.id='cp'+i;c.append(r);s.prepend(c);g.setAttribute('clip-path',`url(#cp${i})`);return{g,r,a:+g.dataset.a,b:+g.dataset.b}});A.net=A.$$('.ve').map(e=>{e.setAttribute('pathLength',1);e.style.strokeDasharray='1 2';return{e,a:+e.dataset.a,b:+e.dataset.b}});A.mo=A.$$('.mo')},
+co(A){const n=A.kk.clientWidth<760,s=A.$('.bang svg');s.setAttribute('viewBox',n?'0 0 560 760':'0 0 1200 560');A.$('.gB').setAttribute('transform',n?'translate(-560 292) scale(.94)':'');A.$('.gC').setAttribute('transform',n?'translate(0 -22)':'');A.$('.gA').setAttribute('transform',n?'translate(0 -10)':'');A.n=n;A.chu.forEach(t=>{const b=t.g.firstElementChild.getBBox();t.x=b.x;t.y=b.y;t.w=b.width;t.h=b.height;t.r.setAttribute('x',b.x-4);t.r.setAttribute('y',b.y-8);t.r.setAttribute('height',b.height+20)});A.net.forEach(t=>t.L=t.e.getTotalLength());if(n)A.$('.gC').setAttribute('transform','translate(0 -30)')},
+ve(p,b,A){const {doan}=A;let but=null;const s=A.$('.bang svg');
+A.chu.forEach(t=>{const k=doan(p,t.a,t.b);t.r.setAttribute('width',Math.max(0,k*(t.w+10)));if(k>0&&k<1)but=[t.g,t.x+k*t.w,t.y+t.h*.62+Math.sin(k*46)*13]});
+A.net.forEach(t=>{const k=doan(p,t.a,t.b);t.e.style.strokeDashoffset=1-k;t.e.style.opacity=k?1:0;if(k>0&&k<1){const q=t.e.getPointAtLength(k*t.L);but=[t.e,q.x,q.y]}});
+A.mo.forEach(e=>e.style.opacity=doan(p,+e.dataset.a,+e.dataset.a+.012));
+const ph=A.$('.phan');if(but){const m=s.getScreenCTM().inverse().multiply(but[0].getScreenCTM()),x=m.a*but[1]+m.c*but[2]+m.e,y=m.b*but[1]+m.d*but[2]+m.f;ph.setAttribute('transform',`translate(${x} ${y}) rotate(32)`);ph.style.opacity=1}else ph.style.opacity=0;
+const g=A.$('.giay').style;g.setProperty('--g',A.em(doan(p,.76,.86)));g.setProperty('--dm',A.em(doan(p,.88,.92)));s.style.opacity=1-.55*doan(p,.77,.86)}};
+(()=>{const C=window.CANH,R=document.documentElement,fx=R.classList.contains('fx');
+const kep=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),kc=document.querySelector('.kc'),kk=kc.firstElementChild,li=[...kc.querySelectorAll('.kb>li')],moc=[...C.moc,1];
+const doan=(p,a,b)=>kep((p-a)/(b-a)),em=x=>1-Math.pow(1-x,3),io_=x=>x<.5?2*x*x:1-2*(1-x)*(1-x);
+const A={kep,doan,em,io:io_,kk,$:q=>kc.querySelector(q),$$:q=>[...kc.querySelectorAll(q)]};C.dung&&C.dung(A);
+const ve=p=>{let b=0;moc.forEach((m,i)=>{if(i<li.length&&p>=m)b=i});li.forEach((e,i)=>{e.classList.toggle('dang',i===b);e.classList.toggle('qua',i<b);e.style.setProperty('--q',doan(p,moc[i],moc[i+1]))});kk.dataset.b=b;C.ve(p,b,A)};
+if(!fx){C.co&&C.co(A);ve(1);return}
+// chữ đầu trang trồi lên từng từ
+const h=C.chu&&document.querySelector(C.chu);if(h){h.setAttribute('aria-label',h.textContent.trim());let i=0;const tach=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t?' ':'');return}const w=document.createElement('span');w.className='w';w.ariaHidden='true';const s=document.createElement('i');s.style.setProperty('--i',i++);s.textContent=t;w.append(s);f.append(w)});c.replaceWith(f)}else if(c.nodeType===1)tach(c)});tach(h);h.classList.add('tv');requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('vao')))}
+// ảnh mở lên, khối trồi lên (mỗi nhóm lệch nhịp)
+const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.__t.forEach(t=>{t.classList.add('vao');setTimeout(()=>t.classList.remove('mo-a','len-a','vao'),2400)});io.unobserve(e.target)}}),{threshold:.12});
+const gan=(q,k)=>q&&document.querySelectorAll(q).forEach(e=>{if(kc.contains(e))return;const ds=[...e.parentElement.children].filter(x=>x.matches(q));e.style.setProperty('--i',ds.indexOf(e)%4);e.classList.add(k);const dich=k==='mo-a'?e.parentElement:e;(dich.__t=dich.__t||[]).push(e);io.observe(dich)});
+gan(C.anh,'mo-a');gan(C.len,'len-a');
+// ảnh lớn nở ra kín khung theo cuộn; ảnh nền trôi chậm
+const no=C.no?[...document.querySelectorAll(C.no)]:[],troi=C.troi?[...document.querySelectorAll(C.troi)]:[];
+const do_=()=>{kc.style.setProperty('--cao',C.cao||430);kc.classList.add('ghim');C.co&&C.co(A);if(innerHeight<(C.thap||520)||kk.scrollHeight>kk.clientHeight+3){kc.classList.remove('ghim');C.co&&C.co(A);ve(1)}};
+let ps=-1,chay=false;
+const khung=()=>{const H=innerHeight;let con=false;
+ if(kc.classList.contains('ghim')){const r=kc.getBoundingClientRect(),p=kep(-r.top/(r.height-H));if(ps<0)ps=p;ps+=(p-ps)*.16;if(Math.abs(p-ps)>.0004)con=true;else ps=p;if(r.top<H&&r.bottom>0)ve(ps)}
+ no.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<H&&r.bottom>0){const k=em(kep((H-r.top)/(H*.85)));e.style.clipPath=k===1?'':`inset(${(1-k)*16}% ${(1-k)*(innerWidth<700?9:22)}% ${(1-k)*10}%)`;const i=e.querySelector('img');if(i)i.style.transform=`scale(${1.22-.2*k})`}});
+ troi.forEach(e=>{if(getComputedStyle(e).position!=='absolute'){e.style.transform='';return}const r=e.parentElement.getBoundingClientRect();if(r.top<H&&r.bottom>0)e.style.transform=`translate3d(0,${((r.top+r.height/2-H/2)/H*-7).toFixed(2)}%,0) scale(1.16)`});
+ if(con)requestAnimationFrame(khung);else chay=false};
+const goi=()=>{if(!chay){chay=true;requestAnimationFrame(khung)}};
+addEventListener('scroll',goi,{passive:true});let W0=innerWidth,H0=innerHeight;addEventListener('resize',()=>{if(innerWidth!==W0||Math.abs(innerHeight-H0)>140){W0=innerWidth;H0=innerHeight;do_()}goi()});
+document.fonts.ready.then(()=>{do_();goi()});do_();goi();
+if(C.lien){let t=false;const f=n=>{if(t){C.lien(n,A);requestAnimationFrame(f)}};new IntersectionObserver(([e])=>{const c=t;t=e.isIntersecting;if(t&&!c)requestAnimationFrame(f)}).observe(kc)}
+})();
 </script>
 </body>
 </html>

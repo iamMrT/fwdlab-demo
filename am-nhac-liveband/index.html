@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Bản dựng thử: website đơn vị âm nhạc, liveband, phòng tập, lớp học.">
+<meta property="og:type" content="website"><meta property="og:title" content="Win Music · Âm nhạc, liveband, lớp học · FwdLab"><meta property="og:description" content="Bản dựng thử: website đơn vị âm nhạc, liveband, phòng tập, lớp học.">
+<meta property="og:url" content="https://iammrt.github.io/fwdlab-demo/am-nhac-liveband/"><meta property="og:image" content="https://iammrt.github.io/fwdlab-demo/am-nhac-liveband/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Win Music · Âm nhạc, liveband, lớp học · bản dựng thử FwdLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0c0b;--bg2:#161412;--bg3:#1f1c19;--ink:#f3efe8;--mut:#a89f95;--ac:#ff7a2f;--ac2:#ffb37a;--ln:#2c2824;--ok:#4ade80}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,select,textarea{font:inherit;color:inherit}
+.D{font-family:'Unbounded',sans-serif;letter-spacing:-.02em;line-height:1.05}
+/* demo bar */
+.bar{position:sticky;top:0;z-index:60;background:#000;border-bottom:1px solid #222;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;font-size:13px;flex-wrap:wrap}
+.seg{display:flex;background:#1c1b1a;border-radius:99px;padding:3px}
+.seg button{border:0;background:none;padding:6px 13px;border-radius:99px;cursor:pointer;font-weight:600;color:#cfc8bf;position:relative}
+.seg button.on{background:var(--ink);color:#111}
+.bar .lab{color:#b9b1a7}
+.nb{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:#dc2626;color:#fff;font-size:11px;margin-left:5px;padding:0 4px}
+/* nav */
+.nav{position:sticky;top:46px;z-index:50;background:rgba(13,12,11,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.nav .in{max-width:1280px;margin:auto;display:flex;align-items:center;gap:22px;padding:14px 24px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded',sans-serif;font-weight:800;font-size:18px;letter-spacing:.02em}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font-style:normal;color:#111;font-size:14px}
+.links{display:flex;gap:18px;margin-left:auto;font-size:14px;font-weight:500}
+.links a{color:#d8d1c8;padding:4px 0;border-bottom:2px solid transparent}.links a:hover,.links a.cur{color:var(--ink);border-color:var(--ac)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--ac);color:#111;font-weight:700;padding:11px 20px;border-radius:99px;font-size:14px;white-space:nowrap}
+.btn:hover{background:var(--ac2)}.btn.gh{background:transparent;color:var(--ink);border:1px solid #4a443e}.btn.gh:hover{border-color:var(--ac)}
+.burg{display:none;background:none;border:0;cursor:pointer;margin-left:auto;width:40px;height:40px}
+.burg span{display:block;height:2px;background:var(--ink);margin:6px 8px}
+.mm{display:none;position:fixed;inset:0;z-index:70;background:var(--bg);padding:90px 28px 28px;flex-direction:column;gap:6px}
+.mm.on{display:flex}.mm a{font-family:'Unbounded',sans-serif;font-size:26px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.mm .x{position:absolute;top:56px;right:20px;background:none;border:0;font-size:30px;cursor:pointer;color:var(--ink)}
+/* layout */
+.wrap{max-width:1280px;margin:auto;padding:0 24px}
+section{padding:96px 0}
+.ey{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ac);font-weight:700;margin-bottom:14px}
+h2.D{font-size:clamp(30px,4.4vw,56px);margin-bottom:18px}
+.lead{color:var(--mut);max-width:620px;font-size:17px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+/* hero */
+.hero{position:relative;min-height:calc(100vh - 120px);display:flex;align-items:flex-end;overflow:hidden;padding:0}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.14) translate(-1%,-1%)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,11,.25) 0%,rgba(13,12,11,.5) 45%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:64px}
+.hero h1{font-size:clamp(46px,9.4vw,138px);font-weight:800;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.hero p{max-width:560px;color:#e3ddd4;font-size:18px;margin:22px 0 30px}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:18px;margin-right:10px;vertical-align:middle}
+.eq b{width:3px;background:var(--ac);animation:eq 1s ease-in-out infinite}
+.eq b:nth-child(2){animation-delay:.2s}.eq b:nth-child(3){animation-delay:.4s}.eq b:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+.mq{overflow:hidden;border-block:1px solid var(--ln);padding:18px 0;background:var(--bg2)}
+.mq div{display:flex;gap:48px;white-space:nowrap;animation:mq 26s linear infinite;width:max-content}
+.mq span{font-family:'Unbounded',sans-serif;font-size:22px;color:#d8d1c8}.mq span b{color:var(--ac);margin-right:48px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* cards */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.sv{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;display:flex;align-items:flex-end;border:1px solid var(--ln)}
+.sv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.sv:hover img{transform:scale(1.07)}
+.sv:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.88))}
+.sv div{position:relative;z-index:2;padding:22px}.sv .n{font-size:12px;color:var(--ac2);font-weight:700;letter-spacing:.15em}
+.sv h3{font-family:'Unbounded',sans-serif;font-size:20px;margin:6px 0}.sv p{font-size:14px;color:#d8d1c8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.stats div{padding:34px 24px;border-right:1px solid var(--ln)}.stats div:last-child{border:0}
+.stats b{font-family:'Unbounded',sans-serif;font-size:clamp(26px,5.4vw,46px);display:block;color:var(--ink)}.stats span{color:var(--mut);font-size:14px}
+.pj{border-radius:16px;overflow:hidden;background:var(--bg2);border:1px solid var(--ln);display:block;transition:border-color .2s}
+.pj:hover{border-color:var(--ac)}.pj .im{aspect-ratio:16/10;overflow:hidden;position:relative}.pj img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.pj:hover img{transform:scale(1.05)}
+.pj .b{padding:18px 20px 22px}.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);border:1px solid #5a3a26;border-radius:99px;padding:3px 10px}
+.pj h3{font-size:18px;margin:10px 0 4px;font-weight:700}.pj p{color:var(--mut);font-size:14px}
+.play{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--ac);display:grid;place-items:center;color:#111;font-size:16px}
+.tl{text-align:left}.tl .ph{aspect-ratio:4/5;border-radius:16px;overflow:hidden;margin-bottom:14px;position:relative}
+.tl img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .4s}.tl:hover img{filter:none}
+.tl h3{font-size:18px;font-weight:700}.tl p{color:var(--mut);font-size:14px}
+.crs{background:var(--bg2);border:1px solid var(--ln);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.crs h3{font-family:'Unbounded',sans-serif;font-size:19px}.crs .meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+.crs .pr{font-size:22px;font-weight:800;color:var(--ac2);margin-top:auto}
+.nw{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--ln);align-items:center}
+.nw img{width:120px;height:84px;object-fit:cover;border-radius:10px}.nw h3{font-size:17px;font-weight:700}.nw p{color:var(--mut);font-size:13px}
+.cta{border-radius:26px;padding:70px 48px;background:linear-gradient(120deg,#ff7a2f,#ff4d2f);color:#111;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta h2{font-size:clamp(28px,4vw,52px)}.cta .btn{background:#111;color:var(--ink)}.cta .btn:hover{background:#2a2622}
+.cta .btn.gh{background:transparent;color:#111;border-color:#111}
+/* page head */
+.ph1{padding:80px 0 46px;border-bottom:1px solid var(--ln)}.ph1 h1{font-size:clamp(40px,7vw,96px);text-transform:uppercase}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:16px}.crumb a:hover{color:var(--ac)}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}.flt button{background:var(--bg2);border:1px solid var(--ln);padding:8px 16px;border-radius:99px;cursor:pointer;font-size:14px;color:#d8d1c8}
+.flt button.on{background:var(--ink);color:#111;border-color:var(--ink)}
+.dh{position:relative;height:62vh;min-height:380px;overflow:hidden}.dh img{width:100%;height:100%;object-fit:cover}
+.dh:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--bg))}
+.dh .wrap{position:absolute;left:0;right:0;bottom:30px;z-index:2}.dh h1{font-size:clamp(34px,6vw,80px);text-transform:uppercase}
+.art{max-width:760px}.art p{margin-bottom:18px;color:#ddd6cd;font-size:17px}.art h3{font-family:'Unbounded',sans-serif;font-size:22px;margin:30px 0 12px}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}.pk div{background:var(--bg2);border:1px solid var(--ln);border-radius:14px;padding:20px}
+.pk b{display:block;font-size:16px}.pk span{color:var(--ac2);font-weight:800;font-size:19px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.steps div{border-top:2px solid var(--ac);padding-top:14px;color:#d8d1c8;font-size:14px}
+.steps div:before{counter-increment:s;content:"0" counter(s);display:block;font-family:'Unbounded',sans-serif;font-size:22px;color:var(--ink);margin-bottom:6px}
+.side{background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:26px;position:sticky;top:140px}
+.two{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:start}
+.player{background:var(--bg2);border:1px solid var(--ln);border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;margin:20px 0}
+.player button{width:52px;height:52px;border-radius:50%;border:0;background:var(--ac);color:#111;font-size:18px;cursor:pointer;flex:none}
+.wave{flex:1;display:flex;align-items:center;gap:2px;height:48px}.wave i{flex:1;background:#4a443e;border-radius:2px}.wave i.on{background:var(--ac)}
+.player small{color:var(--mut);font-variant-numeric:tabular-nums}
+.gear{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.gr{background:var(--bg2);border:1px solid var(--ln);border-radius:16px;padding:24px}
+.gr h3{font-family:'Unbounded',sans-serif;font-size:18px;margin-bottom:14px;color:var(--ac2)}.gr li{list-style:none;padding:10px 0;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;gap:10px;font-size:15px}.gr li span{color:var(--mut);font-size:13px;text-align:right}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:40px}.ci{display:flex;flex-direction:column;gap:16px}.ci div{padding:18px 0;border-bottom:1px solid var(--ln)}.ci small{color:var(--mut);display:block;font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.map{border-radius:18px;min-height:320px;background:repeating-linear-gradient(45deg,#181614 0 12px,#1c1a17 12px 24px);display:grid;place-items:center;color:var(--mut);border:1px solid var(--ln)}
+form.f{display:grid;gap:12px}.f label{font-size:13px;color:var(--mut)}.f input,.f select,.f textarea{width:100%;background:var(--bg3);border:1px solid #3a352f;border-radius:10px;padding:12px 14px;margin-top:4px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--ac);border-color:transparent}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mut)}.ck input{width:auto;margin-top:4px}
+.err{color:#fca5a5;font-size:13px;min-height:18px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin:12px 0}
+.slots button{padding:10px 0;border-radius:10px;border:1px solid #3a352f;background:var(--bg3);cursor:pointer;font-weight:600}
+.slots button.bk{opacity:.35;cursor:not-allowed;text-decoration:line-through}.slots button.sel{background:var(--ac);color:#111;border-color:var(--ac)}
+.rooms{display:flex;gap:10px;flex-wrap:wrap}.rooms button{flex:1;min-width:150px;text-align:left;padding:14px;border-radius:12px;border:1px solid #3a352f;background:var(--bg3);cursor:pointer}
+.rooms button.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}.rooms small{display:block;color:var(--mut)}
+footer{border-top:1px solid var(--ln);padding:60px 0 40px;color:var(--mut);font-size:14px}
+footer .g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}footer h4{color:var(--ink);font-size:14px;margin-bottom:12px}footer a{display:block;padding:3px 0}footer a:hover{color:var(--ac)}
+.fl{position:fixed;right:18px;bottom:18px;z-index:55;display:flex;flex-direction:column;gap:10px}
+.fl button{width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-weight:700;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.fl .z{background:#0068ff}.fl .m{background:#7b3cff}.fl .c{background:#16a34a}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(120px);background:#fff;color:#111;padding:12px 20px;border-radius:12px;font-size:14px;z-index:90;transition:transform .3s;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.on{transform:translateX(-50%)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+/* admin */
+#adm{display:none;background:#f6f5f3;color:#1b1a19;min-height:calc(100vh - 46px)}
+#adm.on{display:grid;grid-template-columns:240px 1fr}
+.sd{background:#fff;border-right:1px solid #e6e2dc;padding:22px 14px;position:sticky;top:46px;height:calc(100vh - 46px);overflow:auto}
+.sd .logo{color:#1b1a19;margin:0 8px 24px;font-size:15px}.sd button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:15px;color:#3b3733}
+.sd button.on{background:#1b1a19;color:#fff}.sd button:hover:not(.on){background:#f1eee9}
+.mn{padding:30px 34px;min-width:0}.mn h1{font-family:'Unbounded',sans-serif;font-size:28px;margin-bottom:4px}.mn .sub{color:#6b645c;margin-bottom:24px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.kp div{background:#fff;border:1px solid #e6e2dc;border-radius:14px;padding:18px}
+.kp div.dk{background:#1b1a19;color:#fff}.kp small{color:#6b645c;font-size:13px}.kp div.dk small{color:#c8c1b8}.kp b{display:block;font-size:30px;margin:6px 0 2px}.kp i{font-style:normal;font-size:12px;color:#15803d;font-weight:600}.kp div.dk i{color:#86efac}
+.cd{background:#fff;border:1px solid #e6e2dc;border-radius:14px;padding:20px;margin-bottom:16px}.cd h3{font-size:16px;margin-bottom:14px}
+.row2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.ch{display:flex;align-items:flex-end;gap:5px;height:170px}.ch i{flex:1;background:#f3c9a8;border-radius:4px 4px 0 0}.ch i:last-child{background:#c2410c}
+.chip{display:inline-block;background:#f6efe7;border-radius:99px;padding:6px 12px;margin:0 6px 8px 0;font-size:14px}.chip b{color:#c2410c;margin-left:4px}
+.br{margin-bottom:12px}.br div{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}.br span{display:block;height:7px;border-radius:5px;background:#efe9e2}.br span i{display:block;height:100%;border-radius:5px;background:#c2410c}
+table.t{width:100%;border-collapse:collapse;font-size:14px}.t th{text-align:left;color:#6b645c;font-weight:600;padding:10px;border-bottom:1px solid #e6e2dc}.t td{padding:10px;border-bottom:1px solid #f0ece6;vertical-align:middle}
+.t img{width:56px;height:40px;object-fit:cover;border-radius:6px}
+.t input[type=text]{border:1px solid #e6e2dc;border-radius:8px;padding:6px 8px;width:100%;background:#fff}
+.sw{appearance:none;width:38px;height:22px;border-radius:11px;background:#d6d0c8;position:relative;cursor:pointer;vertical-align:middle}.sw:checked{background:#16a34a}.sw:before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}.sw:checked:before{left:19px}
+.ab{border:0;background:#1b1a19;color:#fff;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:600}.ab.l{background:#fff;color:#1b1a19;border:1px solid #d6d0c8}
+.af{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end}.af label{font-size:13px;color:#6b645c}.af input,.af select,.af textarea{width:100%;border:1px solid #d6d0c8;border-radius:10px;padding:10px 12px;margin-top:4px;background:#fff}
+.pick{display:flex;gap:8px;flex-wrap:wrap}.pick img{width:74px;height:52px;object-fit:cover;border-radius:8px;cursor:pointer;border:3px solid transparent}.pick img.on{border-color:#c2410c}
+.st{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#eef2ff;color:#3730a3}.st.g{background:#dcfce7;color:#166534}.st.o{background:#ffedd5;color:#9a3412}.st.r{background:#fee2e2;color:#991b1b}
+.serp{border:1px solid #e6e2dc;border-radius:12px;padding:14px;background:#fff;font-family:Arial,sans-serif}.serp .u{font-size:12px;color:#202124}.serp .tt{color:#1a0dab;font-size:19px;margin:2px 0}.serp .ds{color:#4d5156;font-size:13px}
+.cal{display:grid;grid-template-columns:70px repeat(2,1fr);font-size:13px;border:1px solid #e6e2dc;border-radius:12px;overflow:hidden}.cal div{padding:8px;border-bottom:1px solid #f0ece6;border-right:1px solid #f0ece6;min-height:38px}.cal .h{background:#faf8f5;font-weight:700}
+.cal .bkd{background:#ffedd5;color:#9a3412;font-weight:600}
+.stack{width:100%}
+@media(max-width:1100px){.links{display:none}.burg{display:block}.nav .btn{display:none}.g4{grid-template-columns:1fr 1fr}.gear{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){section{padding:64px 0}.g3,.g2,.two,.ct,.pk{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div{border-bottom:1px solid var(--ln)}
+.steps{grid-template-columns:1fr 1fr}footer .g{grid-template-columns:1fr 1fr}.gear{grid-template-columns:1fr}.side{position:static}.cta{padding:44px 26px}
+#adm.on{grid-template-columns:1fr}.sd{position:static;height:auto;display:flex;overflow-x:auto;gap:4px;padding:10px}.sd .logo{display:none}.sd button{white-space:nowrap;width:auto}
+.mn{padding:20px 14px}.kp,.row2,.af{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}
+table.stack thead{display:none}table.stack tr{display:block;border:1px solid #e6e2dc;border-radius:12px;margin-bottom:10px;padding:6px}table.stack td{display:flex;justify-content:space-between;gap:10px;border:0;padding:6px}table.stack td:before{content:attr(data-l);color:#6b645c;font-size:12px}}
+@media(max-width:520px){.g4{grid-template-columns:1fr}.bar{justify-content:center}.bar .lab{display:none}.nav{top:88px}.kp,.af{grid-template-columns:1fr}.nw{grid-template-columns:90px 1fr}.nw img{width:90px;height:66px}.hero h1{font-size:36px}.stats div{padding:24px 14px}h2.D{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="bar">
+ <div class="seg" role="group" aria-label="Chọn phương án"><button id="pL" class="on">Phương án 1 · Gọn</button><button id="pF">Phương án 2 · Đầy đủ</button></div>
+ <span class="lab">Bản dựng thử của FwdLab · ảnh minh hoạ · Muốn làm web như này? <a href="https://zalo.me/0896207741" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap">Zalo FwdLab 0896 207 741</a></span>
+ <div class="seg" role="group" aria-label="Chế độ xem"><button id="mSite" class="on">Khách xem website</button><button id="mAdm">Trang quản trị<span class="nb" id="nb" hidden>0</span></button></div>
+</div>
+<div id="site">
+ <nav class="nav"><div class="in">
+  <a href="#/" class="logo" aria-label="Win Music trang chủ"><i>W</i>WIN MUSIC</a>
+  <div class="links" id="links"></div>
+  <a href="#/lien-he" class="btn" id="navCta">Liên hệ</a>
+  <button class="burg" id="burg" aria-label="Mở menu"><span></span><span></span><span></span></button>
+ </div></nav>
+ <div class="mm" id="mm"><button class="x" id="mmx" aria-label="Đóng menu">×</button><div id="mml" style="display:flex;flex-direction:column"></div></div>
+ <main id="view"></main>
+ <footer><div class="wrap"><div class="g">
+  <div><a href="#/" class="logo" style="color:var(--ink);margin-bottom:14px"><i>W</i>WIN MUSIC</a><p>Sản xuất âm nhạc · Liveband · Phòng tập · Lớp học nhạc.<br>Số 12 đường Mẫu, Quận Mẫu, TP.HCM · 09xx xxx xxx</p></div>
+  <div><h4>Dịch vụ</h4><a href="#/dich-vu/san-xuat">Sản xuất âm nhạc</a><a href="#/dich-vu/liveband">Liveband sự kiện</a><a href="#/dich-vu/phong-tap">Phòng tập nhạc</a><a href="#/education">Lớp học</a></div>
+  <div><h4>Khám phá</h4><a href="#/du-an">Dự án</a><a href="#/talent">Talent</a><a href="#/thiet-bi">Thiết bị</a><a href="#/tin-tuc">Tin tức</a></div>
+  <div><h4>Công ty</h4><a href="#/gioi-thieu">Giới thiệu</a><a href="#/lien-he">Liên hệ</a><a href="#/chinh-sach">Chính sách bảo mật</a></div>
+ </div><p style="margin-top:40px">© 2026 Win Music. Website demo do FwdLab thực hiện.</p></div></footer>
+ <div class="fl"><button class="z" data-ct="zalo" aria-label="Nhắn Zalo">Zalo</button><button class="m" data-ct="mess" aria-label="Nhắn Messenger">Chat</button><button class="c" data-ct="call" aria-label="Gọi điện">Gọi</button></div>
+</div>
+<div id="adm"><aside class="sd" id="sd"></aside><div class="mn" id="mn"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+const IMG=n=>'anh/'+n+'.jpg';
+const S={
+ sv:[
+  {id:'san-xuat',t:'Sản xuất âm nhạc',img:'studio',d:'Hoà âm phối khí, thu âm, mix và master cho ca khúc, nhạc quảng cáo, nhạc phim.',pk:[['Beat và hoà âm','từ 5.000.000đ'],['Thu âm 1 ca khúc','từ 1.500.000đ'],['Mix và master','từ 2.000.000đ']],st:['Nghe ý tưởng, demo','Hoà âm, phối khí','Thu âm tại studio','Mix, master, bàn giao']},
+  {id:'liveband',t:'Liveband sự kiện',img:'stage',d:'Ban nhạc sống cho tiệc cưới, year end party, khai trương, đêm nhạc acoustic.',pk:[['Acoustic 3 người','từ 6.000.000đ'],['Band 5 người','từ 15.000.000đ'],['Full show và âm thanh','từ 30.000.000đ']],st:['Trao đổi sự kiện','Lên setlist','Tổng duyệt','Biểu diễn']},
+  {id:'phong-tap',t:'Phòng tập nhạc',img:'drums',d:'Phòng tập cách âm, đầy đủ trống, amply, micro. Mở cửa 9:00 đến 22:00 mỗi ngày.',pk:[['Phòng A · Band','200.000đ/giờ'],['Phòng B · Acoustic','120.000đ/giờ'],['Gói 10 giờ','1.600.000đ']],st:['Chọn phòng','Chọn giờ','Xác nhận','Đến tập']},
+  {id:'lop-hoc',t:'Lớp học nhạc',img:'guitar',d:'Guitar, trống, thanh nhạc, piano và sản xuất nhạc trên máy tính, học 1 kèm 1 hoặc nhóm nhỏ.',pk:[['Học thử','Miễn phí'],['Khoá 8 buổi','từ 2.400.000đ'],['Học 1 kèm 1','từ 450.000đ/buổi']],st:['Kiểm tra trình độ','Xếp lớp','Học và luyện tập','Biểu diễn cuối khoá']}],
+ tl:[{id:'minh-khoa',n:'Minh Khoa',r:'Guitar · Music director',img:'guitar',b:'12 năm biểu diễn, phụ trách hoà âm cho liveband và giảng dạy guitar.'},{id:'lan-anh',n:'Lan Anh',r:'Vocal',img:'mic',b:'Giọng ca chính của band, chuyên pop ballad và jazz.'},{id:'quoc-bao',n:'Quốc Bảo',r:'Drums',img:'drums',b:'Tay trống phòng thu và sân khấu, giảng viên lớp trống.'},{id:'thao-vy',n:'Thảo Vy',r:'Piano · Keys',img:'sheet',b:'Tốt nghiệp nhạc viện, phụ trách lớp piano.'},{id:'duc-huy',n:'Đức Huy',r:'Bass',img:'stage',b:'Bassist liveband, có kinh nghiệm biểu diễn hơn 300 sự kiện.'},{id:'tung-lam',n:'Tùng Lâm',r:'Producer · Mix engineer',img:'mixer',b:'Sản xuất, mix và master cho nghệ sĩ độc lập và thương hiệu.'}],
+ cs:[{id:'guitar',t:'Guitar cơ bản',lv:'Mới bắt đầu',du:'8 buổi · 90 phút',p:'2.400.000đ',img:'guitar',tc:'minh-khoa'},{id:'trong',t:'Trống cơ bản',lv:'Mới bắt đầu',du:'8 buổi · 60 phút',p:'2.800.000đ',img:'drums',tc:'quoc-bao'},{id:'thanh-nhac',t:'Thanh nhạc',lv:'Mọi trình độ',du:'10 buổi · 60 phút',p:'3.500.000đ',img:'mic',tc:'lan-anh'},{id:'piano',t:'Piano đệm hát',lv:'Cơ bản',du:'10 buổi · 60 phút',p:'3.200.000đ',img:'sheet',tc:'thao-vy'},{id:'producer',t:'Sản xuất nhạc trên máy tính',lv:'Trung cấp',du:'12 buổi · 120 phút',p:'5.900.000đ',img:'mixer',tc:'tung-lam'}],
+ pj:[{id:'mua-ha',t:'Single "Mùa hạ cuối"',c:'Sản xuất',img:'studio',y:'2026',d:'Hoà âm, thu âm và mix cho ca khúc pop ballad của nghệ sĩ độc lập.',a:1,show:1},{id:'yep',t:'Year End Party công ty công nghệ',c:'Liveband',img:'crowd',y:'2026',d:'Band 6 người và hệ thống âm thanh cho 800 khách.',show:1},{id:'tvc',t:'Nhạc quảng cáo thương hiệu cà phê',c:'Sản xuất',img:'mixer',y:'2026',d:'Sáng tác và sản xuất nhạc nền TVC 30 giây.',a:1,show:1},{id:'showcase',t:'Showcase học viên 2026',c:'Education',img:'stage',y:'2026',d:'Đêm biểu diễn cuối khoá của hơn 40 học viên.',show:1},{id:'acoustic',t:'Acoustic night tại café',c:'Liveband',img:'mic',y:'2025',d:'Đêm nhạc acoustic hằng tuần, trio guitar, vocal, cajon.',show:1},{id:'cuoi',t:'Liveband tiệc cưới ngoài trời',c:'Liveband',img:'guitar',y:'2025',d:'Band 5 người cho lễ cưới 300 khách.',show:1}],
+ gr:[{c:'Phòng thu',it:[['Micro condenser phòng thu','2 chiếc'],['Soundcard 16 kênh','1 bộ'],['Loa kiểm âm','2 cặp'],['Phòng thu cách âm','1 phòng']]},{c:'Nhạc cụ',it:[['Trống 5 bộ phận','2 bộ'],['Amply guitar và bass','4 chiếc'],['Đàn phím 88 phím','2 chiếc'],['Cajon, percussion','đủ bộ']]},{c:'Âm thanh sự kiện',it:[['Mixer kỹ thuật số 32 kênh','2 bộ'],['Loa line array','8 thùng'],['In-ear monitor không dây','6 bộ'],['Đèn sân khấu cơ bản','12 chiếc']]}],
+ nw:[{id:'chon-band',t:'Chọn liveband cho tiệc cưới: 5 điều cần hỏi trước',img:'crowd',dt:'28/11/2026',d:'Số người, setlist, âm thanh và thời lượng: những điều giúp tiệc cưới trọn vẹn.'},{id:'thu-am',t:'Chuẩn bị gì trước buổi thu âm đầu tiên?',img:'studio',dt:'20/11/2026',d:'Luyện bài, giữ giọng và những lưu ý giúp buổi thu nhanh, đẹp.'},{id:'hoc-guitar',t:'Học guitar ở tuổi đi làm: bắt đầu từ đâu?',img:'guitar',dt:'12/11/2026',d:'Lộ trình 8 buổi cho người bận rộn, mỗi tuần 2 buổi.'},{id:'showcase',t:'Nhìn lại Showcase học viên 2026',img:'stage',dt:'05/11/2026',d:'Hơn 40 học viên lên sân khấu sau 3 tháng học.'}],
+ content:{hero1:'Âm nhạc',hero2:'sống',hero3:'từ đây',heroP:'Studio sản xuất, ban nhạc sống, phòng tập và lớp học nhạc dưới một mái nhà. Từ ý tưởng đầu tiên đến sân khấu lớn.'},
+ ana:{v:5284,ct:{zalo:212,mess:96,call:54},kw:{'phòng tập nhạc':71,'liveband đám cưới':58,'học guitar':44,'thu âm':39,'piano':17}},
+ bk:[],leads:[],regs:[]
+};
+let plan='lite',mode='site',CUR='#/';
+const save=()=>{try{localStorage.setItem('wm',JSON.stringify({S,plan}))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem('wm')||'null');if(o&&o.S&&o.S.sv){Object.assign(S,o.S);plan=o.plan||'lite'}}catch(e){}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function track(k,msg){S.ana.ct[k]=(S.ana.ct[k]||0)+1;save();
+ if(k==='zalo'){const m=msg||'Chào Win Music, mình cần tư vấn.';navigator.clipboard&&navigator.clipboard.writeText(m).catch(()=>{});toast('Đã sao chép lời nhắn, đang mở Zalo… (demo)')}
+ else if(k==='mess')toast('Mở Messenger với lời nhắn soạn sẵn (demo)');else toast('Gọi 09xx xxx xxx (demo)')}
+const NAV=[['#/gioi-thieu','Giới thiệu'],['#/dich-vu','Dịch vụ'],['#/talent','Talent'],['#/education','Education'],['#/du-an','Dự án'],['#/thiet-bi','Thiết bị'],['#/tin-tuc','Tin tức'],['#/lien-he','Liên hệ']];
+function navR(){const all=plan==='full'?[...NAV.slice(0,7),['#/dat-lich','Đặt phòng tập'],NAV[7]]:NAV;
+ $('#links').innerHTML=all.map(([h,t])=>`<a href="${h}">${t}</a>`).join('');
+ $('#mml').innerHTML=all.map(([h,t])=>`<a href="${h}">${t}</a>`).join('');
+ const c=$('#navCta');if(plan==='full'){c.textContent='Đặt phòng tập';c.setAttribute('href','#/dat-lich')}else{c.textContent='Liên hệ';c.setAttribute('href','#/lien-he')}
+ $$('#links a').forEach(a=>a.classList.toggle('cur',CUR.startsWith(a.getAttribute('href'))))}
+const head=(ey,t,lead,cr)=>`<div class="ph1"><div class="wrap">${cr?`<div class="crumb">${cr}</div>`:''}<div class="ey">${ey}</div><h1 class="D">${t}</h1>${lead?`<p class="lead" style="margin-top:18px">${lead}</p>`:''}</div></div>`;
+const pjCard=p=>`<a class="pj rv" href="#/du-an/${p.id}"><div class="im"><img src="${IMG(p.img)}" alt="${esc(p.t)}" loading="lazy">${p.a?'<span class="play" aria-hidden="true">▶</span>':''}</div><div class="b"><span class="tag">${esc(p.c)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div></a>`;
+const tlCard=t=>`<a class="tl rv" href="#/talent/${t.id}"><div class="ph"><img src="${IMG(t.img)}" alt="${esc(t.n)}" loading="lazy"></div><h3>${esc(t.n)}</h3><p>${esc(t.r)}</p></a>`;
+const csCard=c=>`<a class="crs rv" href="#/education/${c.id}"><span class="tag" style="align-self:flex-start">${esc(c.lv)}</span><h3>${esc(c.t)}</h3><div class="meta"><span>${esc(c.du)}</span><span>GV: ${esc((S.tl.find(t=>t.id===c.tc)||{}).n||'')}</span></div><div class="pr">${esc(c.p)}</div></a>`;
+const nwRow=n=>`<a class="nw rv" href="#/tin-tuc/${n.id}"><img src="${IMG(n.img)}" alt="" loading="lazy"><div><p>${esc(n.dt)}</p><h3>${esc(n.t)}</h3><p>${esc(n.d)}</p></div></a>`;
+const ctaB=()=>`<section><div class="wrap"><div class="cta rv"><div><div class="ey" style="color:#111">Sẵn sàng bắt đầu?</div><h2 class="D">Kể cho chúng tôi<br>dự án của bạn</h2></div><div style="display:flex;gap:10px;flex-wrap:wrap">${plan==='full'?'<a class="btn" href="#/dat-lich">Đặt phòng tập</a>':''}<a class="btn ${plan==='full'?'gh':''}" href="#/lien-he">Nhận tư vấn</a></div></div></div></section>`;
+function home(){const c=S.content;const pjs=S.pj.filter(p=>p.show);
+ return `<section class="hero"><img src="${IMG('stage')}" alt="Ban nhạc biểu diễn trên sân khấu"><div class="wrap"><div class="ey"><span class="eq"><b></b><b></b><b></b><b></b></span>Production · Liveband · Studio · Education</div>
+ <h1 class="D">${esc(c.hero1)}<br><em>${esc(c.hero2)}</em> ${esc(c.hero3)}</h1><p>${esc(c.heroP)}</p>
+ <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#/dich-vu">Xem dịch vụ</a><a class="btn gh" href="#/du-an">Nghe dự án</a></div></div></section>
+ <div class="mq" aria-hidden="true"><div>${Array(2).fill(S.sv.map(s=>`<span>${s.t}<b>✦</b></span>`).join('')).join('')}</div></div>
+ <section><div class="wrap"><div class="hd"><div><div class="ey">Dịch vụ</div><h2 class="D">Một nơi cho<br>mọi nhu cầu âm nhạc</h2></div><p class="lead">Từ phòng thu đến sân khấu, đội ngũ nhạc công và kỹ thuật viên đồng hành cùng bạn ở từng bước.</p></div>
+ <div class="g4">${S.sv.map((s,i)=>`<a class="sv rv" href="${s.id==='lop-hoc'?'#/education':'#/dich-vu/'+s.id}"><img src="${IMG(s.img)}" alt="${esc(s.t)}" loading="lazy"><div><span class="n">0${i+1}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></a>`).join('')}</div></div></section>
+ <div class="wrap"><div class="stats rv">${[['8+','năm hoạt động'],['500+','sự kiện liveband'],['120+','ca khúc sản xuất'],['1.200+','học viên']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div><p style="color:var(--mut);font-size:12px;margin-top:8px">Số liệu minh hoạ trong demo.</p></div>
+ <section><div class="wrap"><div class="hd"><div><div class="ey">Dự án</div><h2 class="D">Những gì chúng tôi<br>đã làm</h2></div><a class="btn gh" href="#/du-an">Tất cả dự án →</a></div><div class="g3">${pjs.slice(0,3).map(pjCard).join('')}</div></div></section>
+ <section style="background:var(--bg2)"><div class="wrap g2"><div class="rv"><div class="ey">Education</div><h2 class="D">Học nhạc<br>với người đang chơi nhạc</h2><p class="lead">Giảng viên là nhạc công của chính band. Học xong, bạn có cơ hội biểu diễn trong Showcase cuối khoá.</p><div style="margin-top:26px"><a class="btn" href="#/education">Xem khoá học</a></div></div>
+ <div style="display:grid;gap:14px">${S.cs.slice(0,3).map(csCard).join('')}</div></div></section>
+ <section><div class="wrap"><div class="hd"><div><div class="ey">Talent</div><h2 class="D">Gương mặt Win Music</h2></div><a class="btn gh" href="#/talent">Xem tất cả →</a></div><div class="g4">${S.tl.slice(0,4).map(tlCard).join('')}</div></div></section>
+ <section style="padding-top:0"><div class="wrap"><div class="hd"><div><div class="ey">Tin tức</div><h2 class="D">Hoạt động mới</h2></div><a class="btn gh" href="#/tin-tuc">Tất cả tin →</a></div>${S.nw.slice(0,3).map(nwRow).join('')}</div></section>${ctaB()}`}
+function about(){return head('Giới thiệu','Về Win Music','Một tập thể nhạc công, producer và giảng viên cùng chung niềm tin: âm nhạc hay nhất khi được chơi thật.')+
+ `<section><div class="wrap g2"><img class="rv" src="${IMG('studio')}" alt="Phòng thu Win Music" style="border-radius:20px"><div class="art rv"><h3 style="margin-top:0">Câu chuyện</h3><p>Win Music bắt đầu từ một phòng tập nhỏ của những người bạn chơi nhạc. Từ đó, chúng tôi xây dựng phòng thu, ban nhạc sống và lớp học để phục vụ cả người nghe lẫn người chơi.</p><p>Hôm nay, Win Music sản xuất nhạc cho nghệ sĩ và thương hiệu, biểu diễn ở hàng trăm sự kiện mỗi năm và đào tạo thế hệ người chơi nhạc mới.</p></div></div></section>
+ <section style="background:var(--bg2)"><div class="wrap"><div class="ey">Giá trị</div><h2 class="D">Điều chúng tôi giữ</h2><div class="g3" style="margin-top:30px">${[['Chơi thật','Mọi buổi diễn đều live, không playback.'],['Đúng hẹn','Lịch thu, lịch tập, lịch diễn được giữ đúng giờ.'],['Tận tâm','Mỗi dự án có người phụ trách riêng từ đầu đến cuối.']].map(([a,b])=>`<div class="crs rv"><h3>${a}</h3><p style="color:var(--mut)">${b}</p></div>`).join('')}</div></div></section>${ctaB()}`}
+function svList(){return head('Dịch vụ','Dịch vụ','Bốn mảng chính, một đội ngũ.')+`<section><div class="wrap g4">${S.sv.map((s,i)=>`<a class="sv rv" href="${s.id==='lop-hoc'?'#/education':'#/dich-vu/'+s.id}"><img src="${IMG(s.img)}" alt="${esc(s.t)}" loading="lazy"><div><span class="n">0${i+1}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></a>`).join('')}</div></section>`}
+function svDetail(id){const s=S.sv.find(x=>x.id===id);if(!s)return notFound();
+ const rel=S.pj.filter(p=>p.show&&(id==='san-xuat'?p.c==='Sản xuất':id==='liveband'?p.c==='Liveband':p.c==='Education')).slice(0,3);
+ const act=plan==='full'?(id==='phong-tap'?`<a class="btn" href="#/dat-lich" style="width:100%;justify-content:center">Đặt phòng tập ngay</a>`:quoteForm(s.t)):contactBtns('Chào Win Music, mình quan tâm dịch vụ '+s.t+'.');
+ return `<div class="dh"><img src="${IMG(s.img)}" alt="${esc(s.t)}"><div class="wrap"><div class="crumb"><a href="#/">Trang chủ</a> / <a href="#/dich-vu">Dịch vụ</a> / ${esc(s.t)}</div><h1 class="D">${esc(s.t)}</h1></div></div>
+ <section style="padding-top:40px"><div class="wrap two"><div class="art"><p style="font-size:20px;color:var(--ink)">${esc(s.d)}</p><h3>Bảng giá tham khảo</h3><div class="pk">${s.pk.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div><p style="color:var(--mut);font-size:13px">Giá minh hoạ trong demo.</p><h3>Quy trình</h3><div class="steps">${s.st.map(x=>`<div>${esc(x)}</div>`).join('')}</div>
+ ${rel.length?`<h3>Dự án liên quan</h3><div class="g3" style="grid-template-columns:1fr 1fr">${rel.map(pjCard).join('')}</div>`:''}</div>
+ <aside class="side"><h3 style="font-family:Unbounded,sans-serif;font-size:20px;margin-bottom:8px">${plan==='full'&&id!=='phong-tap'?'Yêu cầu báo giá':'Liên hệ nhanh'}</h3><p style="color:var(--mut);font-size:14px;margin-bottom:16px">Phản hồi trong 30 phút giờ hành chính.</p>${act}</aside></div></section>`}
+function contactBtns(msg){return `<div style="display:grid;gap:10px"><button class="btn" style="justify-content:center;background:#0068ff;color:#fff" data-ct="zalo" data-msg="${esc(msg)}">Nhắn Zalo</button><button class="btn" style="justify-content:center;background:#7b3cff;color:#fff" data-ct="mess">Nhắn Messenger</button><button class="btn gh" style="justify-content:center" data-ct="call">Gọi 09xx xxx xxx</button></div><p style="font-size:12px;color:var(--mut);margin-top:10px">Lời nhắn soạn sẵn: “${esc(msg)}”</p>`}
+function quoteForm(svc){return `<form class="f" id="qf" novalidate><label>Họ tên<input name="n" required autocomplete="name"></label><label>Số điện thoại<input name="p" required inputmode="tel" autocomplete="tel"></label>
+ <label>Dịch vụ<select name="s">${S.sv.map(s=>`<option ${s.t===svc?'selected':''}>${esc(s.t)}</option>`).join('')}</select></label><label>Ngày sự kiện / dự kiến<input name="d" type="date"></label><label>Mô tả ngắn<textarea name="m" rows="3"></textarea></label>
+ <label class="ck"><input type="checkbox" name="ok">Tôi đồng ý để Win Music liên hệ và xử lý thông tin theo <a href="#/chinh-sach" style="text-decoration:underline">chính sách bảo mật</a>.</label><div class="err" id="qe"></div><button class="btn" style="justify-content:center">Gửi yêu cầu</button></form>`}
+function talent(f){const roles=['Tất cả','Vocal','Guitar','Drums','Piano','Bass','Producer'];f=f||'Tất cả';const L=S.tl.filter(t=>f==='Tất cả'||t.r.includes(f));
+ return head('Talent','Nghệ sĩ & nhạc công','Những người đứng sau mỗi bản thu và mỗi đêm diễn.')+`<section><div class="wrap"><div class="flt" id="tf">${roles.map(r=>`<button class="${r===f?'on':''}" data-f="${r}">${r}</button>`).join('')}</div><div class="g3">${L.map(tlCard).join('')}</div></div></section>`}
+function tlDetail(id){const t=S.tl.find(x=>x.id===id);if(!t)return notFound();const c=S.cs.filter(x=>x.tc===id);
+ return `<section><div class="wrap g2"><img src="${IMG(t.img)}" alt="${esc(t.n)}" style="border-radius:20px;aspect-ratio:4/5;object-fit:cover"><div><div class="crumb"><a href="#/talent">Talent</a> / ${esc(t.n)}</div><div class="ey">${esc(t.r)}</div><h1 class="D" style="font-size:clamp(40px,6vw,76px)">${esc(t.n)}</h1><p class="lead" style="margin:20px 0">${esc(t.b)}</p>${c.length?`<h3 style="margin:24px 0 12px">Khoá học phụ trách</h3><div style="display:grid;gap:12px">${c.map(csCard).join('')}</div>`:''}<div style="margin-top:24px"><a class="btn" href="#/dich-vu/liveband">Mời biểu diễn</a></div></div></div></section>`}
+function edu(){return head('Education','Lớp học nhạc','Học thử miễn phí buổi đầu. Lớp nhỏ tối đa 4 học viên.')+`<section><div class="wrap g3">${S.cs.map(csCard).join('')}</div></section>${ctaB()}`}
+function csDetail(id){const c=S.cs.find(x=>x.id===id);if(!c)return notFound();const t=S.tl.find(x=>x.id===c.tc)||{};
+ const reg=plan==='full'?`<form class="f" id="rf" novalidate><input type="hidden" name="c" value="${esc(c.t)}"><label>Họ tên học viên<input name="n" required></label><label>Số điện thoại<input name="p" required inputmode="tel"></label><label>Lịch học mong muốn<select name="l"><option>Tối 2-4-6</option><option>Tối 3-5-7</option><option>Cuối tuần</option></select></label><label class="ck"><input type="checkbox" name="ok">Tôi đồng ý để Win Music liên hệ theo <a href="#/chinh-sach" style="text-decoration:underline">chính sách bảo mật</a>.</label><div class="err" id="re"></div><button class="btn" style="justify-content:center">Đăng ký học thử</button></form>`:contactBtns('Chào Win Music, mình muốn đăng ký học thử khoá '+c.t+'.');
+ return `<div class="dh"><img src="${IMG(c.img)}" alt="${esc(c.t)}"><div class="wrap"><div class="crumb"><a href="#/education">Education</a> / ${esc(c.t)}</div><h1 class="D">${esc(c.t)}</h1></div></div>
+ <section style="padding-top:40px"><div class="wrap two"><div class="art"><div class="pk"><div><b>Trình độ</b><span>${esc(c.lv)}</span></div><div><b>Thời lượng</b><span style="font-size:16px">${esc(c.du)}</span></div><div><b>Học phí</b><span>${esc(c.p)}</span></div></div>
+ <h3>Bạn sẽ học được gì</h3><p>Nắm vững kỹ thuật nền tảng, đọc được hợp âm và nhịp, chơi trọn vẹn 3 đến 5 bài hát yêu thích. Cuối khoá được biểu diễn trong Showcase học viên.</p><h3>Giảng viên</h3><a class="nw" href="#/talent/${esc(t.id)}"><img src="${IMG(t.img||'guitar')}" alt=""><div><h3>${esc(t.n)}</h3><p>${esc(t.r)}</p></div></a></div>
+ <aside class="side"><h3 style="font-family:Unbounded,sans-serif;font-size:20px;margin-bottom:14px">${plan==='full'?'Đăng ký học thử':'Đăng ký qua Zalo'}</h3>${reg}</aside></div></section>`}
+function proj(f){const cats=['Tất cả','Sản xuất','Liveband','Education'];f=f||'Tất cả';const L=S.pj.filter(p=>p.show&&(f==='Tất cả'||p.c===f));
+ return head('Dự án','Dự án tiêu biểu','Bản thu, đêm diễn và sự kiện chúng tôi đã thực hiện.')+`<section><div class="wrap"><div class="flt" id="pf">${cats.map(r=>`<button class="${r===f?'on':''}" data-f="${r}">${r}</button>`).join('')}</div><div class="g3">${L.map(pjCard).join('')||'<p class="lead">Chưa có dự án.</p>'}</div></div></section>`}
+function pjDetail(id){const p=S.pj.find(x=>x.id===id);if(!p)return notFound();S.ana.pv=S.ana.pv||{};S.ana.pv[id]=(S.ana.pv[id]||0)+1;save();
+ const w=Array.from({length:64},(_,i)=>`<i style="height:${18+Math.round(Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*78)}%"></i>`).join('');
+ return `<div class="dh"><img src="${IMG(p.img)}" alt="${esc(p.t)}"><div class="wrap"><div class="crumb"><a href="#/du-an">Dự án</a> / ${esc(p.c)}</div><h1 class="D">${esc(p.t)}</h1></div></div>
+ <section style="padding-top:40px"><div class="wrap art" style="max-width:860px"><span class="tag">${esc(p.c)} · ${esc(p.y)}</span><p style="margin-top:16px;font-size:19px;color:var(--ink)">${esc(p.d)}</p>
+ <div class="player"><button id="pl" aria-label="Phát bản nghe thử">▶</button><div class="wave" id="wv">${w}</div><small id="tm">0:00 / 0:30</small></div><p style="color:var(--mut);font-size:13px">Trình phát minh hoạ. Bản thật nhúng file nhạc, YouTube hoặc SoundCloud.</p>
+ <h3>Vai trò của Win Music</h3><p>Lên ý tưởng, sắp xếp nhạc công, thu âm hoặc biểu diễn, xử lý âm thanh và bàn giao đúng hạn.</p><div style="margin-top:30px"><a class="btn" href="${plan==='full'?'#/dich-vu/'+(p.c==='Liveband'?'liveband':'san-xuat'):'#/lien-he'}">Làm dự án tương tự</a></div></div></section>`}
+function gear(){return head('Thiết bị','Thiết bị','Hệ thống thiết bị cho phòng thu, phòng tập và sân khấu.')+`<section><div class="wrap gear">${S.gr.map(g=>`<div class="gr rv"><h3>${esc(g.c)}</h3><ul>${g.it.map(([a,b])=>`<li>${esc(a)}<span>${esc(b)}</span></li>`).join('')}</ul></div>`).join('')}</div><div class="wrap" style="margin-top:40px"><img src="${IMG('mixer')}" alt="Bàn mixer" style="border-radius:20px;width:100%;max-height:460px;object-fit:cover"></div></section>`}
+function news(){return head('Tin tức','Tin tức & hoạt động')+`<section><div class="wrap">${S.nw.map(nwRow).join('')}</div></section>`}
+function nwDetail(id){const n=S.nw.find(x=>x.id===id);if(!n)return notFound();return `<div class="dh"><img src="${IMG(n.img)}" alt="${esc(n.t)}"><div class="wrap"><div class="crumb"><a href="#/tin-tuc">Tin tức</a> / ${esc(n.dt)}</div><h1 class="D" style="font-size:clamp(28px,4.5vw,56px)">${esc(n.t)}</h1></div></div><section style="padding-top:40px"><div class="wrap art"><p style="font-size:19px;color:var(--ink)">${esc(n.d)}</p><p>Nội dung bài viết minh hoạ. Trên website thật, đội ngũ Win Music soạn bài trong trang quản trị, chèn ảnh, video và bài viết sẽ tự động tối ưu để hiển thị tốt trên Google.</p><p>Bài viết có thể gắn với dịch vụ hoặc khoá học liên quan để dẫn khách tới bước liên hệ.</p></div></section>`}
+function contact(){return head('Liên hệ','Liên hệ','Ghé studio, gọi điện hoặc nhắn tin. Chúng tôi phản hồi nhanh trong giờ làm việc.')+
+ `<section><div class="wrap ct"><div><div class="ci"><div><small>Địa chỉ</small>Số 12 đường Mẫu, Quận Mẫu, TP.HCM</div><div><small>Hotline</small>09xx xxx xxx</div><div><small>Giờ mở cửa</small>9:00 – 22:00 mỗi ngày</div></div><div style="margin-top:24px">${plan==='full'?quoteForm(''):contactBtns('Chào Win Music, mình cần tư vấn.')}</div></div><div class="map">Bản đồ Google Maps</div></div></section>`}
+const ROOMS=[['A','Phòng A · Band','200.000đ/giờ'],['B','Phòng B · Acoustic','120.000đ/giờ']];let bkR='A',bkS=null;
+function isBk(r,d,h){return S.bk.some(b=>b.r===r&&b.d===d&&b.h===h)||((h*7+d.length+(r==='A'?3:1))%5===0)}
+function booking(){if(plan!=='full')return notFound();const d=$('#bd')?.value||new Date().toISOString().slice(0,10);
+ return head('Đặt phòng tập','Đặt phòng tập','Chọn phòng, ngày và giờ trống. Lịch xác nhận ngay, không cần chờ.')+`<section><div class="wrap two"><div><h3 style="margin-bottom:12px">1. Chọn phòng</h3><div class="rooms" id="rooms">${ROOMS.map(([k,a,b])=>`<button class="${k===bkR?'on':''}" data-r="${k}"><b>${a}</b><small>${b}</small></button>`).join('')}</div>
+ <h3 style="margin:26px 0 8px">2. Chọn ngày và giờ</h3><form class="f" onsubmit="return false"><label>Ngày tập<input type="date" id="bd" value="${d}"></label></form><div class="slots" id="slots"></div></div>
+ <aside class="side"><h3 style="font-family:Unbounded,sans-serif;font-size:20px;margin-bottom:14px">3. Xác nhận</h3><form class="f" id="bf" novalidate><p id="bsum" style="color:var(--mut);font-size:14px">Chưa chọn giờ.</p><label>Họ tên<input name="n" required></label><label>Số điện thoại<input name="p" required inputmode="tel"></label><label class="ck"><input type="checkbox" name="ok">Tôi đồng ý theo <a href="#/chinh-sach" style="text-decoration:underline">chính sách bảo mật</a>.</label><div class="err" id="be"></div><button class="btn" style="justify-content:center">Giữ chỗ</button></form></aside></div></section>`}
+function slotsR(){const d=$('#bd').value;$('#slots').innerHTML=Array.from({length:13},(_,i)=>9+i).map(h=>{const b=isBk(bkR,d,h);return `<button type="button" data-h="${h}" class="${b?'bk':''} ${bkS===h?'sel':''}" ${b?'disabled aria-label="Đã kín"':''}>${h}:00</button>`}).join('');
+ $('#bsum').textContent=bkS?`Phòng ${bkR} · ${d.split('-').reverse().join('/')} · ${bkS}:00 – ${bkS+1}:00`:'Chưa chọn giờ.'}
+function policy(){return head('Chính sách','Chính sách bảo mật')+`<section><div class="wrap art"><p>Win Music chỉ thu thập họ tên, số điện thoại và nội dung bạn gửi để liên hệ tư vấn, xác nhận lịch tập, lịch học. Thông tin không chia sẻ cho bên thứ ba. Bạn có thể yêu cầu xoá dữ liệu bất cứ lúc nào qua hotline.</p></div></section>`}
+function notFound(){return head('404','Không tìm thấy trang','<a href="#/" style="text-decoration:underline">Về trang chủ</a>')}
+function route(){const h=CUR.replace(/^#/,'')||'/';const p=h.split('/').filter(Boolean);let html;
+ switch(p[0]){case undefined:html=home();break;case 'gioi-thieu':html=about();break;case 'dich-vu':html=p[1]?svDetail(p[1]):svList();break;case 'talent':html=p[1]?tlDetail(p[1]):talent();break;
+  case 'education':html=p[1]?csDetail(p[1]):edu();break;case 'du-an':html=p[1]?pjDetail(p[1]):proj();break;case 'thiet-bi':html=gear();break;case 'tin-tuc':html=p[1]?nwDetail(p[1]):news();break;
+  case 'lien-he':html=contact();break;case 'dat-lich':html=booking();break;case 'chinh-sach':html=policy();break;default:html=notFound()}
+ $('#view').innerHTML=html;window.scrollTo(0,0);navR();bind();rev();S.ana.v++;save()}
+function nav(h){CUR=h;try{history.replaceState(null,'',h)}catch(e){}$('#mm').classList.remove('on');route()}
+function rev(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});$$('.rv').forEach(e=>io.observe(e));setTimeout(()=>$$('.rv').forEach(e=>e.classList.add('in')),1200)}
+function lead(f,errEl,kind){const n=f.n.value.trim(),p=f.p.value.trim();
+ if(!n||!/^0\d{9}$/.test(p.replace(/\s/g,''))){$(errEl).textContent='Vui lòng nhập họ tên và số điện thoại 10 số.';return null}
+ if(!f.ok.checked){$(errEl).textContent='Vui lòng đồng ý chính sách bảo mật để gửi.';return null}$(errEl).textContent='';return {n,p,t:new Date().toLocaleString('vi-VN'),st:'Mới',kind}}
+function bind(){
+ const tf=$('#tf');tf&&tf.addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#view').innerHTML=talent(b.dataset.f);bind();rev()}});
+ const pf=$('#pf');pf&&pf.addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#view').innerHTML=proj(b.dataset.f);bind();rev()}});
+ const pl=$('#pl');if(pl){let on=false,t=0,iv;pl.onclick=()=>{on=!on;pl.textContent=on?'❚❚':'▶';pl.setAttribute('aria-label',on?'Tạm dừng':'Phát bản nghe thử');clearInterval(iv);if(on)iv=setInterval(()=>{if(!document.body.contains(pl))return clearInterval(iv);t=(t+1)%31;const bars=$$('#wv i');bars.forEach((b,i)=>b.classList.toggle('on',i<bars.length*t/30));$('#tm').textContent=`0:${String(t).padStart(2,'0')} / 0:30`;if(!document.body.contains(pl))clearInterval(iv)},1000)}}
+ const qf=$('#qf');qf&&(qf.onsubmit=e=>{e.preventDefault();const L=lead(qf,'#qe','Báo giá');if(!L)return;L.s=qf.s.value;L.d=qf.d.value;L.m=qf.m.value;S.leads.unshift(L);save();badge();qf.reset();toast('Đã gửi yêu cầu. Win Music sẽ gọi lại cho bạn sớm.')});
+ const rf=$('#rf');rf&&(rf.onsubmit=e=>{e.preventDefault();const L=lead(rf,'#re','Học thử');if(!L)return;L.c=rf.c.value;L.l=rf.l.value;S.regs.unshift(L);save();badge();rf.reset();toast('Đăng ký học thử thành công!')});
+ if($('#slots')){slotsR();$('#bd').onchange=()=>{bkS=null;slotsR()};$('#rooms').onclick=e=>{const b=e.target.closest('button');if(!b)return;bkR=b.dataset.r;bkS=null;$$('#rooms button').forEach(x=>x.classList.toggle('on',x===b));slotsR()};
+  $('#slots').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;bkS=+b.dataset.h;slotsR()};
+  $('#bf').onsubmit=e=>{e.preventDefault();if(!bkS){$('#be').textContent='Vui lòng chọn giờ tập.';return}const L=lead($('#bf'),'#be','Phòng tập');if(!L)return;L.r=bkR;L.d=$('#bd').value;L.h=bkS;S.bk.push(L);save();badge();bkS=null;$('#bf').reset();slotsR();toast('Đã giữ chỗ! Lịch đã vào hệ thống.')}}
+}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-ct]');if(c){track(c.dataset.ct,c.dataset.msg);return}
+ const a=e.target.closest('#site a[href^="#"]');if(a){e.preventDefault();nav(a.getAttribute('href'))}});
+$('#burg').onclick=()=>$('#mm').classList.add('on');$('#mmx').onclick=()=>$('#mm').classList.remove('on');
+/* ---------- admin ---------- */
+const PG={lite:[['ana','Tổng quan'],['nw','Tin tức'],['pj','Dự án'],['tl','Talent'],['cs','Khoá học'],['gr','Thiết bị'],['web','Dịch vụ & nội dung'],['seo','SEO & đo lường']],
+ full:[['ana','Tổng quan'],['bk','Lịch phòng tập'],['lead','Yêu cầu báo giá'],['reg','Học viên đăng ký'],['nw','Tin tức'],['pj','Dự án'],['tl','Talent'],['cs','Khoá học'],['gr','Thiết bị'],['web','Dịch vụ & nội dung'],['seo','SEO & đo lường']]};
+let AP='ana';const PICS=['stage','crowd','studio','mixer','drums','guitar','mic','sheet'];
+function badge(){const n=S.leads.filter(l=>l.st==='Mới').length+S.regs.filter(l=>l.st==='Mới').length+S.bk.filter(l=>l.st==='Mới').length;const b=$('#nb');b.textContent=n;b.hidden=!(plan==='full'&&n)}
+function admR(){const L=PG[plan];if(!L.some(x=>x[0]===AP))AP='ana';
+ $('#sd').innerHTML=`<div class="logo"><i>W</i>WIN MUSIC</div>`+L.map(([k,t])=>`<button data-p="${k}" class="${k===AP?'on':''}">${t}</button>`).join('');
+ const m=$('#mn');m.innerHTML=(A[AP]||A.ana)();bindA()}
+const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+const A={
+ ana(){const ct=S.ana.ct,kw=Object.entries(S.ana.kw).sort((a,b)=>b[1]-a[1]);const bars=Array.from({length:30},(_,i)=>40+Math.round(Math.abs(Math.sin(i*.7))*55+i*1.4));
+  const pv=S.pj.map(p=>[p.t,(S.ana.pv?.[p.id]||0)+[820,640,590,410,380,300][S.pj.indexOf(p)%6]]).sort((a,b)=>b[1]-a[1]).slice(0,5);const mx=pv[0][1];
+  return `<h1>Chào Win Music,</h1><p class="sub">30 ngày qua · số liệu từ website và Google Analytics (dữ liệu mẫu).</p>
+  <div class="kp"><div class="dk"><small>Lượt truy cập</small><b>${S.ana.v.toLocaleString('vi-VN')}</b><i>▲ 23% so với tháng trước</i></div><div><small>Lượt bấm liên hệ</small><b>${sum(ct)}</b><i>Zalo ${ct.zalo} · Mess ${ct.mess} · Gọi ${ct.call}</i></div>
+  <div><small>${plan==='full'?'Lượt đặt phòng tập':'Lượt xem dự án'}</small><b>${plan==='full'?S.bk.length+86:3140}</b><i>${plan==='full'?'tự động vào lịch':'tăng đều'}</i></div><div><small>${plan==='full'?'Yêu cầu và đăng ký mới':'Bài viết đã đăng'}</small><b>${plan==='full'?S.leads.length+S.regs.length:S.nw.length}</b><i>${plan==='full'?'xem ở mục bên trái':'trong tháng'}</i></div></div>
+  <div class="row2"><div class="cd"><h3>Lượt truy cập theo ngày</h3><div class="ch">${bars.map(b=>`<i style="height:${b}%"></i>`).join('')}</div></div>
+  <div class="cd"><h3>Khách tìm gì trên Google</h3>${kw.map(([k,v])=>`<span class="chip">${esc(k)}<b>${v}</b></span>`).join('')}<p style="font-size:13px;color:#6b645c;margin-top:8px">Gợi ý: viết thêm bài cho từ khoá được tìm nhiều.</p></div></div>
+  <div class="row2"><div class="cd"><h3>Dự án được xem nhiều</h3>${pv.map(([t,v])=>`<div class="br"><div><b>${esc(t)}</b><span>${v} lượt</span></div><span><i style="width:${v/mx*100}%"></i></span></div>`).join('')}</div>
+  <div class="cd"><h3>Khách đến từ đâu</h3>${[['Google tìm kiếm',1960],['Quảng cáo Facebook',1310],['TikTok',820],['Truy cập trực tiếp',640],['Zalo',554]].map(([a,b])=>`<div class="br"><div><b>${a}</b><span>${b}</span></div><span><i style="width:${b/19.6}%"></i></span></div>`).join('')}</div></div>`},
+ nw(){return crud('nw','Tin tức','Đăng tin, hoạt động của công ty. Bài mới hiện ngay trên website.',[['t','Tiêu đề'],['d','Mô tả ngắn']],x=>x.t,true)},
+ pj(){return crud('pj','Dự án','Thêm dự án, gắn file nghe thử hoặc video, ẩn hiện trên website.',[['t','Tên dự án'],['c','Nhóm',['Sản xuất','Liveband','Education']],['d','Mô tả']],x=>x.t)},
+ tl(){return crud('tl','Talent','Hồ sơ nghệ sĩ, nhạc công, giảng viên.',[['n','Tên'],['r','Vai trò'],['b','Giới thiệu']],x=>x.n)},
+ cs(){return crud('cs','Khoá học','Khoá học, học phí, lịch học và giảng viên.',[['t','Tên khoá'],['p','Học phí'],['du','Thời lượng']],x=>x.t)},
+ gr(){return `<h1>Thiết bị</h1><p class="sub">Cập nhật danh sách thiết bị theo nhóm.</p>${S.gr.map((g,gi)=>`<div class="cd"><h3>${esc(g.c)}</h3><table class="t stack"><thead><tr><th>Thiết bị</th><th>Số lượng</th></tr></thead><tbody>${g.it.map((it,ii)=>`<tr><td data-l="Thiết bị"><input type="text" aria-label="Tên thiết bị" data-g="${gi}" data-i="${ii}" data-k="0" value="${esc(it[0])}"></td><td data-l="Số lượng"><input type="text" aria-label="Số lượng" data-g="${gi}" data-i="${ii}" data-k="1" value="${esc(it[1])}"></td></tr>`).join('')}</tbody></table></div>`).join('')}`},
+ web(){const c=S.content;return `<h1>Dịch vụ & nội dung</h1><p class="sub">Sửa chữ trang chủ và bảng giá từng dịch vụ.</p><div class="cd"><h3>Trang chủ</h3><div class="af"><label>Dòng 1<input id="h1" value="${esc(c.hero1)}"></label><label>Dòng 2 (màu nhấn)<input id="h2" value="${esc(c.hero2)}"></label><label>Dòng 3<input id="h3" value="${esc(c.hero3)}"></label></div><label style="display:block;margin-top:12px;font-size:13px;color:#6b645c">Mô tả<textarea id="hp" rows="2" style="width:100%;border:1px solid #d6d0c8;border-radius:10px;padding:10px;margin-top:4px">${esc(c.heroP)}</textarea></label><button class="ab" id="sv" style="margin-top:12px">Lưu và xem website</button></div>
+  ${S.sv.map((s,si)=>`<div class="cd"><h3>${esc(s.t)}</h3><table class="t stack"><thead><tr><th>Gói</th><th>Giá</th></tr></thead><tbody>${s.pk.map((p,pi)=>`<tr><td data-l="Gói"><input type="text" aria-label="Tên gói" data-s="${si}" data-p="${pi}" data-k="0" value="${esc(p[0])}"></td><td data-l="Giá"><input type="text" aria-label="Giá" data-s="${si}" data-p="${pi}" data-k="1" value="${esc(p[1])}"></td></tr>`).join('')}</tbody></table></div>`).join('')}`},
+ seo(){return `<h1>SEO & đo lường</h1><p class="sub">Tiêu đề, mô tả hiển thị trên Google và mã đo lường quảng cáo.</p><div class="row2"><div class="cd"><h3>Xem trước trên Google</h3><div class="af" style="grid-template-columns:1fr"><label>Tiêu đề trang chủ<input id="st" value="Win Music · Sản xuất âm nhạc, liveband, phòng tập, lớp học"></label><label>Mô tả<input id="sdx" value="Studio sản xuất, ban nhạc sống, phòng tập và lớp học nhạc tại TP.HCM. Đặt lịch nhanh, báo giá rõ ràng."></label></div><div class="serp" style="margin-top:12px"><div class="u">winmusic.vn</div><div class="tt" id="pt"></div><div class="ds" id="pd"></div></div></div>
+  <div class="cd"><h3>Tình trạng</h3>${[['Trang đã lên Google','28 / 30'],['Điểm tốc độ (điện thoại)','96 / 100'],['Google Analytics 4','Đã kết nối'],['Facebook Pixel','Đã kết nối'],['Sơ đồ trang (sitemap)','Đã gửi']].map(([a,b])=>`<div class="br"><div><span>${a}</span><b>${b}</b></div></div>`).join('')}</div></div>`},
+ bk(){const d=new Date().toISOString().slice(0,10);const rows=Array.from({length:13},(_,i)=>9+i);
+  return `<h1>Lịch phòng tập</h1><p class="sub">Khách đặt trên website, lịch vào đây ngay. Ô cam là giờ đã có người đặt.</p><div class="cd"><h3>Hôm nay · ${d.split('-').reverse().join('/')}</h3><div class="cal"><div class="h">Giờ</div><div class="h">Phòng A · Band</div><div class="h">Phòng B · Acoustic</div>${rows.map(h=>`<div class="h">${h}:00</div>${['A','B'].map(r=>{const b=S.bk.find(x=>x.r===r&&x.d===d&&x.h===h);return b?`<div class="bkd">${esc(b.n)} · ${esc(b.p)}</div>`:isBk(r,d,h)?'<div class="bkd">Khách đặt trước</div>':'<div></div>'}).join('')}`).join('')}</div></div>
+  <div class="cd"><h3>Lượt đặt mới từ website</h3>${S.bk.length?tbl(S.bk,'bk',[['n','Khách'],['p','SĐT'],['r','Phòng'],['d','Ngày'],['h','Giờ']]):'<p style="color:#6b645c">Chưa có lượt đặt mới. Thử đặt ở trang "Đặt phòng tập".</p>'}</div>`},
+ lead(){return `<h1>Yêu cầu báo giá</h1><p class="sub">Khách gửi từ trang dịch vụ và liên hệ.</p><div class="cd">${S.leads.length?tbl(S.leads,'leads',[['n','Khách'],['p','SĐT'],['s','Dịch vụ'],['d','Ngày sự kiện'],['t','Gửi lúc']]):'<p style="color:#6b645c">Chưa có yêu cầu. Thử gửi form ở trang Liên hệ.</p>'}</div>`},
+ reg(){return `<h1>Học viên đăng ký</h1><p class="sub">Đăng ký học thử từ trang khoá học.</p><div class="cd">${S.regs.length?tbl(S.regs,'regs',[['n','Học viên'],['p','SĐT'],['c','Khoá'],['l','Lịch'],['t','Gửi lúc']]):'<p style="color:#6b645c">Chưa có đăng ký. Thử đăng ký ở trang một khoá học.</p>'}</div>`}
+};
+const STS=['Mới','Đã liên hệ','Đã chốt','Huỷ'];const stc=s=>({'Mới':'','Đã liên hệ':'o','Đã chốt':'g','Huỷ':'r'})[s];
+function tbl(L,key,cols){return `<table class="t stack"><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th>Trạng thái</th></tr></thead><tbody>${L.map((x,i)=>`<tr>${cols.map(c=>`<td data-l="${c[1]}">${esc(c[0]==='h'?x.h+':00':x[c[0]])}</td>`).join('')}<td data-l="Trạng thái"><span class="st ${stc(x.st||'Mới')}">${esc(x.st||'Mới')}</span> <select aria-label="Đổi trạng thái" data-l="${key}" data-i="${i}">${STS.map(s=>`<option ${s===(x.st||'Mới')?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>`}
+function crud(key,title,sub,fields,name,withImg){const L=S[key];
+ return `<h1>${title}</h1><p class="sub">${sub}</p><div class="cd"><h3>Thêm mới</h3><div class="af">${fields.map(([k,l,opt])=>`<label>${l}${opt?`<select id="f_${k}">${opt.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input id="f_${k}">`}</label>`).join('')}</div><p style="font-size:13px;color:#6b645c;margin:12px 0 6px">Ảnh đại diện</p><div class="pick" id="pk">${PICS.map((p,i)=>`<img src="${IMG(p)}" alt="Chọn ảnh ${p}" data-p="${p}" class="${i===0?'on':''}" tabindex="0">`).join('')}</div><div class="err" id="ae" style="color:#b91c1c"></div><button class="ab" id="add" data-k="${key}">Đăng lên website</button></div>
+ <div class="cd"><h3>Danh sách (${L.length})</h3><table class="t stack"><thead><tr><th>Ảnh</th><th>Tên</th><th>Hiện trên web</th><th></th></tr></thead><tbody>${L.map((x,i)=>`<tr><td data-l="Ảnh"><img src="${IMG(x.img)}" alt=""></td><td data-l="Tên"><input type="text" aria-label="Sửa tên" data-ck="${key}" data-i="${i}" value="${esc(name(x))}"></td><td data-l="Hiện"><input type="checkbox" class="sw" aria-label="Hiện trên website" data-sk="${key}" data-i="${i}" ${x.show===0?'':'checked'}></td><td><a href="#" class="vw" data-k="${key}" data-i="${i}" style="color:#c2410c;font-weight:600">Xem</a></td></tr>`).join('')}</tbody></table></div>`}
+const RT={nw:'tin-tuc',pj:'du-an',tl:'talent',cs:'education'};
+function bindA(){const m=$('#mn');
+ $('#pk')&&($('#pk').onclick=e=>{const i=e.target.closest('img');if(i){$$('#pk img').forEach(x=>x.classList.toggle('on',x===i))}});
+ const add=$('#add');add&&(add.onclick=()=>{const k=add.dataset.k;const v=id=>($('#f_'+id)||{}).value?.trim()||'';const img=$('#pk img.on').dataset.p;const id='m'+Date.now();
+  let o;if(k==='nw'){if(!v('t'))return $('#ae').textContent='Nhập tiêu đề.';o={id,t:v('t'),d:v('d')||'Bài viết mới.',img,dt:new Date().toLocaleDateString('vi-VN')}}
+  if(k==='pj'){if(!v('t'))return $('#ae').textContent='Nhập tên dự án.';o={id,t:v('t'),c:v('c'),d:v('d')||'Dự án mới.',img,y:'2026',show:1}}
+  if(k==='tl'){if(!v('n'))return $('#ae').textContent='Nhập tên.';o={id,n:v('n'),r:v('r')||'Nhạc công',b:v('b')||'',img}}
+  if(k==='cs'){if(!v('t'))return $('#ae').textContent='Nhập tên khoá.';o={id,t:v('t'),p:v('p')||'Liên hệ',du:v('du')||'8 buổi',lv:'Mọi trình độ',img,tc:'minh-khoa'}}
+  S[k].unshift(o);save();toast('Đã đăng lên website!');admR()});
+ m.oninput=e=>{const t=e.target;if(t.dataset.ck){const x=S[t.dataset.ck][+t.dataset.i];x[x.n!==undefined?'n':'t']=t.value;save()}
+  if(t.dataset.g!==undefined){S.gr[+t.dataset.g].it[+t.dataset.i][+t.dataset.k]=t.value;save()}
+  if(t.dataset.s!==undefined){S.sv[+t.dataset.s].pk[+t.dataset.p][+t.dataset.k]=t.value;save()}
+  if(t.id==='st'||t.id==='sdx')serp()};
+ m.onchange=e=>{const t=e.target;if(t.dataset.sk){S[t.dataset.sk][+t.dataset.i].show=t.checked?1:0;save();toast(t.checked?'Đã hiện trên website':'Đã ẩn khỏi website')}
+  if(t.tagName==='SELECT'&&t.dataset.l){S[t.dataset.l][+t.dataset.i].st=t.value;save();badge();admR()}};
+ m.onclick=e=>{const v=e.target.closest('.vw');if(v){e.preventDefault();const x=S[v.dataset.k][+v.dataset.i];setMode('site');nav('#/'+RT[v.dataset.k]+'/'+x.id)}};
+ const sv=$('#sv');sv&&(sv.onclick=()=>{Object.assign(S.content,{hero1:$('#h1').value,hero2:$('#h2').value,hero3:$('#h3').value,heroP:$('#hp').value});save();setMode('site');nav('#/')});
+ if($('#st'))serp()}
+function serp(){const t=$('#st').value,d=$('#sdx').value;$('#pt').textContent=t.length>60?t.slice(0,58)+'…':t;$('#pd').textContent=d.length>155?d.slice(0,153)+'…':d}
+$('#sd').onclick=e=>{const b=e.target.closest('button');if(b){AP=b.dataset.p;admR();window.scrollTo(0,0)}};
+function setMode(md){mode=md;$('#site').style.display=md==='site'?'':'none';$('#adm').classList.toggle('on',md==='adm');$('#mSite').classList.toggle('on',md==='site');$('#mAdm').classList.toggle('on',md==='adm');if(md==='adm')admR();window.scrollTo(0,0)}
+function setPlan(p){plan=p;save();$('#pL').classList.toggle('on',p==='lite');$('#pF').classList.toggle('on',p==='full');badge();if(mode==='adm')admR();else route();
+ toast(p==='full'?'Phương án 2: thêm đặt phòng tập, đăng ký học, yêu cầu báo giá vào trang quản trị.':'Phương án 1: website giới thiệu, khách liên hệ qua Zalo, Messenger, gọi điện.')}
+$('#pL').onclick=()=>setPlan('lite');$('#pF').onclick=()=>setPlan('full');$('#mSite').onclick=()=>setMode('site');$('#mAdm').onclick=()=>setMode('adm');
+CUR=location.hash||'#/';$('#pL').classList.toggle('on',plan==='lite');$('#pF').classList.toggle('on',plan==='full');route();badge();
+window.addEventListener('hashchange',()=>{if(location.hash!==CUR){CUR=location.hash;route()}});
+</script><script>window.FWFX={preBg:"#000"}</script>
+<!-- FwdLab FX layer v1 -->
+<style id="fwfx-css">
+.fwfx-pre{position:fixed;inset:0;z-index:9999;background:var(--fwfx-bg,#0B0B0C);color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:clamp(18px,4vw,48px);font:500 clamp(14px,1.2vw,16px)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+.fwfx-pre b{font-size:clamp(56px,12vw,180px);font-weight:600;letter-spacing:-.05em;line-height:.85;font-variant-numeric:tabular-nums}
+.fwfx-pre span{opacity:.7;max-width:28ch}
+.fwfx-pre.out{transform:translateY(-100%)}
+.fwfx-wipe{position:fixed;inset:0;z-index:9998;background:var(--fwfx-ac,#111);transform:translateY(100%);pointer-events:none}
+.fwfx-wipe.go{animation:fwfxw .75s cubic-bezier(.76,0,.24,1)}
+@keyframes fwfxw{0%,15%{transform:translateY(0)}100%{transform:translateY(-100%)}}
+.fwfx-prog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--fwfx-ac,#111);z-index:9997;pointer-events:none}
+.fwfx-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.fwfx-w>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.19,1,.22,1)}
+.fwfx-h.fwfx-in .fwfx-w>span{transform:none}
+img.fwfx-i{clip-path:inset(0 0 100% 0);transition:clip-path 1.25s cubic-bezier(.19,1,.22,1)}
+img.fwfx-i.fwfx-in{clip-path:inset(0 0 0 0)}
+.fwfx-cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--fwfx-ac,#111);z-index:9996;pointer-events:none;display:none;align-items:center;justify-content:center;transition:width .3s,height .3s,margin .3s,opacity .3s;mix-blend-mode:normal}
+.fwfx-cur i{font:500 12px/1 system-ui,sans-serif;font-style:normal;color:#fff;opacity:0;transition:opacity .2s}
+.fwfx-cur.big{width:80px;height:80px;margin:-40px 0 0 -40px;opacity:.92}.fwfx-cur.big i{opacity:1}
+@media (pointer:fine){html.fwfx .fwfx-cur{display:flex}}
+.fwlab{background:#111;color:#e9ecee;font:12px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:6px 14px}
+.fwlab a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.fwdock{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;flex-direction:column;gap:10px}
+.fwdock a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.fwdock .z{background:#0068FF}.fwdock .c{background:#111}
+@media (max-width:760px){.fwdock{right:12px;bottom:12px}.fwdock a{width:48px;height:48px}}
+@media (max-width:760px){.bar .lab,.bar .dmn{display:block!important;flex-basis:100%;order:9;text-align:center;font-size:11px;line-height:1.4;opacity:.85}}
+@media (prefers-reduced-motion:reduce){.fwfx-pre,.fwfx-wipe,.fwfx-prog,.fwfx-cur{display:none!important}.fwfx-w>span{transform:none!important}img.fwfx-i{clip-path:none!important}}
+</style>
+<script id="fwfx-js">
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM)return;
+var D=document,R=D.documentElement;R.classList.add('fwfx');
+var cfg=window.FWFX||{};
+function ac(){var v=getComputedStyle(R).getPropertyValue('--ac').trim();return cfg.accent||v||'#111'}
+var SKIP=cfg.skip||'nav,header,footer,form,dialog,[role=dialog],.adm,.admin,#adm,.md,.modal,.ov,.mm,.menu,.bar,.demo,.fwlab,.toast,.card,.tabbar';
+function ok(el){return !el.closest(SKIP)&&!el.closest('[data-fx-off]')}
+// split headings
+function split(h){if(h.dataset.fwfx)return;h.dataset.fwfx=1;var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=D.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(D.createTextNode(t));return}var w=D.createElement('span');w.className='fwfx-w';var s=D.createElement('span');s.textContent=t;s.style.transitionDelay=(i++*0.04)+'s';w.appendChild(s);f.appendChild(w)});c.parentNode.replaceChild(f,c)}else if(c.nodeType===1&&!/^(SVG|IMG|BR)$/i.test(c.tagName))walk(c)})})(h);h.classList.add('fwfx-h');io.observe(h)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target._fwImg||e.target;t.classList.add('fwfx-in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+var par=[];
+function scan(root){
+ (root.querySelectorAll?root:D).querySelectorAll('h1,h2').forEach(function(h){if(ok(h)&&!h.closest('.sw,.split')&&h.textContent.trim().length<140&&!h.querySelector('.wd,.ln,.fwfx-w'))split(h)});
+ (root.querySelectorAll?root:D).querySelectorAll('img').forEach(function(im){if(im.dataset.fwfx||!ok(im))return;im.dataset.fwfx=1;var go=function(){var r=im.getBoundingClientRect();if(r.width<240||r.height<160)return;if(getComputedStyle(im).position==='fixed')return;
+   if(!im.closest('.rvg,.panel,.hbg,.fb,.px')){var w=im.parentElement;if(w&&!w._fwImg){w._fwImg=im;im.classList.add('fwfx-i');io.observe(w)}}
+   var p=im.parentElement;if(p&&p.clientHeight>innerHeight*.45&&getComputedStyle(p).overflow!=='visible'&&getComputedStyle(im).transform==='none'&&!im.closest('.px,.hbg')&&!cfg.noParallax){par.push(im);im.style.willChange='transform'}};
+   if(im.complete)go();else im.addEventListener('load',go,{once:true})})}
+// preloader
+var pre=null;if(!cfg.noPreload&&!sessionStorage.getItem('fwfx-pre')){sessionStorage.setItem('fwfx-pre',1);pre=D.createElement('div');pre.className='fwfx-pre';pre.style.setProperty('--fwfx-bg',cfg.preBg||'#0B0B0C');var nm=(cfg.name||D.title.split(/[·|–-]/)[0]).trim();pre.innerHTML='<span>'+nm.replace(/[<&]/g,'')+'</span><b>0</b>';D.body.appendChild(pre);var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);pre.querySelector('b').textContent=Math.round(e*100);if(k<1)requestAnimationFrame(f);else{pre.classList.add('out');setTimeout(function(){pre.remove()},1000)}})(t0)}
+// wipe on route change
+var wipe=D.createElement('div');wipe.className='fwfx-wipe';D.body.appendChild(wipe);
+var prog=D.createElement('div');prog.className='fwfx-prog';D.body.appendChild(prog);
+var lastH=location.hash;function rt(){var h=location.hash;if(cfg.wipe!==false&&/^#\//.test(h)&&h!==lastH){wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go')}lastH=h}addEventListener('hashchange',rt);['pushState','replaceState'].forEach(function(k){var o=history[k];history[k]=function(){var r=o.apply(this,arguments);rt();return r}});
+function setAc(){var a=ac();wipe.style.background=a;prog.style.background=a;cur.style.background=a}
+// cursor
+var cur=D.createElement('div');cur.className='fwfx-cur';cur.innerHTML='<i>Xem</i>';D.body.appendChild(cur);setAc();
+if(cfg.noCursor)cur.remove();if(!cfg.noCursor&&matchMedia('(pointer:fine)').matches){var x=-99,y=-99,cx=-99,cy=-99;addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY});(function lp(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;cur.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(lp)})();
+ D.addEventListener('pointerover',function(e){var im=e.target.closest&&e.target.closest('img,figure,[data-cursor]');var big=!!(im&&ok(im)&&(im.tagName!=='IMG'||im.getBoundingClientRect().width>200)&&(im.closest('a,button,[data-open],[role=button]')||im.dataset.cursor));cur.classList.toggle('big',big);cur.firstChild.textContent=(im&&im.dataset&&im.dataset.cursor)||'Xem'});
+ D.addEventListener('pointermove',function(e){var b=e.target.closest&&e.target.closest('.btn,.btn-p,.cta a');if(!b||!ok(b)||b.offsetWidth>420)return;var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.15)+'px,'+((e.clientY-r.top-r.height/2)*.25)+'px)';b.style.transition='transform .2s';if(!b._fw){b._fw=1;b.addEventListener('pointerleave',function(){b.style.transform=''})}})}
+// scroll loop
+function onS(){var h=D.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+ par=par.filter(function(im){return D.contains(im)});par.forEach(function(im){var b=im.parentElement.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;var k=(b.top+b.height/2-innerHeight/2)/innerHeight;im.style.transform='scale(1.14) translateY('+(k*-7).toFixed(2)+'%)'})}
+addEventListener('scroll',function(){requestAnimationFrame(onS)},{passive:true});
+// observe dynamic content (SPA)
+var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){scan(D.body);setAc();onS()},60)}).observe(D.body,{childList:true,subtree:true});
+scan(D.body);onS();
+})();
+</script>
+
+</body></html>

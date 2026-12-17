@@ -601,8 +601,8 @@ function go(i,user){
 }
 
 function size(){if(!gl)return;const w=vw.clientWidth,h=vw.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();needs=true}
-if(gl){new ResizeObserver(size).observe(vw);
- new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)needs=true;$('fab').classList.toggle('hide',visible&&!started)}).observe(vw)}
+if(gl)new ResizeObserver(size).observe(vw);
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)needs=true;$('fab').classList.toggle('hide',visible)}).observe(vw);
 
 function flyTo(l,a){let d=((l-lon)%360+540)%360-180;tLon=lon+d;tLat=Math.max(-70,Math.min(70,a));auto=false;if(RM){lon=tLon;lat=tLat;tLon=tLat=null;needs=true}}
 

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nhà Hiên, nội thất gỗ, tham quan 360° (demo)</title>
+<meta name="claude:search" content="Website giới thiệu doanh nghiệp mẫu cho xưởng nội thất gỗ Nhà Hiên, viết bằng tiếng Việt, kiểu web 360 độ xem toàn cảnh: trang mở ra bằng ảnh 360° một căn phòng thật, khách kéo để nhìn quanh, bấm cửa để đi sang phòng khác, bấm chấm trên đồ để xem chất liệu. Có giới thiệu công ty, dịch vụ, công trình xem 360°, quy trình, đội ngũ, đánh giá mẫu, hỏi đáp và form đặt lịch. Virtual tour, panorama, three.js, logo và dữ liệu giả định.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121211);--sf:light-dark(#f2f2f0,#1c1c1a);--ink:light-dark(#111111,#f2f2f0);--mut:light-dark(#5b5b57,#a9a9a3);--line:light-dark(#e1e1dd,#30302d);
+--oak:light-dark(#8a5a2b,#d4a26c);--btn:light-dark(#111111,#f2f2f0);--btnt:light-dark(#ffffff,#111111);
+--ok:light-dark(#1f6b3a,#7fd39b);--err:light-dark(#b3261e,#ff9a8f);
+--r1:8px;--r2:14px;--pad:clamp(16px,4vw,48px);--max:1320px;--f:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.fs{overflow:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--oak);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.05}
+h2{font-size:clamp(32px,5vw,64px);letter-spacing:-.05em}
+h3{font-size:19px;letter-spacing:-.015em;line-height:1.25}
+p{margin:0}
+.mut{color:var(--mut)}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:var(--r1);border:1px solid var(--btn);background:var(--btn);color:var(--btnt);font-weight:500;text-decoration:none;font-size:16px}
+.btn:hover{opacity:.88}
+.btn.ghost{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink);opacity:1}
+.btn svg{width:18px;height:18px}
+.sec{padding-block:clamp(72px,10vw,136px)}
+.head2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(28px,4vw,52px)}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--mut);max-width:58ch;margin-top:14px}
+.cap{font-size:13px;color:var(--mut);margin-top:8px}
+.note{font-size:13px;color:var(--mut)}
+
+/* header */
+.demo{background:var(--sf);font-size:13px;color:var(--mut);text-align:center;padding:8px var(--pad)}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.hbar{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:21px;letter-spacing:-.045em;text-decoration:none;line-height:1}
+.logo svg{width:28px;height:28px;color:var(--oak);flex:none}
+.logo small{display:block;font-size:12px;font-weight:400;letter-spacing:0;color:var(--mut);margin-top:3px}
+nav.main{display:flex;gap:2px;margin-left:8px}
+nav.main a{text-decoration:none;font-size:15px;padding:10px 11px;border-radius:var(--r1);color:var(--mut)}
+nav.main a:hover{color:var(--ink);background:var(--sf)}
+.hright{margin-left:auto;display:flex;gap:10px;align-items:center}
+.hot{font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+@media(max-width:1100px){nav.main,.hot{display:none}}
+@media(max-width:420px){.hright .btn{padding:0 14px;font-size:15px}}
+
+/* hero viewer */
+.hero{position:relative}
+.vw{position:relative;height:calc(100svh - 100px);min-height:540px;max-height:980px;overflow:hidden;background:#1a1a18;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:-3px}
+.vw canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.vw.drag canvas{cursor:grabbing}
+.flat{position:absolute;inset:0;overflow-x:auto;display:none}
+.flat img{height:100%;width:auto;max-width:none}
+.nogl .flat{display:block}.nogl .vw canvas,.nogl .hs,.nogl .vctl .z{display:none}
+.fade{position:absolute;inset:0;background:#111;opacity:0;pointer-events:none;transition:opacity .3s}
+.fade.on{opacity:1}
+.ld{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);color:#ddd;font-size:14px;display:none;gap:10px;justify-items:center;pointer-events:none}
+.ld.on{display:grid}
+.ld i{width:160px;height:3px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}
+.ld i b{display:block;height:100%;width:30%;background:#d4a26c}
+@media (prefers-reduced-motion:no-preference){.ld i b{animation:ld 1.1s infinite ease-in-out}@keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(340%)}}}
+.hs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hs button{position:absolute;left:0;top:0;border:0;background:none;pointer-events:auto;will-change:transform}
+.hs .dot{width:44px;height:44px;display:grid;place-items:center}
+.hs .dot::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.38),0 2px 10px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:no-preference){.hs .dot:not([aria-pressed=true])::before{animation:pu 2.4s infinite}@keyframes pu{50%{box-shadow:0 0 0 9px rgba(255,255,255,.18),0 2px 10px rgba(0,0,0,.35)}}}
+.hs .dot[aria-pressed=true]::before{background:#d4a26c;box-shadow:0 0 0 6px rgba(255,255,255,.8)}
+.hs .dot span{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#111;color:#fff;font-size:13px;padding:5px 9px;border-radius:6px;opacity:0;transition:opacity .15s;pointer-events:none}
+.hs .dot:hover span,.hs .dot:focus-visible span,.hs .dot[aria-pressed=true] span{opacity:1}
+.hs .door{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 8px;border-radius:24px;background:rgba(17,17,17,.78);color:#fff;font-size:14px;font-weight:500;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.hs .door i{width:30px;height:30px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center}
+.hs .door svg{width:16px;height:16px}
+.hs .door:hover{background:#111}
+.hs button[hidden]{display:none}
+.vtop{position:absolute;left:12px;top:12px;right:12px;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+.vtop>*{pointer-events:auto}
+.chip{background:rgba(17,17,17,.72);color:#fff;border-radius:var(--r1);padding:8px 12px;font-size:14px;line-height:1.3;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.chip small{display:block;color:#cfcfca;font-size:12px}
+.vctl{margin-left:auto;display:flex;gap:6px}
+.vctl button{width:44px;height:44px;border-radius:var(--r1);border:0;background:rgba(17,17,17,.72);color:#fff;display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.vctl button:hover{background:#111}
+.vctl svg{width:20px;height:20px}
+.vctl .x{display:none}
+body.fs .vw{position:fixed;inset:0;z-index:70;height:auto;min-height:0;max-height:none;touch-action:none}
+body.fs .vctl .x{display:grid}body.fs .vctl .f{display:none}
+body.fs .fab,body.fs .mb{display:none}
+
+/* intro card on the pano */
+.card{position:absolute;left:var(--pad);bottom:112px;max-width:560px;background:color-mix(in srgb,var(--bg) 94%,transparent);color:var(--ink);border-radius:var(--r2);padding:clamp(20px,2.4vw,30px);box-shadow:0 18px 50px rgba(0,0,0,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .35s,transform .35s}
+.card.off{opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden}
+.card .k{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.card .k::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--oak)}
+.card h1{font-size:clamp(34px,4.4vw,62px);letter-spacing:-.055em;line-height:.98;margin-top:14px}
+.card p{font-size:17px;color:var(--mut);margin-top:14px;max-width:46ch}
+.card .bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.reopen{display:none}
+
+/* room strip */
+.rooms{position:absolute;right:var(--pad);bottom:20px;display:flex;gap:8px;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none;padding:2px}
+.rooms::-webkit-scrollbar{display:none}
+.rooms button{flex:0 0 auto;display:flex;align-items:center;gap:10px;min-height:56px;padding:5px 14px 5px 5px;border-radius:var(--r2);border:1px solid rgba(255,255,255,.22);background:rgba(17,17,17,.7);color:#fff;text-align:left;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rooms img{width:62px;height:44px;border-radius:9px;object-fit:cover}
+.rooms b{display:block;font-weight:500;font-size:14px;line-height:1.2}
+.rooms small{display:block;font-size:12px;color:#cfcfca}
+.rooms button[aria-current=true]{border-color:#fff;box-shadow:inset 0 0 0 1px #fff;background:rgba(17,17,17,.88)}
+.rooms button:hover{border-color:#fff}
+.pick{position:absolute;left:var(--pad);bottom:112px;width:min(360px,calc(100% - 24px));background:var(--bg);color:var(--ink);border-radius:var(--r2);padding:16px 18px;box-shadow:0 12px 34px rgba(0,0,0,.28);display:none}
+.pick.on{display:block}
+.pick h3{font-size:17px;padding-right:36px}
+.pick p{font-size:14px;color:var(--mut);margin-top:4px}
+.pick a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;margin-top:4px}
+.pick .cl{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:var(--mut)}
+.pick .cl svg{width:18px;height:18px}
+.tip{position:absolute;left:50%;top:76px;transform:translateX(-50%);background:rgba(17,17,17,.78);color:#fff;font-size:13px;padding:8px 14px;border-radius:20px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.tip.off{opacity:0}
+@media(max-width:760px){
+ .vw{height:calc(100svh - 160px);min-height:560px}
+ .card{left:12px;right:12px;bottom:84px;max-width:none;padding:18px}
+ .card h1{font-size:32px}
+ .card p{font-size:15px}
+ .card .bt .btn{flex:1 1 auto}
+ .rooms{left:12px;right:12px;bottom:12px}
+ .rooms small{display:none}
+ .rooms img{width:46px;height:36px}
+ .rooms button{min-height:48px;padding-right:10px}
+ .pick{left:12px;bottom:84px}
+ .tip{white-space:normal;width:max-content;max-width:calc(100% - 32px);text-align:center}}
+
+/* about */
+.ab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.ab .big{font-size:clamp(26px,3.1vw,42px);letter-spacing:-.035em;line-height:1.15;font-weight:500}
+.ab .big span{color:var(--mut)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:40px 0 0;border-top:1px solid var(--line)}
+.facts div{padding:18px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--mut)}
+.facts dd{margin:4px 0 0;font-size:clamp(24px,2.4vw,32px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:lining-nums}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ph figure{margin:0}
+.ph .w{grid-column:1/-1}
+.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r2)}
+.ph .w img{aspect-ratio:16/10}
+.team{list-style:none;margin:40px 0 0;padding:0}
+.team li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.team b{font-weight:500}
+.team span{color:var(--mut);font-size:15px}
+.team small{grid-column:1/-1;color:var(--mut);font-size:14px}
+@media(max-width:900px){.ab{grid-template-columns:1fr}}
+
+/* services */
+.svc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.svc figure{margin:0;position:sticky;top:96px}
+.svc figure img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:var(--r2)}
+.sl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sl li{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px}
+.sl h3{font-size:clamp(21px,2vw,26px);letter-spacing:-.03em}
+.sl p{grid-column:1/-1;color:var(--mut);font-size:16px;max-width:52ch}
+.sl .pr{font-size:15px;font-weight:500;white-space:nowrap;align-self:end}
+@media(max-width:900px){.svc{grid-template-columns:1fr}.svc figure{position:static}}
+@media(max-width:520px){.sl li{grid-template-columns:1fr}.sl .pr{align-self:start}}
+
+/* projects */
+.pj{display:grid;gap:clamp(40px,6vw,72px)}
+.pr1{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center}
+.pr1:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.pr1:nth-child(even) .pv{order:2}
+.pv{position:relative;display:block;border:0;padding:0;background:none;border-radius:var(--r2);overflow:hidden;width:100%;text-align:left}
+.pv img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .6s}
+.pv:hover img{transform:scale(1.03)}
+.pv span{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;background:rgba(17,17,17,.78);color:#fff;font-size:14px;font-weight:500;min-height:44px;padding:0 16px 0 10px;border-radius:24px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pv span svg{width:22px;height:22px}
+.pr1 .t{font-size:13px;color:var(--mut)}
+.pr1 h3{font-size:clamp(26px,2.8vw,38px);letter-spacing:-.04em;margin-top:6px;line-height:1.05}
+.pr1 p{color:var(--mut);margin-top:12px;max-width:46ch}
+.pr1 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:20px 0 0;font-size:15px}
+.pr1 dt{color:var(--mut)}.pr1 dd{margin:0;font-variant-numeric:lining-nums}
+.pr1 .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+@media(max-width:860px){.pr1,.pr1:nth-child(even){grid-template-columns:1fr}.pr1:nth-child(even) .pv{order:0}}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(40px,6vw,72px)}
+.more figure{margin:0}
+.more img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r2)}
+.more figcaption{font-size:15px;margin-top:10px}
+.more figcaption span{display:block;font-size:13px;color:var(--mut)}
+@media(max-width:700px){.more{grid-template-columns:1fr 1fr}.more figure:last-child{display:none}}
+
+/* process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));counter-reset:s}
+.steps li{counter-increment:s;padding:18px 20px 0 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;margin-bottom:14px}
+.steps p{font-size:15px;color:var(--mut);margin-top:6px}
+.steps .d{display:block;font-size:13px;color:var(--oak);margin-top:8px;font-weight:500}
+@media(max-width:1000px){.steps{grid-template-columns:1fr}.steps li{display:grid;grid-template-columns:46px 1fr;padding:16px 0}.steps li::before{grid-row:span 3;margin:0}}
+.wide{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.wide figure{margin:0}
+.wide img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:var(--r2);min-height:220px}
+.wide figure:first-child img{aspect-ratio:16/9}
+@media(max-width:760px){.wide{grid-template-columns:1fr 1fr}.wide figure:first-child{grid-column:1/-1}}
+
+/* reviews */
+.rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rv figure{margin:0;padding:24px;border:1px solid var(--line);border-radius:var(--r2);display:flex;flex-direction:column;gap:16px}
+.rv blockquote{margin:0;font-size:17px;line-height:1.5}
+.rv figcaption{margin-top:auto;font-size:14px;color:var(--mut)}
+.rv figcaption b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+.tag{align-self:flex-start;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+@media(max-width:900px){.rv{grid-template-columns:1fr}}
+
+/* faq */
+.fq{border-top:1px solid var(--line);max-width:880px}
+.fq details{border-bottom:1px solid var(--line)}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;padding:12px 0;font-size:18px;font-weight:500}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";font-size:24px;font-weight:400;color:var(--mut);flex:none}
+.fq details[open] summary::after{content:"−"}
+.fq p{padding:0 0 20px;color:var(--mut);max-width:68ch}
+
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+.ct dl{display:grid;grid-template-columns:7.5em 1fr;gap:10px 16px;margin:28px 0 0;font-size:15px}
+.ct dt{color:var(--mut)}.ct dd{margin:0}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;align-content:start}
+.fl{display:grid;gap:6px}.fl.w{grid-column:1/-1}
+.fl label,.fl legend{font-size:14px;font-weight:500}
+.er{color:var(--err);font-size:13px}
+input[type=text],input[type=tel],textarea{background:var(--bg);border:1px solid var(--line);border-radius:var(--r1);min-height:48px;padding:10px 12px;font-size:16px;width:100%}
+input[aria-invalid=true]{border-color:var(--err)}
+textarea{min-height:130px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r1);font-size:15px}
+.seg input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span{outline:2px solid var(--oak);outline-offset:2px}
+form .btn{grid-column:1/-1}
+.ok{grid-column:1/-1;border:1px solid var(--ok);color:var(--ok);border-radius:var(--r1);padding:16px;font-size:15px}
+.ok[hidden]{display:none}
+@media(max-width:900px){.ct{grid-template-columns:1fr}}
+@media(max-width:560px){form{grid-template-columns:1fr}}
+
+footer{background:var(--sf);padding:56px 0 110px;font-size:14px;color:var(--mut)}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;margin-bottom:44px}
+.fcols h4{margin:0 0 10px;font-size:14px;font-weight:500;color:var(--ink)}
+.fcols a{display:block;text-decoration:none;padding:4px 0}
+.fcols a:hover{color:var(--ink)}
+.fcols p{max-width:34ch}
+@media(max-width:800px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+.big-logo{display:flex;align-items:center;gap:.12em;font-size:clamp(56px,13vw,190px);font-weight:700;letter-spacing:-.07em;line-height:.85;color:var(--ink);margin-bottom:28px}
+.big-logo svg{width:.8em;height:.8em;color:var(--oak);flex:none}
+footer .fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+
+.fab{position:fixed;right:20px;bottom:20px;z-index:30;display:grid;gap:10px;transition:opacity .3s}
+.fab.hide{opacity:0;pointer-events:none}
+.fab a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18);font-weight:700;font-size:14px}
+.fab .z{background:#0068ff;color:#fff}
+.fab .c{background:var(--btn);color:var(--btnt)}
+.fab svg{width:22px;height:22px}
+.mb{display:none}
+@media(max-width:760px){.fab{display:none}
+ .mb{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+ .mb a{min-height:48px;border-radius:var(--r1);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;text-decoration:none;border:1px solid var(--line)}
+ .mb .pri{background:var(--btn);color:var(--btnt);border-color:var(--btn)}}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:var(--r1);font-size:15px;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Bản demo do FwdLab dựng. Nhà Hiên là thương hiệu giả định: logo, số liệu, địa chỉ, giá và đánh giá đều là nội dung mẫu. Ảnh 360° là phòng thật của Poly Haven (CC0).</div>
+<header id="top">
+  <div class="wrap hbar">
+    <a class="logo" href="#top" aria-label="Nhà Hiên, về đầu trang"><svg viewBox="0 0 31 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.6 28 4.4"/><path d="M9 9.1V27.5"/><path d="M9 19.8c0-3.7 2.6-6.2 6.2-6.2s6.2 2.5 6.2 6.2v7.7"/></svg><span>nhà hiên<small>nội thất gỗ</small></span></a>
+    <nav class="main" aria-label="Điều hướng chính">
+      <a href="#tham-quan">Tham quan 360°</a><a href="#gioi-thieu">Về chúng tôi</a><a href="#dich-vu">Dịch vụ</a><a href="#cong-trinh">Công trình</a><a href="#quy-trinh">Quy trình</a><a href="#lien-he">Liên hệ</a>
+    </nav>
+    <div class="hright">
+      <a class="hot" href="tel:0900000000">0900 000 000</a>
+      <a class="btn" href="#lien-he">Đặt lịch tư vấn</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="tham-quan" aria-label="Tham quan 360 độ">
+    <div class="vw" id="vw" tabindex="0" role="region" aria-roledescription="ảnh 360 độ" aria-label="Ảnh 360 độ căn phòng. Dùng phím mũi tên để nhìn quanh, phím cộng trừ để phóng to thu nhỏ.">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="flat" id="flat"><img id="flatImg" alt="" width="3840" height="1920"></div>
+      <div class="hs" id="hs"></div>
+      <div class="fade" id="fade"></div>
+      <div class="ld" id="ld" role="status"><span>Đang tải ảnh 360°…</span><i><b></b></i></div>
+      <div class="vtop">
+        <div class="chip" id="chip"></div>
+        <div class="vctl">
+          <button type="button" id="zIn" class="z" aria-label="Phóng to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" id="zOut" class="z" aria-label="Thu nhỏ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <button type="button" id="fsOn" class="f" aria-label="Xem toàn màn hình"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          <button type="button" id="fsOff" class="x" aria-label="Thoát toàn màn hình"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+      </div>
+      <p class="tip off" id="tip">Kéo để nhìn quanh, bấm nút có mũi tên để sang phòng khác</p>
+
+      <div class="card" id="card">
+        <span class="k">Xưởng nội thất gỗ, TP.HCM</span>
+        <h1>bước vào nhà hiên, xem toàn cảnh từng căn phòng</h1>
+        <p>Đây là ảnh 360° chụp trong phòng thật. Kéo để nhìn quanh, bấm vào món đồ để xem chất liệu, bấm cửa để đi sang phòng khác.</p>
+        <div class="bt">
+          <button class="btn" type="button" id="start">Bắt đầu tham quan</button>
+          <a class="btn ghost" href="../phuong-an-3d/" target="_blank" rel="noopener">Xem 3 phương án thiết kế</a>
+        </div>
+      </div>
+
+      <div class="pick" id="pick" role="status">
+        <button type="button" class="cl" id="pickX" aria-label="Đóng thông tin món đồ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h3 id="pickN"></h3><p id="pickM"></p>
+        <a id="pickL" href="../phuong-an-3d/" target="_blank" rel="noopener">Xem giá trong phương án thiết kế</a>
+      </div>
+
+      <div class="rooms" id="rooms" aria-label="Chọn phòng để tham quan"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="gioi-thieu" aria-labelledby="t-gt">
+    <div class="wrap ab">
+      <div>
+        <h2 id="t-gt">về nhà hiên</h2>
+        <p class="big" style="margin-top:28px">Chúng tôi thiết kế và đóng đồ gỗ cho căn hộ, nhà phố, homestay. <span>Mọi món đều làm tại xưởng của mình, nên bản vẽ nói sao thì đồ về nhà đúng vậy.</span></p>
+        <dl class="facts">
+          <div><dt>Thành lập</dt><dd>2016</dd></div>
+          <div><dt>Xưởng ở Thuận An</dt><dd>1.200 m²</dd></div>
+          <div><dt>Thợ và kỹ thuật</dt><dd>38 người</dd></div>
+          <div><dt>Công trình đã bàn giao</dt><dd>420+</dd></div>
+          <div><dt>Bảo hành khung gỗ</dt><dd>24 tháng</dd></div>
+          <div><dt>Báo giá sau khảo sát</dt><dd>48 giờ</dd></div>
+        </dl>
+        <p class="note" style="margin-top:12px">Số liệu giả định cho bản demo, thay bằng số thật của doanh nghiệp.</p>
+        <ul class="team" aria-label="Người phụ trách">
+          <li><b>KTS. Trần Minh Khang</b><span>Thiết kế chính</span><small>12 năm làm nội thất nhà ở, phụ trách phối cảnh và tour 360°.</small></li>
+          <li><b>Lê Văn Phước</b><span>Trưởng xưởng</span><small>Thợ mộc từ năm 2004, duyệt mọi món trước khi xuất xưởng.</small></li>
+          <li><b>Nguyễn Thu Hà</b><span>Tư vấn và chăm sóc khách</span><small>Lên lịch khảo sát, theo công trình tới ngày bàn giao.</small></li>
+        </ul>
+        <p class="note" style="margin-top:12px">Nhân sự giả định.</p>
+      </div>
+      <div class="ph">
+        <figure class="w"><img src="img/xuong-hien-dai.jpg" width="1130" height="751" alt="Xưởng sản xuất với máy cắt và thợ đang xếp ván" loading="lazy"><figcaption class="cap">Xưởng cắt ván và dán cạnh, ảnh mẫu Pexels</figcaption></figure>
+        <figure><img src="img/tho-bao-tay.jpg" width="1130" height="755" alt="Thợ mộc bào tay trên tấm gỗ" loading="lazy"></figure>
+        <figure><img src="img/tu-van-showroom.jpg" width="840" height="691" alt="Nhân viên tư vấn giới thiệu ghế bành cho khách tại showroom" loading="lazy"></figure>
+        <p class="cap" style="grid-column:1/-1;margin:0">Thợ làm tay và showroom, ảnh mẫu Pexels</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="dich-vu" style="background:var(--sf)" aria-labelledby="t-dv">
+    <div class="wrap">
+      <div class="head2"><div><h2 id="t-dv">việc chúng tôi nhận</h2><p class="lede">Giá dưới đây là giá tham khảo giả định cho bản demo, đã gồm vận chuyển và lắp trong TP.HCM.</p></div></div>
+      <div class="svc">
+        <figure><img src="img/showroom-sofa-cam.jpg" width="1130" height="752" alt="Phòng khách hoàn thiện với sofa và kệ gỗ" loading="lazy"><figcaption class="cap">Ảnh mẫu Pexels</figcaption></figure>
+        <ul class="sl">
+          <li><h3>Thiết kế nội thất</h3><span class="pr">từ 180.000 đ/m²</span><p>Mặt bằng bố trí, phối cảnh và tour 360° của chính căn nhà bạn. Miễn phí thiết kế khi thi công trọn gói.</p></li>
+          <li><h3>Thi công trọn gói</h3><span class="pr">căn 2 phòng ngủ từ 280 triệu</span><p>Đồ gỗ, trần, sàn, đèn, rèm và vệ sinh bàn giao. Một đầu mối lo từ ngày khảo sát tới ngày nhận nhà.</p></li>
+          <li><h3>Đóng đồ gỗ theo kích thước</h3><span class="pr">tủ bếp từ 7,5 triệu/m dài</span><p>Tủ bếp, tủ áo, kệ tivi, giường. Gỗ sồi, óc chó hoặc MDF chống ẩm, chọn mẫu tại showroom.</p></li>
+          <li><h3>Tour 360° khi bàn giao</h3><span class="pr">tặng kèm công trình trọn gói</span><p>Chụp 360° từng phòng sau khi lắp xong, để bạn gửi người nhà xem hoặc dùng khi cho thuê.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cong-trinh" aria-labelledby="t-ct">
+    <div class="wrap">
+      <div class="head2"><div><h2 id="t-ct">công trình, xem toàn cảnh</h2><p class="lede">Mỗi công trình có tour 360°. Bấm vào ảnh để đứng giữa căn phòng.</p></div></div>
+      <div class="pj" id="pj"></div>
+      <div class="more">
+        <figure><img src="img/can-ho-bep-mo.jpg" width="1130" height="752" alt="Phòng khách liền bếp với sofa góc xám và tủ bếp" loading="lazy"><figcaption>Căn hộ 2 phòng ngủ, phường Tân Mỹ<span>78 m², 34 ngày, ảnh mẫu Pexels</span></figcaption></figure>
+        <figure><img src="img/ngu-tuong-xanh.jpg" width="1085" height="860" alt="Phòng ngủ tường xanh với giường gỗ" loading="lazy"><figcaption>Nhà phố 4 tầng, phường Thủ Đức<span>210 m², 52 ngày, ảnh mẫu Pexels</span></figcaption></figure>
+        <figure><img src="img/bep-tan-co-dien.jpg" width="1130" height="752" alt="Bếp tân cổ điển màu trắng" loading="lazy"><figcaption>Bếp tân cổ điển, phường Dĩ An<span>14 m dài tủ, 21 ngày, ảnh mẫu Pexels</span></figcaption></figure>
+      </div>
+      <p class="note" style="margin-top:16px">Tên, địa điểm và số liệu công trình là giả định cho bản demo.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="quy-trinh" style="background:var(--sf)" aria-labelledby="t-qt">
+    <div class="wrap">
+      <div class="head2"><div><h2 id="t-qt">năm bước tới ngày nhận nhà</h2><p class="lede">Bạn xem tour 360° căn của mình trước khi xưởng cắt tấm ván đầu tiên.</p></div></div>
+      <ol class="steps">
+        <li><h3>Gặp và khảo sát</h3><p>Đo từng bức tường, ổ điện, cửa sổ. Nội thành không tính phí.</p><span class="d">1–2 ngày</span></li>
+        <li><h3>Thiết kế và tour 360°</h3><p>Dựng căn của bạn đúng kích thước, gửi link xem toàn cảnh, sửa tới khi ưng.</p><span class="d">7–10 ngày</span></li>
+        <li><h3>Báo giá và hợp đồng</h3><p>Báo giá từng món, ghi rõ loại gỗ, phụ kiện, tiến độ.</p><span class="d">2 ngày</span></li>
+        <li><h3>Sản xuất tại xưởng</h3><p>Cắt, dán cạnh, sơn trong buồng sơn kín. Bạn có thể ghé xưởng xem.</p><span class="d">15–20 ngày</span></li>
+        <li><h3>Lắp đặt và bàn giao</h3><p>Lắp, vệ sinh, chụp tour 360° bàn giao, bắt đầu bảo hành.</p><span class="d">1–3 ngày</span></li>
+      </ol>
+      <div class="wide">
+        <figure><img src="img/cha-nham-go.jpg" width="1130" height="751" alt="Chà nhám mặt gỗ sồi trong xưởng" loading="lazy"></figure>
+        <figure><img src="img/van-go-soi.jpg" width="1129" height="751" alt="Cận cảnh vân gỗ sồi" loading="lazy"></figure>
+        <figure><img src="img/tu-ngan-keo.jpg" width="1130" height="750" alt="Tủ ngăn kéo gỗ thịt sau khi hoàn thiện" loading="lazy"></figure>
+      </div>
+      <p class="cap">Xưởng, vân gỗ và đồ hoàn thiện, ảnh mẫu Pexels. Thời gian giả định.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="danh-gia" aria-labelledby="t-dg">
+    <div class="wrap">
+      <div class="head2"><div><h2 id="t-dg">khách nói gì</h2><p class="lede">Ba ô dưới đây là đánh giá mẫu để xem cách trình bày. Khi lên trang thật, thay bằng đánh giá của khách thật.</p></div></div>
+      <div class="rv">
+        <figure><span class="tag">Đánh giá mẫu</span><blockquote>Tôi ở Hà Nội, căn hộ ở TP.HCM. Xem tour 360° là biết tủ bếp cao tới đâu, không phải bay vào lần nào cho tới ngày nhận nhà.</blockquote><figcaption><b>Chị Thảo</b>Căn hộ 2 phòng ngủ, giả định</figcaption></figure>
+        <figure><span class="tag">Đánh giá mẫu</span><blockquote>Bên xưởng cho ghé xem tủ áo đang sơn. Đồ về đúng màu gỗ đã chọn ở showroom, lắp hai ngày là xong.</blockquote><figcaption><b>Anh Quân</b>Nhà phố, giả định</figcaption></figure>
+        <figure><span class="tag">Đánh giá mẫu</span><blockquote>Homestay của tôi dùng luôn tour 360° bàn giao để khách đặt phòng xem trước. Khách hỏi ít hơn hẳn.</blockquote><figcaption><b>Chị Vy</b>Homestay, giả định</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="hoi-dap" style="background:var(--sf)" aria-labelledby="t-hd">
+    <div class="wrap">
+      <div class="head2"><div><h2 id="t-hd">câu hỏi hay gặp</h2></div></div>
+      <div class="fq">
+        <details><summary>Tour 360° của căn nhà tôi làm thế nào?</summary><p>Sau khi khảo sát, kiến trúc sư dựng căn của bạn đúng kích thước rồi xuất ảnh 360° từng phòng. Bạn nhận một đường link, mở trên điện thoại là đứng giữa phòng, kéo để nhìn quanh như trên trang này.</p></details>
+        <details><summary>Khảo sát có mất phí không?</summary><p>Khảo sát và đo trong TP.HCM không mất phí. Ngoài thành phố tính phí đi lại, được trừ vào hợp đồng nếu bạn làm với xưởng.</p></details>
+        <details><summary>Bao lâu thì xong một căn hộ?</summary><p>Căn hộ 2 phòng ngủ thường mất 30–40 ngày từ lúc chốt thiết kế, trong đó sản xuất tại xưởng 15–20 ngày và lắp đặt 1–3 ngày.</p></details>
+        <details><summary>Thanh toán chia mấy đợt?</summary><p>Ba đợt: 40% khi ký hợp đồng, 50% khi đồ ra xưởng, 10% sau khi bàn giao và bạn kiểm tra xong.</p></details>
+        <details><summary>Bảo hành ra sao?</summary><p>Khung gỗ bảo hành 24 tháng, phụ kiện bản lề, ray trượt 12 tháng theo hãng. Sau thời hạn vẫn sửa, chỉ tính vật tư.</p></details>
+      </div>
+      <p class="note" style="margin-top:16px">Điều khoản giả định cho bản demo.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="lien-he" aria-labelledby="t-lh">
+    <div class="wrap ct">
+      <div>
+        <h2 id="t-lh">hẹn ngày khảo sát</h2>
+        <p class="lede">Để lại số điện thoại, bộ phận tư vấn gọi lại trong giờ làm việc để hẹn ngày đo.</p>
+        <dl>
+          <dt>Showroom</dt><dd>86 đường Hiên Gỗ, phường Tân Mỹ, TP.HCM (địa chỉ giả định)</dd>
+          <dt>Xưởng</dt><dd>Lô C7, đường số 9, phường Thuận An, TP.HCM (địa chỉ giả định)</dd>
+          <dt>Giờ mở cửa</dt><dd>8h–20h, thứ Hai tới Chủ nhật</dd>
+          <dt>Hotline, Zalo</dt><dd>0900 000 000 (số mẫu, không gọi được)</dd>
+        </dl>
+      </div>
+      <form id="form" novalidate aria-labelledby="t-lh">
+        <div class="fl w"><fieldset><legend>Bạn cần làm cho</legend><div class="seg">
+          <label><input type="radio" name="loai" value="căn hộ" checked><span>Căn hộ</span></label>
+          <label><input type="radio" name="loai" value="nhà phố"><span>Nhà phố</span></label>
+          <label><input type="radio" name="loai" value="biệt thự"><span>Biệt thự</span></label>
+          <label><input type="radio" name="loai" value="homestay, cửa hàng"><span>Homestay, cửa hàng</span></label>
+        </div></fieldset></div>
+        <div class="fl"><label for="fName">Họ và tên</label><input type="text" id="fName" autocomplete="name"><span class="er" id="eName"></span></div>
+        <div class="fl"><label for="fPhone">Số điện thoại</label><input type="tel" id="fPhone" autocomplete="tel" inputmode="tel"><span class="er" id="ePhone"></span></div>
+        <div class="fl w"><fieldset><legend>Gọi lại lúc nào tiện cho bạn</legend><div class="seg">
+          <label><input type="radio" name="gio" value="buổi sáng" checked><span>Buổi sáng</span></label>
+          <label><input type="radio" name="gio" value="buổi chiều"><span>Buổi chiều</span></label>
+          <label><input type="radio" name="gio" value="sau 18h"><span>Sau 18h</span></label>
+          <label><input type="radio" name="gio" value="qua Zalo"><span>Chỉ nhắn Zalo</span></label>
+        </div></fieldset></div>
+        <div class="fl w"><label for="fNote">Ghi chú</label><textarea id="fNote" placeholder="Diện tích, ngân sách, ngày nhận nhà, phòng bạn thích trong tour 360°…"></textarea></div>
+        <button class="btn" type="submit">Gửi yêu cầu khảo sát</button>
+        <p class="ok" id="fOk" hidden role="status" tabindex="-1"></p>
+        <small class="mut" style="grid-column:1/-1;font-size:13px">Bản demo: biểu mẫu không gửi dữ liệu đi đâu.</small>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="logo" href="#top" style="color:var(--ink);padding:0;margin-bottom:12px" aria-label="Nhà Hiên, về đầu trang"><svg viewBox="0 0 31 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.6 28 4.4"/><path d="M9 9.1V27.5"/><path d="M9 19.8c0-3.7 2.6-6.2 6.2-6.2s6.2 2.5 6.2 6.2v7.7"/></svg><span>nhà hiên<small>nội thất gỗ</small></span></a><p>Thiết kế và đóng đồ gỗ cho căn hộ, nhà phố, homestay tại TP.HCM và các tỉnh lân cận.</p></div>
+      <div><h4>Tham quan</h4><a href="#tham-quan" data-room="0">Phòng khách cổ điển</a><a href="#tham-quan" data-room="1">Phòng ngủ có ban công</a><a href="#tham-quan" data-room="2">Nhà kính gỗ mộc</a></div>
+      <div><h4>Công ty</h4><a href="#gioi-thieu">Về chúng tôi</a><a href="#dich-vu">Dịch vụ</a><a href="#quy-trinh">Quy trình</a><a href="#hoi-dap">Hỏi đáp</a></div>
+      <div><h4>Liên hệ</h4><a href="tel:0900000000">0900 000 000 (số mẫu)</a><a href="#lien-he">Đặt lịch khảo sát</a><a href="../phuong-an-3d/" target="_blank" rel="noopener">3 phương án thiết kế</a></div>
+    </div>
+    <div class="big-logo" aria-hidden="true"><svg viewBox="0 0 31 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.6 28 4.4"/><path d="M9 9.1V27.5"/><path d="M9 19.8c0-3.7 2.6-6.2 6.2-6.2s6.2 2.5 6.2 6.2v7.7"/></svg>nhà hiên</div>
+    <div class="fr"><span>© 2026 Nhà Hiên, thương hiệu giả định trong bản demo của FwdLab.</span><span>Ảnh 360°: Lythwood Lounge, Relax Inn Seaview Suite, Glasshouse Interior từ Poly Haven (CC0). Ảnh khác: Pexels. Trình xem 360° dựng bằng three.js.</span></div>
+  </div>
+</footer>
+
+<div class="fab" id="fab"><a class="z" href="https://zalo.me/0900000000" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a><a class="c" href="tel:0900000000" aria-label="Gọi 0900 000 000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div>
+<div class="mb"><a href="tel:0900000000">Gọi</a><a href="https://zalo.me/0900000000" target="_blank" rel="noopener">Zalo</a><a class="pri" href="#lien-he">Đặt lịch</a></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="lib/three.min.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const OPT='../phuong-an-3d/';
+// (x,y) đo trên ảnh 1200 × 600, đổi ra kinh độ, vĩ độ của ảnh 360°
+const P=(x,y)=>({lon:x/1200*360,lat:90-y/600*180});
+const ARR='<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>';
+const ROOMS=[
+ {name:'Phòng khách cổ điển',short:'Phòng khách',img:'img/pa-phong-khach.jpg',th:'img/pa-phong-khach-nho.jpg',start:{lon:218,lat:-4},
+  pj:{t:'Biệt thự vườn, phường An Khánh',h:'Phòng khách và sảnh tiếp khách',d:'Sofa vải kem và vải hoa, gỗ sẫm, sàn gỗ ghép xương cá, đèn chùm sắt rèn. Chủ nhà muốn không khí ấm để tiếp họ hàng dịp Tết.',dl:[['Diện tích','khoảng 60 m² phòng khách, 25 m² sảnh'],['Hạng mục','sofa, bàn trà, rèm, đèn, sàn gỗ'],['Thời gian','46 ngày'],['Ngân sách','khoảng 420 triệu đồng']]},
+  items:[['Sofa văng 3 chỗ','Vải bố màu kem, khung gỗ dầu',P(535,350)],['Sofa 2 chỗ bọc vải hoa','Vải gấm hoa đỏ đô, chân gỗ sẫm',P(683,348)],['Sofa dài lưng thấp','Vải nỉ màu cát, dài 2,8 m',P(945,410)],['Bàn trà gỗ sẫm','Gỗ sồi màu óc chó, 120 × 60 cm',P(985,362)],['Đèn chùm sắt rèn','6 bóng, sơn tĩnh điện đen',P(812,262)],['Sàn gỗ ghép xương cá','Gỗ tự nhiên, phòng bên',P(200,455)]],
+  doors:[[1,'Sang phòng ngủ',P(476,322)],[2,'Ra nhà kính',P(770,300)]]},
+ {name:'Phòng ngủ có ban công',short:'Phòng ngủ',img:'img/pa-phong-ngu.jpg',th:'img/pa-phong-ngu-nho.jpg',start:{lon:262,lat:-6},
+  pj:{t:'Căn hộ có ban công, phường Tân Mỹ',h:'Phòng ngủ master nhìn ra ban công',d:'Tường trắng ngà, giường gỗ sẫm đầu mây, đôn mây cuối giường, tủ áo sơn trắng mờ. Sáng, dễ dọn, hợp căn hộ cho thuê.',dl:[['Diện tích','khoảng 32 m²'],['Hạng mục','giường, tủ áo, bàn làm việc, rèm, đèn'],['Thời gian','24 ngày'],['Ngân sách','khoảng 95 triệu đồng']]},
+  items:[['Giường 1m8 đầu giường đan mây','Gỗ dầu sẫm, đầu giường mây đan',P(965,340)],['Cặp đôn mây cuối giường','Mây đan tay trên khung gỗ',P(880,475)],['Ghế dài thư giãn','Bọc nỉ xám tro, dài 1,9 m',P(330,445)],['Bàn làm việc kèm gương','Gỗ sồi sẫm, gương khung gỗ',P(520,405)],['Tủ áo 3 cánh','MDF chống ẩm sơn trắng mờ, cao 2,4 m',P(160,320)],['Đèn lồng trần','Khung sắt đen, kính trong',P(850,215)]],
+  doors:[[0,'Về phòng khách',P(1186,335)],[2,'Ra nhà kính',P(722,322)]]},
+ {name:'Nhà kính gỗ mộc',short:'Nhà kính',img:'img/pa-nha-kinh.jpg',th:'img/pa-nha-kinh-nho.jpg',start:{lon:160,lat:-8},
+  pj:{t:'Homestay nhà kính, Phan Rang',h:'Studio vách kính nhìn ra đồi',d:'Sofa giường bọc da, bàn ăn gỗ thông cũ, thảm dệt tay, tủ bếp sơn xanh ngọc. Đồ chịu nắng gắt, dễ lau bụi, khách ở dài ngày vẫn thoải mái.',dl:[['Diện tích','khoảng 45 m²'],['Hạng mục','sofa giường, bàn ăn, tủ bếp, thảm'],['Thời gian','30 ngày'],['Ngân sách','khoảng 160 triệu đồng']]},
+  items:[['Sofa giường bọc da','Da bò màu bò sữa, kéo ra giường 1m6',P(540,405)],['Bàn ăn gỗ thông chân sơn xanh','Mặt gỗ thông cũ, 4 chỗ ngồi',P(972,356)],['Ghế ăn lưng chéo','Gỗ sơn trắng, mặt ngồi mây',P(915,392)],['Thảm dệt hoa văn','Len dệt tay, 3 × 4 m',P(420,530)],['Rương gỗ làm tab đầu giường','Gỗ thông, nắp lật',P(148,372)],['Tủ bếp sơn xanh ngọc','Dài 2 m, mặt gỗ',P(1122,352)]],
+  doors:[[0,'Về phòng khách',P(20,308)],[1,'Sang phòng ngủ',P(1062,300)]]}
+];
+
+let cur=-1,sel=-1;
+const vw=$('vw'),hsEl=$('hs');
+
+/* room strip */
+$('rooms').innerHTML=ROOMS.map((r,i)=>`<button type="button" data-room="${i}"><img src="${r.th}" alt="" width="62" height="44"><span><b>${esc(r.short)}</b><small>Điểm dừng ${i+1}/3</small></span></button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(!b)return;
+ const i=+b.dataset.room;if(b.tagName==='A'){e.preventDefault();$('tham-quan').scrollIntoView({behavior:RM?'auto':'smooth'})}
+ if(b.closest('#pj'))$('tham-quan').scrollIntoView({behavior:RM?'auto':'smooth'});
+ startTour(false);go(i,true)});
+
+/* projects */
+const PLAY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12c0 2.2 4 4 9 4s9-1.8 9-4M12 3c-2.2 0-4 4-4 9s1.8 9 4 9"/></svg>';
+$('pj').innerHTML=ROOMS.map((r,i)=>`<article class="pr1"><button type="button" class="pv" data-room="${i}" aria-label="Xem 360° ${esc(r.pj.h)}"><img src="${r.th}" alt="" width="800" height="600" loading="lazy"><span>${PLAY}Xem 360°</span></button><div><span class="t">${esc(r.pj.t)}, công trình giả định</span><h3>${esc(r.pj.h)}</h3><p>${esc(r.pj.d)}</p><dl>${r.pj.dl.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl><div class="bt"><button class="btn" type="button" data-room="${i}">Đứng trong phòng này</button><a class="btn ghost" href="${OPT}#phuong-an-${i+1}" target="_blank" rel="noopener">Phương án và giá từng món</a></div></div></article>`).join('');
+
+/* intro card */
+let started=false;
+function startTour(focus){if(started)return;started=true;$('card').classList.add('off');$('tip').classList.remove('off');setTimeout(hideTip,6000);if(focus)vw.focus({preventScroll:true})}
+$('start').addEventListener('click',()=>startTour(true));
+function hideTip(){$('tip').classList.add('off')}
+
+/* pick */
+$('pickX').addEventListener('click',()=>pick(-1));
+function pick(j){sel=j;[...hsEl.querySelectorAll('.dot')].forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
+ const pk=$('pick');if(j<0){pk.classList.remove('on');return}
+ const it=ROOMS[cur].items[j];$('pickN').textContent=it[0];$('pickM').textContent=it[1];$('pickL').href=`${OPT}#phuong-an-${cur+1}`;
+ pk.classList.add('on');startTour(false);hideTip()}
+
+function chip(){const r=ROOMS[cur];$('chip').innerHTML=`${esc(r.name)}<small>Điểm dừng ${cur+1}/3, ảnh 360° phòng thật</small>`;
+ [...$('rooms').children].forEach((b,i)=>i===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
+
+/* hash #phong-1..3 */
+function fromHash(){const m=location.hash.match(/^#phong-([123])$/);return m?+m[1]-1:null}
+addEventListener('hashchange',()=>{const i=fromHash();if(i!==null&&i!==cur){startTour(false);go(i,false)}});
+
+function buildHs(){const r=ROOMS[cur];
+ hsEl.innerHTML=r.items.map((it,j)=>`<button type="button" class="dot" aria-pressed="false" aria-label="${esc(it[0])}"><span>${esc(it[0])}</span></button>`).join('')+
+  r.doors.map(d=>`<button type="button" class="door" data-to="${d[0]}">${ARR}${esc(d[1])}</button>`).join('');
+ [...hsEl.querySelectorAll('.dot')].forEach((b,j)=>b.addEventListener('click',e=>{e.stopPropagation();pick(j)}));
+ [...hsEl.querySelectorAll('.door')].forEach((b,k)=>b.addEventListener('click',e=>{e.stopPropagation();walk(k)}));
+}
+function spots(){const r=ROOMS[cur];return r.items.map(x=>x[2]).concat(r.doors.map(d=>d[2]))}
+
+/* WebGL viewer */
+let gl=null,renderer,scene,camera,mesh,lon=0,lat=0,fov=72,tLon=null,tLat=null,auto=!RM,vx=0,vy=0,needs=true,visible=true;
+const tex={},D=Math.PI/180,R=500,v3=new (window.THREE?THREE.Vector3:Object)();
+try{
+ if(!window.THREE)throw 0;
+ renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:false,powerPreference:'high-performance'});
+ if(renderer.capabilities.maxTextureSize<4096)throw 0;
+ THREE.ColorManagement&&(THREE.ColorManagement.legacyMode=false);
+ renderer.outputEncoding=THREE.sRGBEncoding;
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ scene=new THREE.Scene();
+ camera=new THREE.PerspectiveCamera(fov,1,1,1100);
+ const g=new THREE.SphereGeometry(R,72,48);g.scale(-1,1,1);
+ mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x1a1a18}));
+ scene.add(mesh);gl=true;
+}catch(e){gl=false;document.documentElement.classList.add('nogl');$('tip').textContent='Kéo ngang ảnh để xem quanh phòng, chọn phòng ở góc dưới'}
+
+const busy={};
+function loadTex(i,cb){if(tex[i]){cb&&cb(tex[i]);return}
+ if(busy[i]){if(cb)busy[i].push(cb);return}busy[i]=cb?[cb]:[];
+ new THREE.TextureLoader().load(ROOMS[i].img,t=>{t.encoding=THREE.sRGBEncoding;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;t.magFilter=THREE.LinearFilter;tex[i]=t;busy[i].forEach(f=>f(t));busy[i]=null},undefined,()=>{$('ld').querySelector('span').textContent='Không tải được ảnh 360°, thử tải lại trang'})}
+
+let walking=false;
+function walk(k){if(walking)return;const d=ROOMS[cur].doors[k];
+ if(!gl||RM){go(d[0],true);return}
+ walking=true;flyTo(d[2].lon,d[2].lat);const f0=fov,t0=performance.now();
+ (function step(now){const k2=Math.min(1,(now-t0)/650);fov=f0+(42-f0)*k2*k2;needs=true;
+  if(k2<1)requestAnimationFrame(step);else{walking=false;go(d[0],true)}})(t0);
+ startTour(false);hideTip()}
+
+function go(i,user){
+ if(i===cur&&mesh&&mesh.material.map)return;
+ const first=!gl||!mesh.material.map;
+ cur=i;sel=-1;$('pick').classList.remove('on');chip();
+ if(user){try{history.replaceState(null,'','#phong-'+(i+1))}catch(e){}}
+ if(!gl){const im=$('flatImg');im.src=ROOMS[i].img;im.alt=`Ảnh 360° trải phẳng, ${ROOMS[i].name}`;return}
+ hsEl.innerHTML='';
+ const swap=()=>{
+  if(tex[i]){if(cur!==i)return;mesh.material.map=tex[i];mesh.material.color.set(0xffffff);mesh.material.needsUpdate=true;
+   lon=ROOMS[i].start.lon;lat=ROOMS[i].start.lat;fov=innerWidth<760?80:72;tLon=tLat=null;vx=vy=0;buildHs();needs=true;
+   $('ld').classList.remove('on');requestAnimationFrame(()=>$('fade').classList.remove('on'));
+   setTimeout(()=>ROOMS.forEach((q,k)=>loadTex(k)),1500);
+  }else{$('ld').classList.add('on');loadTex(i,()=>{if(cur===i)swap()})}
+ };
+ if(first||RM){swap()}else{$('fade').classList.add('on');setTimeout(swap,300)}
+}
+
+function size(){if(!gl)return;const w=vw.clientWidth,h=vw.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();needs=true}
+if(gl){new ResizeObserver(size).observe(vw);
+ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)needs=true;$('fab').classList.toggle('hide',visible&&!started)}).observe(vw)}
+
+function flyTo(l,a){let d=((l-lon)%360+540)%360-180;tLon=lon+d;tLat=Math.max(-70,Math.min(70,a));auto=false;if(RM){lon=tLon;lat=tLat;tLon=tLat=null;needs=true}}
+
+let last=performance.now();
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(64,now-last);last=now;
+ if(!gl||!visible&&!document.body.classList.contains('fs'))return;
+ if(!drag){
+  if(tLon!==null){const k=1-Math.pow(.001,dt/700);lon+=(tLon-lon)*k;lat+=(tLat-lat)*k;needs=true;if(Math.abs(tLon-lon)<.05&&Math.abs(tLat-lat)<.05){tLon=tLat=null}}
+  else if(Math.abs(vx)>.001||Math.abs(vy)>.001){lon+=vx*dt;lat+=vy*dt;vx*=Math.pow(.92,dt/16);vy*=Math.pow(.92,dt/16);needs=true}
+  else if(auto&&mesh.material.map){lon+=dt*.004;needs=true}
+ }
+ if(!needs)return;needs=false;
+ lat=Math.max(-85,Math.min(85,lat));
+ if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
+ const ph=(90-lat)*D,th=lon*D,fx=Math.sin(ph)*Math.cos(th),fy=Math.cos(ph),fz=Math.sin(ph)*Math.sin(th);
+ camera.lookAt(fx,fy,fz);
+ renderer.render(scene,camera);
+ const w=vw.clientWidth,h=vw.clientHeight,sp=spots(),bs=hsEl.children;
+ for(let j=0;j<bs.length;j++){const b=bs[j],q=sp[j];if(!q)continue;const p2=(90-q.lat)*D,t2=q.lon*D;
+  const x=Math.sin(p2)*Math.cos(t2),y=Math.cos(p2),z=Math.sin(p2)*Math.sin(t2);
+  if(x*fx+y*fy+z*fz<.15){b.hidden=true;continue}
+  v3.set(x*R*.9,y*R*.9,z*R*.9).project(camera);
+  const sx=(v3.x+1)/2*w,sy=(1-v3.y)/2*h;
+  if(sx<-40||sx>w+40||sy<-40||sy>h+40){b.hidden=true;continue}
+  b.hidden=false;b.style.transform=`translate(${sx}px,${sy}px) translate(-50%,-50%)`}
+}
+requestAnimationFrame(frame);
+
+/* input */
+let drag=false,px=0,py=0,lt=0;const ptr=new Map();let pinch0=0,fov0=72;
+const cv=$('gl');
+cv.addEventListener('pointerdown',e=>{if(!gl)return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});cv.setPointerCapture(e.pointerId);
+ if(ptr.size===2){const [a,b]=[...ptr.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);fov0=fov;return}
+ drag=true;vw.classList.add('drag');px=e.clientX;py=e.clientY;lt=performance.now();vx=vy=0;tLon=tLat=null;auto=false});
+cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0){fov=Math.max(35,Math.min(90,fov0*pinch0/d));needs=true}return}
+ if(!drag)return;const k=fov/vw.clientHeight,dx=e.clientX-px,dy=e.clientY-py,now=performance.now(),dt=Math.max(1,now-lt);
+ if(Math.abs(dx)+Math.abs(dy)>6){startTour(false);hideTip()}
+ lon-=dx*k;lat+=dy*k;vx=RM?0:-dx*k/dt;vy=RM?0:dy*k/dt;px=e.clientX;py=e.clientY;lt=now;needs=true});
+function up(e){ptr.delete(e.pointerId);if(ptr.size<2)pinch0=0;if(ptr.size===0){drag=false;vw.classList.remove('drag');if(performance.now()-lt>80)vx=vy=0}}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{up(e);vx=vy=0});
+vw.addEventListener('wheel',e=>{if(!gl||!document.body.classList.contains('fs')&&!e.ctrlKey)return;e.preventDefault();fov=Math.max(35,Math.min(90,fov+e.deltaY*.04));needs=true},{passive:false});
+vw.addEventListener('keydown',e=>{if(!gl||e.target!==vw)return;const s=8;
+ const m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];
+ if(m){e.preventDefault();startTour(false);flyTo(lon+m[0],lat+m[1]);hideTip()}
+ else if(e.key==='+'||e.key==='='){zoom(-10)}else if(e.key==='-'){zoom(10)}
+ else if(e.key==='Escape'&&document.body.classList.contains('fs'))fs(false)});
+function zoom(d){fov=Math.max(35,Math.min(90,fov+d));needs=true;hideTip()}
+$('zIn').addEventListener('click',()=>zoom(-10));$('zOut').addEventListener('click',()=>zoom(10));
+function fs(on){document.body.classList.toggle('fs',on);if(on)startTour(false);(on?$('fsOff'):$('fsOn')).focus();requestAnimationFrame(size)}
+$('fsOn').addEventListener('click',()=>fs(true));$('fsOff').addEventListener('click',()=>fs(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fs'))fs(false)});
+
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+
+/* form */
+const VN=/^(0|\+84)(3|5|7|8|9)\d{8}$/;
+$('form').addEventListener('submit',e=>{e.preventDefault();let ok=true;
+ const nm=$('fName'),ph=$('fPhone'),pv=ph.value.replace(/[\s.]/g,'');
+ if(nm.value.trim().length<2){ok=false;nm.setAttribute('aria-invalid','true');$('eName').textContent='Bạn nhập giúp họ tên nhé'}else{nm.removeAttribute('aria-invalid');$('eName').textContent=''}
+ if(!VN.test(pv)){ok=false;ph.setAttribute('aria-invalid','true');$('ePhone').textContent='Số điện thoại chưa đúng, ví dụ 0912 345 678'}else{ph.removeAttribute('aria-invalid');$('ePhone').textContent=''}
+ if(!ok){(nm.getAttribute('aria-invalid')?nm:ph).focus();return}
+ const loai=document.querySelector('input[name=loai]:checked').value,gio=document.querySelector('input[name=gio]:checked').value;
+ const o=$('fOk');o.hidden=false;o.textContent=`Cảm ơn ${nm.value.trim()}. Bộ phận tư vấn sẽ gọi lại ${gio} để hẹn khảo sát ${loai}. Đây là bản demo nên chưa có yêu cầu nào được gửi đi.`;o.focus();toast('Đã ghi nhận yêu cầu (bản demo)')});
+
+/* start */
+const h0=fromHash();if(h0!==null)started=false;
+go(h0===null?0:h0,false);
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

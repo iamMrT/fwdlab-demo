@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Bản dựng thử: website nhà máy tấm ốp, bảng 70 màu, vẽ mặt tường tính số tấm, cổng đại lý.">
+<meta property="og:type" content="website"><meta property="og:title" content="Kafa Việt Nam · Tấm ốp tường nội thất · FwdLab"><meta property="og:description" content="Bản dựng thử: website nhà máy tấm ốp, bảng 70 màu, vẽ mặt tường tính số tấm, cổng đại lý.">
+<meta property="og:url" content="https://iammrt.github.io/fwdlab-demo/tam-op-tuong/"><meta property="og:image" content="https://iammrt.github.io/fwdlab-demo/tam-op-tuong/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kafa Việt Nam · Tấm ốp tường nội thất · bản dựng thử FwdLab</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hệ thống lấy từ: Marvell Tile & Stone (SOTD 05/2026: grotesk 700 cỡ cực lớn, chữ thường, ls âm; nền ghi ấm; lưới ron; menu viên tối nổi giữa)
+   Ariostea (SOTD: nhãn grotesk 700 12px in hoa; hero hàng tấm mẫu đứng dọc; một màu nhấn đỏ cho nhãn)
+   Stone Center (Awwwards: catalogue cho nhà thầu + công cụ tính vật liệu) */
+:root{--bg:#FFFFFF;--sf:#F1F2EF;--ink:#000000;--mu:#5F635C;--ln:rgba(0,0,0,.12);--ac:#000000;--dk:#000000;--dkt:#FFFFFF;--dkm:#9A9D97;--seam:rgba(0,0,0,.045);--pad:clamp(16px,3.2vw,48px);--sa:'Geist','Helvetica Neue',Arial,sans-serif;--mo:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sa);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
+img{max-width:100%;display:block}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:2px solid #1F6FEB;outline-offset:2px}#view:focus{outline:none}
+h1,h2,h3{font-weight:600;letter-spacing:-.045em;line-height:.92;margin:0}
+.lb{font:500 14px/1.4 var(--sa);color:var(--mu)}
+.mo{font-size:13px;font-variant-numeric:tabular-nums;color:var(--mu)}.code{font-family:var(--mo);font-size:12px;letter-spacing:0}
+.wrap{padding:0 var(--pad)}
+.seams{background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--seam) calc(10% - 1px) 10%)}
+.tl{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;padding-top:6px}.tl:hover{color:var(--mu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;background:var(--ink);color:var(--bg);border:0;text-decoration:none;font-weight:600;cursor:pointer;border-radius:8px}.btn:hover{background:#2a2a2a}.btn.sm{min-height:38px;padding:0 14px;font-size:14px}.btn.gh{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.gh:hover{background:var(--ink);color:var(--bg)}
+/* demo bar */
+.bar{position:sticky;top:0;z-index:60;background:#0f0e0c;color:#e9e2d6;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:8px var(--pad);font-size:13px}
+.seg{display:flex;background:#2a2723;border-radius:8px;padding:3px;gap:2px;flex-wrap:wrap}.seg button{border:0;background:transparent;color:#cfc6b6;padding:7px 12px;border-radius:6px;cursor:pointer;min-height:36px}.seg button.on{background:#e9e2d6;color:#0f0e0c;font-weight:600}
+.bar .lab{opacity:.75}.nb{display:inline-block;margin-left:6px;background:var(--ac);color:#fff;border-radius:9px;padding:0 6px;font-size:11px;line-height:18px}
+/* nav: viên tối nổi giữa (Marvell) */
+.nav{position:sticky;top:calc(var(--bh,52px) + 12px);z-index:50;height:0;display:flex;justify-content:center}
+.pill{display:flex;align-items:center;gap:2px;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);color:#fff;border-radius:10px;padding:5px;height:50px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.pill a,.pill button{display:flex;align-items:center;height:40px;padding:0 13px;text-decoration:none;font:500 14px/1 var(--sa);border-radius:6px;background:transparent;border:0;cursor:pointer;color:inherit;white-space:nowrap}
+.pill a:hover,.pill a.cur{background:rgba(255,255,255,.14)}.pill .mk{width:40px;padding:0;justify-content:center}.mk i{display:block;width:16px;height:22px;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 5px)}
+.pill .qn{background:#fff;color:#000;border-radius:10px;padding:3px 7px;margin-left:8px;font-size:12px;font-variant-numeric:tabular-nums}
+#links{display:contents}.burg{display:none!important}
+.mm{position:fixed;inset:0;z-index:80;background:var(--dk);color:var(--dkt);padding:90px var(--pad) 40px;display:none;flex-direction:column}.mm.on{display:flex}.mm a{font-size:44px;font-weight:600;letter-spacing:-.04em;text-decoration:none;padding:4px 0}.mm .x{position:absolute;top:18px;right:18px;width:48px;height:48px;border:0;background:transparent;color:var(--dkt);font-size:34px;cursor:pointer}
+@media(max-width:860px){#links{display:none}.burg{display:flex!important}}
+/* hero: hàng tấm mẫu (Ariostea) + chữ cực lớn (Marvell) */
+.hero{position:relative;min-height:calc(100vh - var(--bh,52px));display:flex;flex-direction:column;padding-top:96px}
+.hero .top{display:grid;grid-template-columns:1fr minmax(240px,360px);gap:24px;align-items:end;padding:0 var(--pad) 28px}
+.hero h1{font-size:clamp(56px,10.4vw,188px);letter-spacing:-.06em}
+.hero h1 span{color:inherit}
+.hero .hs p{margin:0 0 14px;color:var(--mu);font-size:15px}
+.hero .meta{display:flex;justify-content:space-between;gap:12px;padding:10px var(--pad);border-top:1px solid var(--ln)}
+.rack{flex:1;display:flex;gap:4px;padding:0 var(--pad);min-height:300px}
+.slab{position:relative;flex:1;min-width:0;border-radius:8px;background-size:cover;background-blend-mode:multiply;text-decoration:none;transition:flex .6s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.slab:hover,.slab:focus-visible{flex:2.6}
+.slab .cap{position:absolute;left:0;right:0;bottom:0;padding:10px;background:var(--bg);display:flex;flex-direction:column;gap:2px;transform:translateY(100%);transition:transform .35s}
+.slab:hover .cap,.slab:focus-visible .cap{transform:none}.slab .cap b{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slab .no{position:absolute;left:8px;top:8px;font-family:var(--mo);font-size:11px;color:rgba(255,255,255,.9);mix-blend-mode:difference}
+@media(prefers-reduced-motion:reduce){.slab,.slab .cap{transition:none}*{scroll-behavior:auto!important}}
+@media(max-width:860px){.hero{padding-top:88px}.hero .top{grid-template-columns:1fr}.rack{overflow-x:auto;scroll-snap-type:x mandatory;min-height:340px}.slab{flex:0 0 96px;scroll-snap-align:start}.slab:hover{flex:0 0 96px}.slab .cap{transform:none;flex-direction:column;padding:6px}.slab .cap b{white-space:normal;font-size:12px;line-height:1.2}}
+/* sections */
+.sec{padding:clamp(72px,10vw,160px) 0}.sec.dk{background:var(--sf);color:var(--ink)}.sec.dk .mu,.sec.dk .lb{color:var(--mu)}
+.sh{display:grid;grid-template-columns:1fr minmax(220px,380px);gap:24px;align-items:end;margin-bottom:clamp(32px,5vw,72px)}.sh h2{font-size:clamp(44px,7.2vw,128px)}.sh p{margin:0;color:var(--mu)}
+@media(max-width:760px){.sh{grid-template-columns:1fr}}
+/* index list */
+.idx{border-top:1px solid var(--ink)}
+.ir{display:grid;grid-template-columns:64px 1fr 260px 30%;gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ln);text-decoration:none;transition:padding .3s}
+.ir:hover{padding-left:12px}
+.ir b{font-size:clamp(26px,3vw,46px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.strip{display:flex;height:42px;gap:2px;border-radius:6px;overflow:hidden}.strip i{flex:1;background-size:cover;background-blend-mode:multiply}
+@media(max-width:860px){.ir{grid-template-columns:40px 1fr;gap:6px 12px}.ir .mo.sp{grid-column:2}.ir .strip{grid-column:1/-1}}
+/* scattered (Marvell) */
+.scat{position:relative;display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(40px,auto);gap:0 18px}
+.scat figure{margin:0}.scat img{width:100%;object-fit:cover;border-radius:10px}.scat figcaption{display:flex;gap:10px;padding-top:8px;font-size:14px}.scat figcaption .mo{color:var(--mu)}
+.scat .f1{grid-column:1/6;grid-row:1/8}.scat .f1 img{aspect-ratio:4/5}
+.scat .f2{grid-column:7/13;grid-row:2/6}.scat .f2 img{aspect-ratio:16/10}
+.scat .f3{grid-column:8/12;grid-row:7/12}.scat .f3 img{aspect-ratio:1}
+.scat .f4{grid-column:2/7;grid-row:9/13;margin-top:40px}.scat .f4 img{aspect-ratio:16/10}
+.scat .f5{grid-column:9/13;grid-row:13/17;margin-top:30px}.scat .f5 img{aspect-ratio:4/5}
+.scat .q{grid-column:1/8;grid-row:14/17;align-self:center;font-size:clamp(28px,3.4vw,54px);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin:0}
+@media(max-width:760px){.scat{display:block}.scat figure{margin-bottom:28px}.scat .q{margin:10px 0 30px}}
+/* factory */
+.fac{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,80px)}.fac img{filter:grayscale(1) contrast(1.02);border-radius:10px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.facts{border-top:1px solid var(--ln);margin-top:40px}.facts div{display:grid;grid-template-columns:1fr auto;padding:16px 0;border-bottom:1px solid var(--ln);align-items:baseline}.facts b{font-size:clamp(36px,4.4vw,72px);font-weight:600;letter-spacing:-.05em;line-height:1}
+@media(max-width:760px){.fac{grid-template-columns:1fr}}
+/* big CTA */
+.big{display:block;text-decoration:none;transition:color .25s;font-size:clamp(48px,10vw,184px);font-weight:600;letter-spacing:-.06em;line-height:.9;padding:24px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}.big:hover{color:var(--mu)}
+/* page head */
+.ph1{padding:clamp(110px,12vw,170px) 0 28px;border-bottom:1px solid var(--ink)}.ph1 h1{font-size:clamp(52px,9vw,168px);letter-spacing:-.06em}.ph1 p{max-width:560px;color:var(--mu);margin:18px 0 0}
+.crumb{margin-bottom:18px}.crumb a{text-decoration:none}.crumb a:hover{color:var(--ac)}
+.flt{display:flex;flex-wrap:wrap;gap:4px 22px;margin:22px 0 34px}.flt button,.flt a{border:0;background:transparent;padding:8px 0;cursor:pointer;font-weight:500;font-size:15px;color:var(--mu);text-decoration:none;min-height:40px;border-bottom:1.5px solid transparent}.flt .on{color:var(--ink);border-bottom-color:var(--ink)}.flt sup{font-size:11px;margin-left:3px;font-variant-numeric:tabular-nums}
+/* collection (Ariostea) */
+.col{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 6px;padding-bottom:120px}@media(max-width:1100px){.col{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.col{grid-template-columns:repeat(2,1fr)}}
+.col a{text-decoration:none}.col .sl{aspect-ratio:3/7;border-radius:8px;background-size:cover;background-blend-mode:multiply;transition:filter .3s}.col a:hover .sl{filter:brightness(1.07)}.col b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;margin-top:10px;line-height:1.15}.col .mo{color:var(--mu)}
+/* detail */
+.dt{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,64px);padding:clamp(100px,11vw,150px) 0 40px}
+@media(max-width:960px){.dt{grid-template-columns:1fr}}
+.dt h1{font-size:clamp(48px,6.4vw,112px);letter-spacing:-.055em;margin:12px 0 18px}
+.elev{position:relative;padding:30px 0 0 34px}
+.wall{position:relative;width:100%;background-blend-mode:normal,normal,multiply;transition:background-color .35s;box-shadow:0 0 0 1px var(--ink)}
+.dim{position:absolute;font-family:var(--mo);font-size:11px;color:var(--mu)}.dim.w{left:34px;right:0;top:4px;text-align:center;border-bottom:1px solid var(--mu);padding-bottom:4px}.dim.h{left:0;top:30px;bottom:0;width:22px;border-right:1px solid var(--mu);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+.elev .cap{display:flex;justify-content:space-between;gap:12px;padding-top:10px;flex-wrap:wrap}
+.spec{border-top:1px solid var(--ink);margin:0}.spec div{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:15px}.spec dt{font-size:14px;color:var(--mu)}.spec dd{margin:0;font-weight:500}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:3px}
+.pal button{border:0;padding:0 0 4px;background:transparent;cursor:pointer;text-align:left}
+.pal button i{display:block;aspect-ratio:1;border-radius:6px;background-size:cover;background-blend-mode:multiply;outline:2px solid transparent;outline-offset:-2px}.pal button span{display:block;font-family:var(--mo);font-size:10px;padding-top:3px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pal button.on i{outline-color:#000;outline-width:3px}.pal button.on span{color:var(--ink)}
+.calc{margin-top:26px;border-top:1px solid var(--ink);padding-top:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.f{display:block;margin-bottom:16px}label.f>span:first-child,label.f .k{display:block;font-size:14px;color:var(--mu)}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;min-height:46px;padding:8px 0;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:transparent;font-size:17px}label.f textarea{min-height:80px;resize:vertical}label.f input:focus,label.f select:focus,label.f textarea:focus{outline:0;border-bottom-color:var(--ac)}
+.res{padding:12px 0 4px;font-size:15px}.res b{font-size:44px;font-weight:600;letter-spacing:-.05em;line-height:1}
+.err{color:#A1261B;font-size:14px}
+.ok{border-left:3px solid #2F6B3F;padding:10px 14px;background:rgba(47,107,63,.08);font-size:15px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,80px);padding:48px 0 120px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.ql{border-top:1px solid var(--ink)}.qi{display:grid;grid-template-columns:52px 1fr 90px 44px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}.qi i{height:52px;background-size:cover;background-blend-mode:multiply}.qi small{display:block;color:var(--mu)}.qi input{width:100%;min-height:42px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;padding:0 4px;font-family:var(--mo)}.qi .rm{width:44px;height:44px;border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--mu)}
+.empty{padding:28px 0;color:var(--mu);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:48px 18px;padding:48px 0 120px}.gal figure{margin:0}.gal figure:nth-child(4n+1){grid-column:1/8}.gal figure:nth-child(4n+2){grid-column:9/13;margin-top:120px}.gal figure:nth-child(4n+3){grid-column:2/6}.gal figure:nth-child(4n+4){grid-column:7/13}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}.gal figcaption{display:flex;gap:10px;padding-top:8px;font-size:14px}.gal figcaption b{font-weight:600}
+@media(max-width:760px){.gal{display:block}.gal figure{margin:0 0 32px!important}}
+.pol{border-top:1px solid var(--ink);margin-top:40px}.pol div{display:grid;grid-template-columns:0 1fr 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--ln);align-items:baseline}.pol b{font-size:clamp(24px,2.6vw,38px);font-weight:600;letter-spacing:-.04em;line-height:1}.pol p{margin:0;color:var(--mu)}
+@media(max-width:760px){.pol div{grid-template-columns:40px 1fr}.pol p{grid-column:2}}
+footer{background:var(--dk);color:var(--dkm);padding:72px 0 28px;font-size:14px}footer .g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer h4{color:#fff;font:500 14px var(--sa);margin:0 0 12px}footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:#fff}footer .wm{font-size:clamp(80px,17vw,300px);font-weight:600;letter-spacing:-.07em;line-height:.8;color:#1c1c1c;margin:48px 0 0}
+@media(max-width:760px){footer .g{grid-template-columns:1fr 1fr}}
+.fl{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;gap:6px}.fl button{height:46px;padding:0 16px;border:0;cursor:pointer;color:#fff;font:500 14px var(--sa);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.2)}.fl .z{background:#0068FF}.fl .c{background:#000}
+.toast{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;z-index:90;font-size:14px;max-width:90vw}
+.login{max-width:440px;padding:clamp(110px,12vw,170px) 0 120px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* stage: ảnh nổi quanh chữ lớn (Marvell) */
+.stage{position:relative;height:calc(100vh - var(--bh,52px));min-height:640px;overflow:hidden}
+.stage .mid{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);text-align:center;z-index:5;width:min(92vw,1100px)}
+.stage h1{font-size:clamp(52px,8.4vw,150px);letter-spacing:-.06em;line-height:.9}
+.stage .mid p{max-width:520px;margin:22px auto 0;font-size:17px;color:var(--mu)}
+.ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.fp{position:absolute;margin:0;z-index:2;will-change:transform}.fp img{width:100%;height:100%;object-fit:cover;border-radius:10px}.fp figcaption{font-size:13px;color:var(--mu);padding-top:6px}
+.p1{left:3%;top:9%;width:21vw;aspect-ratio:4/5}.p2{right:4%;top:7%;width:25vw;aspect-ratio:4/3}.p3{left:9%;bottom:-6%;width:15vw;aspect-ratio:4/3}.p4{right:16%;bottom:-10%;width:14vw;aspect-ratio:3/4}.p5{left:40%;bottom:-16%;width:18vw;aspect-ratio:4/3;opacity:.95}
+.stage .mid{background:radial-gradient(closest-side,rgba(255,255,255,.92),rgba(255,255,255,.75) 70%,rgba(255,255,255,0));padding:40px 0}
+@media(max-width:860px){.stage{height:auto;min-height:0;padding:100px var(--pad) 30px;display:flex;flex-direction:column}.stage .mid{position:static;transform:none;width:auto;text-align:left;background:none;padding:0;order:-1}.ctas{justify-content:flex-start}
+ .fp{position:static;width:auto!important;transform:none!important}.stage{gap:0}.stage .fp{display:none}.stage .p1,.stage .p2{display:block;margin-top:22px}.p1{aspect-ratio:4/3}.stage .mid p{margin-left:0}}
+.rack{height:min(64vh,620px)}
+.macro{position:relative;height:min(90vh,820px);overflow:hidden;color:#fff}.macro img{width:100%;height:100%;object-fit:cover}.macro .mtx{position:absolute;left:var(--pad);bottom:clamp(28px,6vw,72px);max-width:620px}.macro h2{font-size:clamp(40px,6vw,104px);text-shadow:0 2px 30px rgba(0,0,0,.35)}.macro p{font-size:17px;max-width:480px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.macro:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.55));pointer-events:none}.macro .mtx{z-index:2}
+.fgal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;margin-bottom:8px}.fgal figure{margin:0}.fgal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}.fgal .g1 img{aspect-ratio:auto;height:100%;max-height:520px}.fgal figcaption{font-size:14px;color:var(--mu);padding-top:8px}
+@media(max-width:760px){.fgal{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.fp{transform:none!important}}
+/* admin */
+#adm{display:none;min-height:100vh;background:#F3F1ED}#adm.on{display:grid;grid-template-columns:232px 1fr}
+.side{background:#1F1D19;color:#d9d1c4;padding:18px 10px;position:sticky;top:var(--bh,52px);height:calc(100vh - var(--bh,52px));overflow:auto}.side .lg{display:flex;align-items:center;gap:10px;padding:6px 12px 22px;font-weight:600;font-size:20px;letter-spacing:-.03em;color:#fff}.side a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:4px;text-decoration:none;font-size:15px;min-height:44px}.side a:hover{background:#2c2925}.side a.on{background:#E7E3DC;color:#1F1D19;font-weight:600}.side h5{font:700 11px var(--sa);text-transform:uppercase;color:#8e8577;margin:12px 12px 6px}
+.amain{padding:28px clamp(16px,3vw,40px) 60px;min-width:0}.amain h2{font-weight:600;font-size:28px;letter-spacing:-.03em;line-height:1.2;margin-bottom:4px}.amain .sub{color:var(--mu);margin:0 0 20px;font-size:14px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);margin-bottom:20px}.kp div{background:#fff;padding:16px}.kp b{display:block;font-size:32px;font-weight:600;letter-spacing:-.04em;line-height:1.1}.kp span{font-size:13px;color:var(--mu)}
+.card{background:#fff;border:1px solid var(--ln);padding:18px;margin-bottom:16px}.card h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.3;margin-bottom:12px}
+.card label.f input,.card label.f select,.card label.f textarea{border:1px solid var(--ln);padding:8px 10px;background:#fff;font-size:15px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font:500 11px var(--mo);text-transform:uppercase;color:var(--mu);padding:10px 8px;border-bottom:1px solid var(--ink);white-space:nowrap}td{padding:10px 8px;border-bottom:1px solid #ece7df;vertical-align:middle}
+td select,td input{min-height:38px;border:1px solid var(--ln);padding:0 8px;background:#fff;max-width:100%}
+.st{display:inline-block;font:500 11px var(--mo);padding:3px 8px;background:#ece7df;white-space:nowrap}.st.n{background:#F5D9D2;color:#7C2414}.st.g{background:#DDEADF;color:#1d4a29}
+.apal{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:4px}.apal button{border:0;background:#fff;padding:0;cursor:pointer;text-align:left;min-height:44px}.apal i{display:block;height:46px;background-size:cover;background-blend-mode:multiply}.apal span{display:block;font:500 10px var(--mo);padding:4px 5px}.apal button.off{opacity:.35}.apal button.off span:after{content:" ngừng";color:#A1261B}
+.amain .empty{background:#fff;padding:24px;border:1px dashed var(--ln)}
+@media(max-width:860px){#adm.on{grid-template-columns:1fr}.side{position:static;height:auto;display:flex;overflow-x:auto;padding:8px;gap:4px}.side .lg,.side h5{display:none}.side a{white-space:nowrap;flex:none}}
+@media(max-width:700px){.bar{position:relative}.bar .lab{display:none}}
+</style>
+</head>
+<body>
+<div class="bar">
+ <div class="seg" role="group" aria-label="Chọn phương án"><button id="p0" class="on">PA1 · Website + quản trị</button><button id="p1">PA2 · Thêm cổng đại lý</button></div>
+ <span class="lab">Bản dựng thử của FwdLab · ảnh minh hoạ · Muốn làm web như này? <a href="https://zalo.me/0896207741" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap">Zalo FwdLab 0896 207 741</a></span>
+ <div class="seg" role="group" aria-label="Chế độ xem"><button id="mSite" class="on">Khách xem</button><button id="mAdm">Trang quản trị<span class="nb" id="nb" hidden>0</span></button></div>
+</div>
+<div id="site">
+ <nav class="nav" aria-label="Menu chính"><div class="pill"><a href="#/" class="mk" aria-label="Kafa trang chủ"><i></i></a><a href="#/" style="font-size:14px;letter-spacing:.08em">Kafa</a><span id="links"></span><a href="#/bao-gia" id="qb">Báo giá<span class="qn" id="qn">0</span></a><button class="burg" id="burg" aria-label="Mở menu" aria-expanded="false">Menu</button></div></nav>
+ <div class="mm" id="mm" role="dialog" aria-label="Menu"><button class="x" id="mmx" aria-label="Đóng menu">×</button><div id="mml" style="display:flex;flex-direction:column"></div></div>
+ <main id="view" tabindex="-1"></main>
+ <footer><div class="wrap"><div class="g">
+  <div><p class="lb" style="color:var(--dkt)">Nhà máy Sản xuất tấm ốp Kafa Việt Nam</p><p>[Địa chỉ nhà máy]<br>[Hotline] · [Email]</p></div>
+  <div><h4>Sản phẩm</h4><div id="fl1"></div></div>
+  <div><h4>Hợp tác</h4><a href="#/dai-ly">Đăng ký đại lý</a><a href="#/dai-ly">Tải catalogue</a><a href="#/cong-trinh">Công trình</a><a href="#/portal" id="flPortal" hidden>Đại lý đăng nhập</a></div>
+  <div><h4>Liên hệ</h4><a href="#/bao-gia">Nhận báo giá</a><a href="#/" data-ct="zalo">Zalo</a><a href="#/" data-ct="call">Gọi điện</a></div>
+ </div><p class="wm" aria-hidden="true">Kafa</p><p style="margin-top:20px;font-size:13px">© 2026 Kafa Việt Nam. Website demo do FwdLab thực hiện, nội dung và số liệu là dữ liệu mẫu.</p></div></footer>
+ <div class="fl"><button class="z" data-ct="zalo" aria-label="Nhắn Zalo">Zalo</button><button class="c" data-ct="call" aria-label="Gọi điện">Gọi</button></div>
+</div>
+<div id="adm"><aside class="side" id="side"></aside><section class="amain" id="amain"></section></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fm=n=>Number(n||0).toLocaleString('vi-VN');
+const IMG='anh/';
+/* ---------- data (mẫu) ---------- */
+const LINES=[
+ {id:'nano',no:'01',n:'Tấm ốp Nano phẳng',m:'Nhựa PVC phủ film nano',sz:'2900 × 400 mm',th:'8 mm',w:.4,h:2.9,sp:['khach','ngu','vp'],p:185000,d:'Bề mặt phẳng mịn, thay cho sơn bả ở tường phòng khách, phòng ngủ, văn phòng.'},
+ {id:'lam3',no:'02',n:'Lam sóng 3 sóng',m:'Nhựa giả gỗ',sz:'2900 × 204 mm',th:'24 mm',w:.204,h:2.9,sp:['khach','ks','vp'],p:120000,d:'Sóng to, tạo nhịp mạnh cho mảng tường tivi, sảnh, quầy lễ tân.'},
+ {id:'lam4',no:'03',n:'Lam sóng 4 sóng',m:'Nhựa giả gỗ',sz:'2900 × 160 mm',th:'22 mm',w:.16,h:2.9,sp:['khach','ngu','ks'],p:105000,d:'Sóng nhỏ, đều, hợp đầu giường và tường hành lang.'},
+ {id:'tthda',no:'04',n:'Than tre vân đá',m:'Than tre ép, phủ film UV',sz:'2440 × 1220 mm',th:'5 mm',w:1.22,h:2.44,sp:['khach','ks','vs'],p:520000,d:'Khổ lớn, vân đá liền mạch, ít đường nối như đá thật.'},
+ {id:'tthgo',no:'05',n:'Than tre vân gỗ',m:'Than tre ép, phủ film',sz:'2440 × 1220 mm',th:'5 mm',w:1.22,h:2.44,sp:['khach','ngu','vp'],p:480000,d:'Vân gỗ tự nhiên trên khổ lớn, thi công nhanh, không cong vênh.'},
+ {id:'pvcda',no:'06',n:'PVC vân đá bóng',m:'PVC phủ UV bóng gương',sz:'2440 × 1220 mm',th:'3 mm',w:1.22,h:2.44,sp:['khach','ks','vs'],p:390000,d:'Bề mặt bóng như đá ốp, dùng cho sảnh, nhà hàng, phòng khách.'},
+ {id:'vai',no:'07',n:'Tấm ốp vân vải',m:'PVC phủ film vải',sz:'2900 × 400 mm',th:'8 mm',w:.4,h:2.9,sp:['ngu','ks'],p:210000,d:'Mặt vân vải mềm, ấm, hợp phòng ngủ và phòng khách sạn.'},
+ {id:'3d',no:'08',n:'Tấm ốp 3D',m:'PVC tạo hình nổi',sz:'500 × 500 mm',th:'2 mm',w:.5,h:.5,sp:['khach','ks','vp'],p:95000,d:'Hoa văn nổi khối, làm điểm nhấn cho một mảng tường.'},
+ {id:'guong',no:'09',n:'Than tre tráng gương',m:'Than tre phủ gương',sz:'2440 × 1220 mm',th:'5 mm',w:1.22,h:2.44,sp:['ks','vp'],p:620000,d:'Tạo chiều sâu, nới rộng không gian sảnh, thang máy, showroom.'},
+ {id:'wpc',no:'10',n:'Lam ngoài trời WPC',m:'Gỗ nhựa composite',sz:'2900 × 219 mm',th:'26 mm',w:.219,h:2.9,sp:['ngoai'],p:260000,d:'Chịu nắng mưa, dùng cho mặt tiền, ban công, sân vườn.'}];
+const SPACES={khach:'Phòng khách',ngu:'Phòng ngủ',vp:'Văn phòng',ks:'Khách sạn, nhà hàng',vs:'Nhà tắm',ngoai:'Ngoài trời'};
+const TONES=[['trang','Trắng & kem',[[244,240,232],[236,228,214],[226,219,206],[240,236,228],[232,222,204]],['Trắng sứ','Kem sữa','Ngà','Trắng ngọc','Cát']],
+ ['xam','Xám & ghi',[[196,196,192],[160,160,156],[128,130,130],[178,172,164],[140,136,130]],['Ghi sáng','Xám khói','Xám chì','Xám nấm','Xám đá']],
+ ['gosang','Vân gỗ sáng',[[214,184,146],[200,164,120],[222,198,162],[190,150,104],[206,176,136]],['Sồi trắng','Sồi','Tần bì','Teak','Thông']],
+ ['godam','Vân gỗ đậm',[[138,96,64],[112,76,50],[96,64,44],[150,104,68],[84,58,42]],['Óc chó','Cánh gián','Gụ','Xoan đào','Mun nâu']],
+ ['den','Đen & than',[[70,68,66],[52,50,49],[40,39,38],[84,80,76],[60,58,56]],['Than chì','Đen tuyền','Đen nhám','Than tre','Đá đen']],
+ ['nhan','Màu nhấn',[[120,132,108],[164,92,64],[84,104,120],[188,150,96],[126,96,110]],['Xanh rêu','Đỏ gạch','Xanh đá','Vàng đồng','Tím khoai']]];
+function rnd(seed){let s=seed;return()=>(s=(s*16807)%2147483647)/2147483647}
+const BASE={};
+LINES.forEach((L,li)=>{const r=rnd(li*97+13);const a=[];let k=0;
+ TONES.forEach(([tid,tn,cols,names],ti)=>{const cnt=ti<4?13:9;for(let j=0;j<cnt&&a.length<70;j++){const c=cols[j%5];const v=(r()-.5)*22;const rgb=c.map(x=>Math.max(20,Math.min(250,Math.round(x+v+(r()-.5)*10))));k++;
+  a.push({c:'KF'+L.no+'-'+String(k).padStart(2,'0'),n:names[j%5]+(j>=5?' '+(Math.floor(j/5)+1):''),t:tid,rgb:'rgb('+rgb.join(',')+')'})}});
+ while(a.length<70){k++;a.push({c:'KF'+L.no+'-'+String(k).padStart(2,'0'),n:'Trắng sứ '+k,t:'trang',rgb:'rgb(240,236,228)'})}
+ BASE[L.id]=a});
+const PROJ=[{n:'Căn hộ mẫu [tên dự án]',l:'[Tỉnh/thành]',p:'Than tre vân gỗ · Lam sóng 3 sóng',img:'hero.jpg'},{n:'Sảnh khách sạn [tên]',l:'[Tỉnh/thành]',p:'Lam sóng 3 sóng · PVC vân đá bóng',img:'lobby.jpg'},{n:'Quầy lễ tân [tên]',l:'[Tỉnh/thành]',p:'Lam sóng 4 sóng',img:'hotel.jpg'},{n:'Phòng ngủ biệt thự [tên]',l:'[Tỉnh/thành]',p:'Lam sóng 4 sóng · Vân vải',img:'bedroom.jpg'},{n:'Phòng khách [tên]',l:'[Tỉnh/thành]',p:'Than tre vân đá đen',img:'marble.jpg'},{n:'Văn phòng [tên]',l:'[Tỉnh/thành]',p:'Lam sóng 3 sóng',img:'chair.jpg'}];
+/* ---------- state ---------- */
+const K='kafa-demo-v1';let S;
+function def(){return{plan:'web',quote:[],req:[{id:'BG-0012',t:Date.now()-36e5*5,name:'Anh Minh',ph:'0912 xxx 101',who:'Nhà thầu',city:'Hà Nội',items:[['KF02-07',40],['KF05-21',12]],note:'Công trình sảnh văn phòng, cần giao tháng 1',st:'Mới'},{id:'BG-0011',t:Date.now()-864e5,name:'Chị Lan',ph:'0987 xxx 202',who:'Khách lẻ',city:'Bắc Ninh',items:[['KF04-03',9]],note:'',st:'Đã báo giá'}],deal:[{id:'DL-008',t:Date.now()-36e5*9,name:'Cửa hàng VLXD [tên]',per:'Anh Tuấn',ph:'0903 xxx 303',city:'Hải Phòng',kind:'Cửa hàng vật liệu',st:'Mới'},{id:'DL-007',t:Date.now()-864e5*3,name:'Nội thất [tên]',per:'Chị Hoa',ph:'0938 xxx 404',city:'Nam Định',kind:'Đội thi công',st:'Đã liên hệ'}],off:{},extra:{},lines:{},proj:PROJ.map(x=>({...x,on:true})),ord:[{id:'DH-0031',t:Date.now()-864e5*2,dl:'Đại lý mẫu Hà Đông',items:[['KF02-07',120],['KF03-15',80]],st:'Đang sản xuất'}],acct:[{n:'Đại lý mẫu Hà Đông',u:'daily.hadong',tier:'Cấp 1 · chiết khấu 30%',on:true},{n:'Đại lý mẫu Thanh Hoá',u:'daily.thanhhoa',tier:'Cấp 2 · chiết khấu 22%',on:true}],seen:0,me:null}}
+try{S=Object.assign(def(),JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S=def()}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const L=id=>Object.assign({},LINES.find(x=>x.id===id),S.lines[id]||{});
+const lineOn=id=>!(S.lines[id]&&S.lines[id].hide);
+const cols=id=>BASE[id].concat(S.extra[id]||[]);
+const colsOn=id=>cols(id).filter(c=>!S.off[c.c]);
+const findC=code=>{for(const l of LINES){const c=cols(l.id).find(x=>x.c===code);if(c)return{l,c}}return null};
+const tex=id=>`url(${IMG}tex/${id==='lam3'||id==='lam4'||id==='nano'||id==='3d'||id==='vai'||id==='guong'||id==='wpc'||id==='tthgo'||id==='tthda'||id==='pvcda'?id:'nano'}.jpg)`;
+const swS=(id,c)=>`background-color:${c.rgb};background-image:${tex(id)}`;
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,2600)}
+/* ---------- nav ---------- */
+let CUR='#/',mode='site';
+const NAV=[['#/san-pham','Sản phẩm'],['#/cong-trinh','Công trình'],['#/dai-ly','Đại lý']];
+function navR(){const n=NAV.concat(S.plan==='b2b'?[['#/portal','Đại lý đăng nhập']]:[]);const h=n.map(([a,t])=>`<a href="${a}">${t}</a>`).join('');$('#links').innerHTML=h;$('#mml').innerHTML='<a href="#/">Trang chủ</a>'+h+'<a href="#/bao-gia">Báo giá</a>';$('#flPortal').hidden=S.plan!=='b2b';
+ $('#fl1').innerHTML=LINES.filter(l=>lineOn(l.id)).slice(0,6).map(l=>`<a href="#/dong/${l.id}">${esc(L(l.id).n)}</a>`).join('')+'<a href="#/san-pham">Xem cả 10 dòng</a>';
+ $$('#links a').forEach(a=>a.classList.toggle('cur',CUR.startsWith(a.getAttribute('href'))));$('#qn').textContent=S.quote.length}
+function nav(h){CUR=h;try{history.replaceState(null,'',h)}catch(e){}closeMM();route()}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(a&&!e.defaultPrevented){e.preventDefault();if(mode==='adm'&&!a.closest('#adm'))setMode('site');nav(a.getAttribute('href'));window.scrollTo(0,0);return}
+ const ct=e.target.closest('[data-ct]');if(ct){e.preventDefault();toast(ct.dataset.ct==='zalo'?'Demo: mở Zalo OA của Kafa':'Demo: gọi hotline [số điện thoại]')}});
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#/')&&location.hash!==CUR){CUR=location.hash;route()}});
+function closeMM(){$('#mm').classList.remove('on');$('#burg').setAttribute('aria-expanded','false')}
+$('#burg').onclick=()=>{$('#mm').classList.add('on');$('#burg').setAttribute('aria-expanded','true');$('#mmx').focus()};$('#mmx').onclick=closeMM;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMM()});
+function route(){const p=CUR.replace('#/','').split('/');let h='';
+ if(!p[0])h=home();else if(p[0]==='san-pham')h=prods();else if(p[0]==='dong'){if(line._id!==p[1]){selC=null;selT='all';line._id=p[1]}h=line(p[1])}else if(p[0]==='cong-trinh')h=projs();else if(p[0]==='dai-ly')h=dealer();else if(p[0]==='bao-gia')h=quote();else if(p[0]==='portal'&&S.plan==='b2b')h=portal(p[1]);else h=home();
+ $('#view').innerHTML=h;navR();after(p);document.title=(p[0]?($('#view h1')?.textContent||'')+' · ':'')+'Kafa Việt Nam (bản demo)'}
+/* ---------- pages ---------- */
+const pick=(id,i)=>{const a=colsOn(id);return a[i%Math.max(1,a.length)]||BASE[id][0]};
+const HERO_I=[2,30,14,40,24,52,8,30,60,34];
+function stripH(id,n=12){const a=colsOn(id);const st=Math.max(1,Math.floor(a.length/n));return `<div class="strip" aria-hidden="true">${Array.from({length:n},(_,i)=>a[i*st]).filter(Boolean).map(c=>`<i style="${swS(id,c)}"></i>`).join('')}</div>`}
+function home(){const ls=LINES.filter(l=>lineOn(l.id));const tot=ls.reduce((s,l)=>s+colsOn(l.id).length,0);
+return `<section class="stage seams" id="stage">
+<figure class="fp p1" data-spd="-.10"><img src="${IMG}hero.jpg" alt="Phòng khách ốp lam sóng gỗ óc chó" fetchpriority="high"><figcaption>Lam sóng 3 sóng, óc chó</figcaption></figure>
+<figure class="fp p2" data-spd="-.22"><img src="${IMG}lobby.jpg" alt="Sảnh lễ tân ốp lam gỗ và tấm vân đá trắng"><figcaption>Sảnh khách sạn</figcaption></figure>
+<figure class="fp p3" data-spd="-.32"><img src="${IMG}samples.jpg" alt="Cạnh các thanh mẫu vân gỗ xếp cạnh nhau"><figcaption>Mẫu vân gỗ</figcaption></figure>
+<figure class="fp p4" data-spd="-.16"><img src="${IMG}bedroom.jpg" alt="Đầu giường ốp lam sóng màu sồi trắng"><figcaption>Đầu giường, sồi trắng</figcaption></figure>
+<figure class="fp p5" data-spd="-.28"><img src="${IMG}kho.jpg" alt="Kho thành phẩm xếp tấm trên giá"><figcaption>Kho thành phẩm (ảnh mẫu)</figcaption></figure>
+<div class="mid"><h1>Tấm ốp tường<br>từ nhà máy Kafa</h1><p>${ls.length} dòng, ${tot} mã màu. Đại lý lấy hàng tận xưởng, chủ nhà chọn đúng màu trước khi thi công.</p><div class="ctas"><a class="btn" href="#/san-pham">Xem bảng màu</a><a class="btn gh" href="#/dai-ly">Đăng ký đại lý</a></div></div></section>
+<section class="sec" style="padding-top:clamp(56px,7vw,110px)"><div class="wrap"><div class="sh"><h2>Mười dòng,<br>mỗi dòng 70 màu</h2><p>Rê chuột lên từng tấm để xem tên dòng. Bấm để mở bảng màu, thông số và vẽ thử mặt tường.</p></div></div>
+<div class="rack" role="list" aria-label="Mười dòng sản phẩm">${ls.map((l,i)=>`<a role="listitem" class="slab" href="#/dong/${l.id}" style="${swS(l.id,pick(l.id,HERO_I[i]))}" aria-label="${esc(L(l.id).n)}"><span class="no">${l.no}</span><span class="cap"><b>${esc(L(l.id).n)}</b><span class="mo" style="color:inherit">${esc(L(l.id).sz)}</span></span></a>`).join('')}</div></section>
+<section class="macro"><img src="${IMG}slats.jpg" alt="Cận cảnh lam sóng vân gỗ sồi" loading="lazy"><div class="mtx"><h2>Vân gỗ in sắc nét<br>tới từng thớ</h2><p>Lam sóng, than tre vân gỗ dùng film vân in độ phân giải cao, phủ UV chống trầy. Cận cảnh vẫn ra thớ gỗ, không vỡ hạt.</p></div></section>
+<section class="sec seams"><div class="wrap"><div class="sh"><h2>Ốp ở đâu</h2><p>Ảnh minh hoạ. Khi ra mắt thay bằng ảnh công trình thật của Kafa.</p></div>
+<div class="scat"><figure class="f1"><img src="${IMG}living2.jpg" alt="Mảng lam sóng sáng màu cạnh sofa xanh" loading="lazy"><figcaption>Phòng khách, lam sóng 4 sóng</figcaption></figure>
+<figure class="f2"><img src="${IMG}lobby.jpg" alt="Sảnh lễ tân ốp lam gỗ và đá trắng" loading="lazy"><figcaption>Sảnh khách sạn, lam 3 sóng và PVC vân đá</figcaption></figure>
+<figure class="f3"><img src="${IMG}bedroom.jpg" alt="Đầu giường ốp lam sóng màu sồi trắng" loading="lazy"><figcaption>Phòng ngủ, lam 4 sóng</figcaption></figure>
+<figure class="f4"><img src="${IMG}marble.jpg" alt="Phòng khách ốp đá đen vân vàng" loading="lazy"><figcaption>Mảng tivi, than tre vân đá</figcaption></figure>
+<figure class="f5"><img src="${IMG}chair.jpg" alt="Ghế vàng trước tường lam gỗ" loading="lazy"><figcaption>Văn phòng, lam 3 sóng</figcaption></figure>
+<p class="q">Một mã màu, một lô sản xuất: tường dài bao nhiêu cũng không lệch tông.</p></div></div></section>
+<section class="sec dk"><div class="wrap"><div class="sh"><h2>Lấy hàng<br>tận xưởng</h2><p>Kafa tự sản xuất nên đại lý và nhà thầu lấy đúng mã, đúng lô màu, có hàng cho công trình lớn. Ảnh và số liệu bên dưới đang là mẫu, chờ nhà máy gửi ảnh thật.</p></div>
+<div class="fgal"><figure class="g1"><img src="${IMG}factory.jpg" alt="Ảnh mẫu dây chuyền sản xuất" loading="lazy"><figcaption>Dây chuyền ép, phủ film</figcaption></figure><figure class="g2"><img src="${IMG}kho.jpg" alt="Ảnh mẫu kho thành phẩm" loading="lazy"><figcaption>Kho thành phẩm</figcaption></figure><figure class="g3"><img src="${IMG}samples.jpg" alt="Ảnh mẫu bộ mẫu màu" loading="lazy"><figcaption>Bộ mẫu gửi đại lý</figcaption></figure></div>
+<div class="facts"><div><b>[__]</b><span class="mo">dây chuyền</span></div><div><b>[__] m²</b><span class="mo">công suất mỗi tháng</span></div><div><b>[__]</b><span class="mo">đại lý toàn quốc</span></div><div><b>[__] năm</b><span class="mo">bảo hành bề mặt</span></div></div></div></section>
+<section class="sec"><div class="wrap"><p class="lb" style="margin-bottom:16px">Đại lý, cửa hàng vật liệu, đội thi công</p><a class="big" href="#/dai-ly">Mở điểm bán Kafa</a><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px"><span class="mo">Chiết khấu theo cấp, mẫu màu thật, bảng giá sỉ</span><a class="tl" href="#/dai-ly">Tải catalogue</a></div></div></section>`}
+let fSp='all';
+function prods(){const all=LINES.filter(l=>lineOn(l.id));const ls=all.filter(l=>fSp==='all'||L(l.id).sp.includes(fSp));
+return `<div class="wrap"><div class="ph1"><p class="lb crumb"><a href="#/">Kafa</a> / Sản phẩm</p><h1>Sản phẩm</h1><p>Mười dòng tấm ốp, mỗi dòng 70 mã màu. Lọc theo không gian để thu hẹp lựa chọn.</p></div>
+<div class="flt" role="group" aria-label="Lọc theo không gian"><button class="${fSp==='all'?'on':''}" data-sp="all" aria-pressed="${fSp==='all'}">Tất cả<sup>${all.length}</sup></button>${Object.entries(SPACES).map(([k,v])=>`<button class="${fSp===k?'on':''}" data-sp="${k}" aria-pressed="${fSp===k}">${v}<sup>${all.filter(l=>L(l.id).sp.includes(k)).length}</sup></button>`).join('')}</div>
+${ls.length?`<div class="col">${ls.map(l=>{const x=L(l.id);return `<a href="#/dong/${l.id}"><div class="sl" style="${swS(l.id,pick(l.id,HERO_I[LINES.indexOf(l)]))}"></div><span class="mo">Dòng ${l.no}, ${colsOn(l.id).length} màu</span><b>${esc(x.n)}</b><span class="mo">${esc(x.sz)}, dày ${esc(x.th)}</span></a>`}).join('')}</div>`:'<p class="empty">Chưa có dòng nào cho không gian này.</p>'}</div>`}
+let selC=null,selT='all';
+function line(id){const l=LINES.find(x=>x.id===id);if(!l||!lineOn(id))return prods();const x=L(id);const a=colsOn(id);if(!selC||!a.find(c=>c.c===selC))selC=(a[Math.min(['nano','vai','3d','guong'].includes(id)?2:30,a.length-1)]||{}).c;const c=a.find(k=>k.c===selC)||BASE[id][0];const show=a.filter(k=>selT==='all'||k.t===selT);
+return `<div class="wrap"><div class="dt"><div><p class="lb crumb"><a href="#/">Kafa</a> / <a href="#/san-pham">Sản phẩm</a> / ${l.no}</p>
+<div class="elev" id="elev"><div class="dim w" id="dw"></div><div class="dim h" id="dh"></div><div class="wall" id="wall" role="img" aria-label="Bản vẽ mặt dựng tường ốp ${esc(x.n)}"></div>
+<div class="cap"><span><b id="tagc" class="code" style="font-size:13px">${esc(c.c)}</b> <span id="tagn">${esc(c.n)}</span></span><span class="mo" id="tagp"></span></div></div>
+<p class="mo" style="color:var(--mu);margin:6px 0 0">Mặt dựng vẽ theo kích thước tấm thật. Màu trên màn hình chỉ để tham khảo, đặt mẫu thật trước khi thi công.</p>
+<div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:54px 0 0;border-top:1px solid var(--ink);padding-top:14px"><h2 style="font-size:clamp(36px,4.4vw,72px)">Bảng màu</h2><span class="mo">${a.length} mã đang sản xuất</span></div>
+<div class="flt" role="group" aria-label="Lọc tông màu" style="margin:14px 0 18px"><button class="${selT==='all'?'on':''}" data-t="all" aria-pressed="${selT==='all'}">Tất cả<sup>${a.length}</sup></button>${TONES.map(([k,n])=>`<button class="${selT===k?'on':''}" data-t="${k}" aria-pressed="${selT===k}">${n}<sup>${a.filter(z=>z.t===k).length}</sup></button>`).join('')}</div>
+<div class="pal" id="pal">${show.map(k=>`<button data-c="${esc(k.c)}" class="${k.c===selC?'on':''}" aria-pressed="${k.c===selC}" aria-label="${esc(k.c+' '+k.n)}"><i style="${swS(id,k)}"></i><span>${esc(k.c.split('-')[1])} ${esc(k.n)}</span></button>`).join('')||'<p class="empty">Không có màu trong tông này.</p>'}</div></div>
+<div><div style="position:sticky;top:calc(var(--bh,52px) + 84px)"><p class="mo" style="margin:0;color:var(--mu)">Dòng ${l.no}</p><h1>${esc(x.n)}</h1><p style="color:var(--mu);margin:0 0 22px">${esc(x.d)}</p>
+<dl class="spec"><div><dt>Chất liệu</dt><dd>${esc(x.m)}</dd></div><div><dt>Kích thước</dt><dd>${esc(x.sz)}</dd></div><div><dt>Độ dày</dt><dd>${esc(x.th)}</dd></div><div><dt>Không gian</dt><dd>${x.sp.map(s=>SPACES[s]).join(', ')}</dd></div><div><dt>Giá tham khảo</dt><dd>từ ${fm(x.p)}đ / tấm <span class="mo" style="color:var(--mu)">(giá mẫu)</span></dd></div></dl>
+<div class="calc"><p class="lb" style="margin:0 0 12px">Tính số tấm và vẽ mặt tường</p><div class="row2"><label class="f"><span>Rộng tường (m)</span><input id="cw" type="number" min="0" step="0.1" value="4" inputmode="decimal"></label><label class="f"><span>Cao tường (m)</span><input id="ch" type="number" min="0" step="0.1" value="2.8" inputmode="decimal"></label></div>
+<div class="res" id="cres" aria-live="polite"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" id="addq">Thêm ${esc(c.c)} vào báo giá</button><a class="tl" href="#/bao-gia">Xem danh sách</a></div></div></div></div></div>
+<div style="padding:40px 0 120px"><p class="lb">Dòng khác</p><div class="idx" style="margin-top:14px">${LINES.filter(o=>o.id!==id&&lineOn(o.id)).slice(0,3).map(o=>`<a class="ir" href="#/dong/${o.id}"><span class="mo">${o.no}</span><b>${esc(L(o.id).n)}</b><span class="mo sp">${esc(L(o.id).sz)}</span>${stripH(o.id)}</a>`).join('')}</div></div></div>`}
+function calcN(id){const x=L(id);const w=parseFloat($('#cw').value),h=parseFloat($('#ch').value);if(!(w>0&&h>0)||w>60||h>20)return null;const cols=Math.ceil(w/x.w-1e-9),rows=Math.ceil(h/x.h-1e-9);return{w,h,area:w*h,cols,rows,n:Math.ceil(cols*rows*1.05)}}
+function drawWall(id){const x=L(id);const r=calcN(id);const f=findC(selC)||{c:BASE[id][0]};const wall=$('#wall');if(!wall)return r;
+ if(!r){wall.style.aspectRatio='10/7';wall.style.background='repeating-linear-gradient(45deg,transparent 0 8px,var(--ln) 8px 9px)';$('#dw').textContent='';$('#dh').textContent='';$('#tagp').textContent='';return null}
+ const pw=x.w/r.w*100,ph=x.h/r.h*100;wall.style.aspectRatio=`${r.w}/${r.h}`;
+ const seamV=`linear-gradient(90deg,transparent calc(100% - 1px),rgba(20,18,14,.45) 0)`,seamH=`linear-gradient(0deg,transparent calc(100% - 1px),rgba(20,18,14,.45) 0)`;
+ wall.style.backgroundColor=f.c.rgb;wall.style.backgroundImage=`${seamV},${x.h<r.h?seamH+',':''}${tex(id)}`;
+ wall.style.backgroundSize=`${pw}% 100%,${x.h<r.h?`100% ${ph}%,`:''}${pw}% ${Math.min(100,ph)}%`;wall.style.backgroundPosition='0 100%';wall.style.backgroundBlendMode=`normal,${x.h<r.h?'normal,':''}multiply`;
+ $('#dw').textContent=fm(Math.round(r.w*1000))+' mm';$('#dh').textContent=fm(Math.round(r.h*1000))+' mm';$('#tagp').textContent=`${r.cols} × ${r.rows} tấm · khổ ${x.sz}`;return r}
+function projs(){const ps=S.proj.filter(p=>p.on);return `<div class="wrap"><div class="ph1"><p class="lb crumb"><a href="#/">Kafa</a> / Công trình</p><h1>Công trình</h1><p>Ảnh và tên công trình dưới đây là mẫu. Kafa gửi ảnh thật, FwdLab thay trước khi ra mắt.</p></div>
+${ps.length?`<div class="gal">${ps.map((p,i)=>`<figure><img src="${IMG}${esc(p.img)}" alt="${esc(p.n)}" loading="lazy"><figcaption><span><b>${esc(p.n)}</b> · ${esc(p.l)}<br><span class="mo" style="color:var(--mu)">${esc(p.p)}</span></span></figcaption></figure>`).join('')}</div>`:'<p class="empty" style="margin:40px 0 120px">Chưa có công trình.</p>'}</div>`}
+function dealer(){return `<div class="wrap"><div class="ph1"><p class="lb crumb"><a href="#/">Kafa</a> / Đại lý & nhà thầu</p><h1>Đại lý &<br>nhà thầu</h1><p>Lấy hàng trực tiếp từ nhà máy Kafa. Mức chiết khấu cụ thể do Kafa cung cấp; các ô trong ngoặc vuông đang để trống.</p></div>
+<div class="pol"><div><span></span><b>Chiết khấu theo cấp</b><p>Cấp 1, cấp 2 theo doanh số. [Mức chiết khấu]</p></div><div><span></span><b>Mẫu màu thật</b><p>Bộ mẫu 700 màu và kệ trưng bày cho điểm bán. [Điều kiện]</p></div><div><span></span><b>Hỗ trợ công trình</b><p>Báo giá dự án, giữ lô màu, giao thẳng công trình. [Phạm vi]</p></div></div>
+<div class="two"><div><h2 style="font-size:clamp(40px,5.4vw,96px)">Đăng ký<br>làm đại lý</h2><p style="color:var(--mu);max-width:420px">Điền thông tin, phòng kinh doanh Kafa gọi lại trong giờ hành chính.</p>
+<div style="margin-top:36px;border-top:1px solid var(--ink);padding-top:14px"><p class="lb" style="margin:0">Catalogue 2026</p><p style="color:var(--mu);font-size:15px;margin:6px 0 4px">Đủ 10 dòng, 700 mã màu, thông số kỹ thuật và hướng dẫn thi công.</p><button class="tl" id="cat" style="background:none;border-left:0;border-right:0;border-top:0;cursor:pointer;padding-left:0">Tải catalogue (PDF)</button></div></div>
+<form id="fdl" novalidate><label class="f"><span>Tên cửa hàng / công ty *</span><input name="name" required autocomplete="organization"></label><div class="row2"><label class="f"><span>Người liên hệ *</span><input name="per" required autocomplete="name"></label><label class="f"><span>Số điện thoại *</span><input name="ph" required type="tel" autocomplete="tel" inputmode="tel"></label></div>
+<div class="row2"><label class="f"><span>Tỉnh / thành *</span><input name="city" required></label><label class="f"><span>Loại hình</span><select name="kind"><option>Cửa hàng vật liệu</option><option>Đội thi công</option><option>Công ty nội thất</option><option>Nhà thầu xây dựng</option></select></label></div>
+<label class="f"><span>Ghi chú</span><textarea name="note" placeholder="Khu vực bán, sản lượng dự kiến…"></textarea></label><div id="dlm"></div><button class="btn" type="submit">Gửi đăng ký</button></form></div></div>`}
+function quote(){const it=S.quote;return `<div class="wrap"><div class="ph1"><p class="lb crumb"><a href="#/">Kafa</a> / Báo giá</p><h1>Nhận báo giá</h1><p>Thêm mã màu từ trang sản phẩm, sửa số tấm, gửi một lần. Kafa báo giá theo số lượng và nơi giao.</p></div>
+<div class="two"><div><div style="display:flex;justify-content:space-between;align-items:baseline"><p class="lb" style="margin:0 0 12px">Danh sách</p><span class="mo">${it.length} mã</span></div>${it.length?`<div class="ql">${it.map((q,i)=>{const f=findC(q.c);if(!f)return'';return `<div class="qi"><i style="${swS(f.l.id,f.c)}"></i><div><b>${esc(f.c.c)} · ${esc(f.c.n)}</b><small>${esc(L(f.l.id).n)} · ${esc(L(f.l.id).sz)}</small></div><label><span class="sr">Số tấm ${esc(f.c.c)}</span><input type="number" min="1" value="${q.n}" data-qi="${i}" inputmode="numeric"></label><button class="rm" data-rm="${i}" aria-label="Bỏ ${esc(f.c.c)}">×</button></div>`}).join('')}</div>`:`<p class="empty">Chưa có mã màu nào. <a href="#/san-pham">Chọn sản phẩm</a> hoặc gửi yêu cầu chung bên cạnh.</p>`}
+<div style="margin-top:40px"><p class="lb" style="margin:0 0 6px">Liên hệ trực tiếp</p><p style="margin:0;color:var(--mu)">Nhà máy Sản xuất tấm ốp Kafa Việt Nam<br>[Địa chỉ] · [Hotline] · [Email]</p></div></div>
+<form id="fq" novalidate><div class="row2"><label class="f"><span>Họ tên *</span><input name="name" required autocomplete="name"></label><label class="f"><span>Số điện thoại *</span><input name="ph" required type="tel" autocomplete="tel" inputmode="tel"></label></div>
+<div class="row2"><label class="f"><span>Bạn là</span><select name="who"><option>Khách lẻ</option><option>Nhà thầu</option><option>Đại lý</option><option>Kiến trúc sư</option></select></label><label class="f"><span>Nơi giao</span><input name="city" placeholder="Tỉnh / thành"></label></div>
+<label class="f"><span>Ghi chú</span><textarea name="note" placeholder="Diện tích, thời gian thi công…"></textarea></label><div id="qm"></div><button class="btn" type="submit">Gửi yêu cầu báo giá</button></form></div></div>`}
+/* ---------- portal (PA2) ---------- */
+let pTab='gia',cart={};
+function portal(t){if(!S.me)return `<div class="wrap"><div class="login"><p class="lb">Cổng đại lý</p><h1 style="font-size:clamp(52px,7vw,104px);margin:10px 0 16px">Đăng nhập</h1><p style="color:var(--mu)">Tài khoản do Kafa cấp cho đại lý. Demo đã điền sẵn tài khoản mẫu.</p><form id="flg"><label class="f"><span>Tên đăng nhập</span><input name="u" value="daily.hadong" autocomplete="username"></label><label class="f"><span>Mật khẩu</span><input name="pw" type="password" value="demo1234" autocomplete="current-password"></label><button class="btn" style="width:100%">Đăng nhập</button></form></div></div>`;
+ const ac=S.acct.find(a=>a.u===S.me)||S.acct[0];const disc=parseInt((ac.tier.match(/(\d+)%/)||[0,30])[1])/100;pTab=t||pTab;const dp=l=>Math.round(L(l).p*(1-disc)/100)*100;
+ const tabs=[['gia','Bảng giá sỉ'],['dat','Đặt hàng'],['don','Đơn của tôi']];let b='';
+ if(pTab==='gia')b=`<div class="tw"><table><thead><tr><th>Dòng</th><th>Quy cách</th><th>Niêm yết</th><th>Giá đại lý</th><th>Kho</th></tr></thead><tbody>${LINES.filter(l=>lineOn(l.id)).map((l,i)=>`<tr><td><b>${esc(L(l.id).n)}</b></td><td class="mo">${esc(L(l.id).sz)} · ${esc(L(l.id).th)}</td><td class="mo">${fm(L(l.id).p)}</td><td class="mo"><b>${fm(dp(l.id))}</b></td><td>${i%4===3?'<span class="st n">Sắp hết</span>':'<span class="st g">Sẵn hàng</span>'}</td></tr>`).join('')}</tbody></table></div><p class="mo" style="color:var(--mu)">Giá (đồng/tấm) và tồn kho là dữ liệu mẫu.</p>`;
+ if(pTab==='dat'){const ids=Object.keys(cart).filter(k=>cart[k]>0);b=`<div class="row2"><label class="f"><span>Dòng</span><select id="pl">${LINES.filter(l=>lineOn(l.id)).map(l=>`<option value="${l.id}">${esc(L(l.id).n)}</option>`).join('')}</select></label><label class="f"><span>Mã màu</span><select id="pc"></select></label></div><div class="row2" style="align-items:end"><label class="f"><span>Số tấm</span><input id="pn" type="number" min="1" value="50" inputmode="numeric"></label><div style="margin-bottom:16px"><button class="btn" id="padd" type="button">Thêm vào đơn</button></div></div>
+ <p class="lb" style="margin:24px 0 8px">Đơn đang soạn</p>${ids.length?`<div class="tw"><table><tbody>${ids.map(k=>{const f=findC(k);return `<tr><td class="mo">${esc(k)}</td><td>${esc(f.c.n)} · ${esc(L(f.l.id).n)}</td><td class="mo">${fm(cart[k])} tấm</td><td class="mo">${fm(cart[k]*dp(f.l.id))}đ</td></tr>`}).join('')}</tbody></table></div><button class="btn" id="psend" style="margin-top:14px">Gửi đơn cho Kafa</button>`:'<p class="empty">Chưa có mã nào.</p>'}`}
+ if(pTab==='don'){const os=S.ord.filter(o=>o.dl===ac.n);b=os.length?`<div class="tw"><table><thead><tr><th>Mã đơn</th><th>Ngày</th><th>Hàng</th><th>Trạng thái</th></tr></thead><tbody>${os.map(o=>`<tr><td class="mo">${esc(o.id)}</td><td class="mo">${new Date(o.t).toLocaleDateString('vi-VN')}</td><td class="mo">${o.items.map(([c,n])=>esc(c)+' × '+fm(n)).join('<br>')}</td><td><span class="st">${esc(o.st)}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Chưa có đơn.</p>'}
+ return `<div class="wrap" style="padding-bottom:120px"><div class="ph1" style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap"><div><p class="lb">Cổng đại lý · ${esc(ac.tier)}</p><h1 style="font-size:clamp(44px,6.4vw,112px);margin-top:10px">${esc(ac.n)}</h1></div><button class="tl" id="plo" style="background:none;border-left:0;border-right:0;border-top:0;cursor:pointer">Đăng xuất</button></div>
+ <div class="flt" role="tablist">${tabs.map(([k,n])=>`<a class="${pTab===k?'on':''}" href="#/portal/${k}" role="tab" aria-selected="${pTab===k}">${n}</a>`).join('')}</div>${b}</div>`}
+/* ---------- after render ---------- */
+function after(p){
+ if(!p[0]){const fps=$$('#stage .fp');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm&&innerWidth>860){const f=()=>{const y=scrollY;fps.forEach(e=>e.style.transform=`translateY(${y*parseFloat(e.dataset.spd)}px)`)};window.onscroll=f;f()}else window.onscroll=null}else window.onscroll=null;
+ if(p[0]==='san-pham')$$('[data-sp]').forEach(b=>b.onclick=()=>{fSp=b.dataset.sp;route()});
+ if(p[0]==='dong'){const id=p[1];const upd=()=>{const r=drawWall(id);$('#cres').innerHTML=r?`<b>${fm(r.n)}</b> tấm<br><span class="mo" style="color:var(--mu)">${r.cols} cột × ${r.rows} hàng, cộng 5% hao hụt · ${r.area.toFixed(1).replace('.',',')} m²</span>`:'<span class="err">Nhập rộng tối đa 60 m, cao tối đa 20 m.</span>'};if(!$('#cw'))return;$('#cw').oninput=upd;$('#ch').oninput=upd;upd();
+  $$('[data-t]').forEach(b=>b.onclick=()=>{selT=b.dataset.t;route()});
+  $('#pal').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b)return;selC=b.dataset.c;const f=findC(selC);drawWall(id);$('#tagc').textContent=f.c.c;$('#tagn').textContent=f.c.n;$$('#pal button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});$('#addq').textContent='Thêm '+f.c.c+' vào báo giá'};
+  $('#addq').onclick=()=>{const r=calcN(id);const n=r?r.n:1;const q=S.quote.find(x=>x.c===selC);if(q)q.n=n;else S.quote.push({c:selC,n});save();navR();toast('Đã thêm '+selC+' · '+n+' tấm vào danh sách báo giá')}}
+
+ if(p[0]==='bao-gia'){$$('[data-qi]').forEach(i=>i.onchange=()=>{S.quote[+i.dataset.qi].n=Math.max(1,parseInt(i.value)||1);save()});$$('[data-rm]').forEach(b=>b.onclick=()=>{S.quote.splice(+b.dataset.rm,1);save();route()});
+  $('#fq').onsubmit=e=>{e.preventDefault();const f=e.target;const d=Object.fromEntries(new FormData(f));if(!d.name.trim()||!/^[0-9 +.]{9,15}$/.test(d.ph.trim())){$('#qm').innerHTML='<p class="err">Vui lòng nhập họ tên và số điện thoại hợp lệ.</p>';return}
+   const id='BG-'+String(13+S.req.length).padStart(4,'0');S.req.unshift({id,t:Date.now(),name:d.name.trim(),ph:d.ph.trim(),who:d.who,city:d.city.trim(),items:S.quote.map(q=>[q.c,q.n]),note:d.note.trim(),st:'Mới'});S.quote=[];save();route();$('#qm').innerHTML=`<p class="ok">Đã gửi yêu cầu ${id}. Kafa sẽ gọi lại cho bạn. (Demo: mở Trang quản trị để xem yêu cầu vừa gửi.)</p>`;badge()}}
+ if(p[0]==='dai-ly'){$('#cat').onclick=()=>toast('Demo: tải file catalogue PDF của Kafa');$('#fdl').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!d.name.trim()||!d.per.trim()||!d.city.trim()||!/^[0-9 +.]{9,15}$/.test(d.ph.trim())){$('#dlm').innerHTML='<p class="err">Vui lòng điền đủ các ô có dấu * và số điện thoại hợp lệ.</p>';return}
+  S.deal.unshift({id:'DL-'+String(9+S.deal.length).padStart(3,'0'),t:Date.now(),name:d.name.trim(),per:d.per.trim(),ph:d.ph.trim(),city:d.city.trim(),kind:d.kind,note:d.note.trim(),st:'Mới'});save();e.target.reset();$('#dlm').innerHTML='<p class="ok">Đã nhận đăng ký. Phòng kinh doanh Kafa sẽ liên hệ.</p>';badge()}}
+ if(p[0]==='portal'){const lg=$('#flg');if(lg)lg.onsubmit=e=>{e.preventDefault();const u=new FormData(lg).get('u').trim();const a=S.acct.find(x=>x.u===u&&x.on);if(!a){toast('Sai tài khoản hoặc tài khoản đã khoá');return}S.me=u;save();route()};
+  const lo=$('#plo');if(lo)lo.onclick=()=>{S.me=null;save();route()};
+  const pl=$('#pl');if(pl){const fill=()=>{$('#pc').innerHTML=colsOn(pl.value).map(c=>`<option>${esc(c.c)} · ${esc(c.n)}</option>`).join('')};pl.onchange=fill;fill();$('#padd').onclick=()=>{const c=$('#pc').value.split(' · ')[0];const n=Math.max(1,parseInt($('#pn').value)||0);cart[c]=(cart[c]||0)+n;route()};
+   const ps=$('#psend');if(ps)ps.onclick=()=>{const ac=S.acct.find(a=>a.u===S.me);S.ord.unshift({id:'DH-'+String(32+S.ord.length).padStart(4,'0'),t:Date.now(),dl:ac.n,items:Object.entries(cart),st:'Chờ xác nhận'});cart={};save();pTab='don';nav('#/portal/don');toast('Đã gửi đơn cho Kafa');badge()}}}
+ $('#view').focus({preventScroll:true})}
+/* ---------- admin ---------- */
+const PG={web:[['tq','Tổng quan'],['bg','Yêu cầu báo giá'],['dk','Đăng ký đại lý'],['sp','Dòng sản phẩm'],['mm','Mã màu'],['ct','Công trình']],b2b:[['tq','Tổng quan'],['don','Đơn đại lý'],['bg','Yêu cầu báo giá'],['dk','Đăng ký đại lý'],['tk','Tài khoản đại lý'],['sp','Dòng sản phẩm'],['mm','Mã màu'],['ct','Công trình']]};
+let AP='tq',mmL='lam3';
+const newCnt=()=>S.req.filter(r=>r.st==='Mới').length+S.deal.filter(r=>r.st==='Mới').length+(S.plan==='b2b'?S.ord.filter(o=>o.st==='Chờ xác nhận').length:0);
+function badge(){const n=newCnt();$('#nb').hidden=!n;$('#nb').textContent=n}
+function admR(){const pg=PG[S.plan];if(!pg.find(x=>x[0]===AP))AP='tq';
+ const cnt={bg:S.req.filter(r=>r.st==='Mới').length,dk:S.deal.filter(r=>r.st==='Mới').length,don:S.ord.filter(o=>o.st==='Chờ xác nhận').length};
+ $('#side').innerHTML=`<div class="lg"><span class="mk"><i></i></span>Kafa · quản trị</div><h5>Quản lý</h5>`+pg.map(([k,n])=>`<a href="#" data-ap="${k}" class="${AP===k?'on':''}">${n}${cnt[k]?`<span class="nb">${cnt[k]}</span>`:''}</a>`).join('');
+ $$('#side [data-ap]').forEach(a=>a.onclick=e=>{e.preventDefault();AP=a.dataset.ap;admR();window.scrollTo(0,0)});
+ const st=(v,opts,attr)=>`<select ${attr} aria-label="Trạng thái">${opts.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`;
+ const its=r=>r.items.length?r.items.map(([c,n])=>esc(c)+' × '+fm(n)).join('<br>'):'<span style="color:var(--mu)">Yêu cầu chung</span>';
+ const dt=t=>new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+ let h='';
+ if(AP==='tq'){const tot=LINES.reduce((s,l)=>s+colsOn(l.id).length,0);h=`<h2>Tổng quan</h2><p class="sub">Số liệu demo, lấy từ thao tác trên trang khách xem.</p><div class="kp"><div><b>${S.req.filter(r=>r.st==='Mới').length}</b><span>Yêu cầu báo giá mới</span></div><div><b>${S.deal.filter(r=>r.st==='Mới').length}</b><span>Đăng ký đại lý mới</span></div>${S.plan==='b2b'?`<div><b>${S.ord.filter(o=>o.st==='Chờ xác nhận').length}</b><span>Đơn đại lý chờ xác nhận</span></div>`:''}<div><b>${tot}</b><span>Mã màu đang bán</span></div><div><b>[__]</b><span>Lượt bấm Zalo, gọi (7 ngày)</span></div></div>
+ <div class="card"><h3>Yêu cầu báo giá gần đây</h3><div class="tw"><table><thead><tr><th>Mã</th><th>Khách</th><th>Hàng</th><th>Trạng thái</th></tr></thead><tbody>${S.req.slice(0,4).map(r=>`<tr><td>${esc(r.id)}</td><td><b>${esc(r.name)}</b><br><small>${esc(r.who)} · ${esc(r.ph)}</small></td><td>${its(r)}</td><td><span class="st ${r.st==='Mới'?'n':''}">${esc(r.st)}</span></td></tr>`).join('')}</tbody></table></div></div>`}
+ if(AP==='bg')h=`<h2>Yêu cầu báo giá</h2><p class="sub">Khách gửi từ trang Liên hệ, kèm danh sách mã màu và số tấm.</p>${S.req.length?`<div class="card tw"><table><thead><tr><th>Mã · giờ</th><th>Khách</th><th>Hàng</th><th>Ghi chú</th><th>Trạng thái</th></tr></thead><tbody>${S.req.map((r,i)=>`<tr><td>${esc(r.id)}<br><small>${dt(r.t)}</small></td><td><b>${esc(r.name)}</b><br><small>${esc(r.who)} · ${esc(r.ph)} · ${esc(r.city)}</small></td><td>${its(r)}</td><td>${esc(r.note)||'–'}</td><td>${st(r.st,['Mới','Đã gọi','Đã báo giá','Chốt đơn','Không mua'],`data-rq="${i}"`)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Chưa có yêu cầu.</p>'}`;
+ if(AP==='dk')h=`<h2>Đăng ký đại lý</h2><p class="sub">Từ form trang Đại lý & nhà thầu.</p>${S.deal.length?`<div class="card tw"><table><thead><tr><th>Mã · giờ</th><th>Cửa hàng</th><th>Liên hệ</th><th>Khu vực</th><th>Trạng thái</th></tr></thead><tbody>${S.deal.map((r,i)=>`<tr><td>${esc(r.id)}<br><small>${dt(r.t)}</small></td><td><b>${esc(r.name)}</b><br><small>${esc(r.kind)}</small></td><td>${esc(r.per)}<br><small>${esc(r.ph)}</small></td><td>${esc(r.city)}</td><td>${st(r.st,['Mới','Đã liên hệ','Đã gửi mẫu','Đã ký','Từ chối'],`data-dk="${i}"`)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Chưa có đăng ký.</p>'}`;
+ if(AP==='sp')h=`<h2>Dòng sản phẩm</h2><p class="sub">Sửa tên, kích thước, giá tham khảo; ẩn dòng tạm ngừng bán. Thay đổi hiện ngay trên trang khách.</p><div class="card tw"><table><thead><tr><th>Dòng</th><th>Tên</th><th>Kích thước</th><th>Giá tham khảo (đ)</th><th>Màu</th><th>Hiển thị</th></tr></thead><tbody>${LINES.map(l=>{const x=L(l.id);return `<tr><td>${l.no}</td><td><input value="${esc(x.n)}" data-ln="${l.id}" data-k="n" aria-label="Tên dòng ${l.no}" style="width:200px"></td><td><input value="${esc(x.sz)}" data-ln="${l.id}" data-k="sz" aria-label="Kích thước dòng ${l.no}" style="width:150px"></td><td><input type="number" value="${x.p}" data-ln="${l.id}" data-k="p" aria-label="Giá dòng ${l.no}" style="width:120px"></td><td>${colsOn(l.id).length}/${cols(l.id).length}</td><td><label><input type="checkbox" ${lineOn(l.id)?'checked':''} data-hide="${l.id}"> Hiện</label></td></tr>`}).join('')}</tbody></table></div>`;
+ if(AP==='mm'){const a=cols(mmL);h=`<h2>Mã màu</h2><p class="sub">Bấm vào ô màu để đánh dấu ngừng sản xuất (ẩn khỏi web). Thêm màu mới hàng loạt bằng cách dán từ Excel.</p>
+ <div class="card"><label class="f" style="max-width:320px">Dòng sản phẩm<select id="mml2">${LINES.map(l=>`<option value="${l.id}" ${l.id===mmL?'selected':''}>${l.no} · ${esc(L(l.id).n)}</option>`).join('')}</select></label><p style="font-size:14px;margin:0 0 12px">${a.length} mã · ${a.filter(c=>S.off[c.c]).length} đang ngừng</p><div class="apal" id="apal">${a.map(c=>`<button data-off="${esc(c.c)}" class="${S.off[c.c]?'off':''}" aria-pressed="${!!S.off[c.c]}" aria-label="${esc(c.c)} ${S.off[c.c]?'đang ngừng':'đang bán'}"><i style="${swS(mmL,c)}"></i><span>${esc(c.c)}</span></button>`).join('')}</div></div>
+ <div class="card"><h3>Thêm màu hàng loạt</h3><p style="font-size:14px;color:var(--mu);margin-top:0">Mỗi dòng một màu: <code>Tên màu, mã HEX</code>. Mã KF tự sinh tiếp theo.</p><label class="f"><span class="sr">Danh sách màu</span><textarea id="bulk" placeholder="Xanh ngọc, #6E9C94&#10;Hồng phấn, #D9B2A6"></textarea></label><div id="bm"></div><button class="btn sm" id="badd">Thêm vào dòng này</button></div>`}
+ if(AP==='ct')h=`<h2>Công trình</h2><p class="sub">Bật tắt công trình hiển thị trên trang Công trình.</p><div class="card tw"><table><thead><tr><th>Ảnh</th><th>Tên</th><th>Sản phẩm</th><th>Hiển thị</th></tr></thead><tbody>${S.proj.map((p,i)=>`<tr><td><img src="${IMG}${esc(p.img)}" alt="" style="width:80px;height:54px;object-fit:cover;border-radius:4px"></td><td><b>${esc(p.n)}</b><br><small>${esc(p.l)}</small></td><td>${esc(p.p)}</td><td><label><input type="checkbox" ${p.on?'checked':''} data-pj="${i}"> Hiện</label></td></tr>`).join('')}</tbody></table></div>`;
+ if(AP==='don')h=`<h2>Đơn đại lý</h2><p class="sub">Đại lý đặt qua cổng đại lý. Đổi trạng thái để đại lý theo dõi.</p>${S.ord.length?`<div class="card tw"><table><thead><tr><th>Mã · giờ</th><th>Đại lý</th><th>Hàng</th><th>Trạng thái</th></tr></thead><tbody>${S.ord.map((o,i)=>`<tr><td>${esc(o.id)}<br><small>${dt(o.t)}</small></td><td><b>${esc(o.dl)}</b></td><td>${its(o)}</td><td>${st(o.st,['Chờ xác nhận','Đã xác nhận','Đang sản xuất','Đang giao','Hoàn tất','Huỷ'],`data-od="${i}"`)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Chưa có đơn.</p>'}`;
+ if(AP==='tk')h=`<h2>Tài khoản đại lý</h2><p class="sub">Cấp tài khoản và mức chiết khấu cho từng đại lý. Khoá tài khoản thì đại lý không đăng nhập được.</p><div class="card tw"><table><thead><tr><th>Đại lý</th><th>Tên đăng nhập</th><th>Cấp</th><th>Trạng thái</th></tr></thead><tbody>${S.acct.map((a,i)=>`<tr><td><b>${esc(a.n)}</b></td><td>${esc(a.u)}</td><td>${st(a.tier,['Cấp 1 · chiết khấu 30%','Cấp 2 · chiết khấu 22%','Cấp 3 · chiết khấu 15%'],`data-tier="${i}"`)}</td><td><label><input type="checkbox" ${a.on?'checked':''} data-acon="${i}"> Đang mở</label></td></tr>`).join('')}</tbody></table></div>
+ <div class="card"><h3>Thêm đại lý</h3><div class="row2"><label class="f">Tên đại lý<input id="nan"></label><label class="f">Tên đăng nhập<input id="nau" autocomplete="off"></label></div><div id="nam"></div><button class="btn sm" id="nadd">Tạo tài khoản</button></div>`;
+ $('#amain').innerHTML=h;
+ $$('[data-rq]').forEach(s=>s.onchange=()=>{S.req[+s.dataset.rq].st=s.value;save();badge();admR()});
+ $$('[data-dk]').forEach(s=>s.onchange=()=>{S.deal[+s.dataset.dk].st=s.value;save();badge();admR()});
+ $$('[data-od]').forEach(s=>s.onchange=()=>{S.ord[+s.dataset.od].st=s.value;save();badge();admR()});
+ $$('[data-tier]').forEach(s=>s.onchange=()=>{S.acct[+s.dataset.tier].tier=s.value;save()});
+ $$('[data-acon]').forEach(c=>c.onchange=()=>{S.acct[+c.dataset.acon].on=c.checked;save()});
+ $$('[data-ln]').forEach(i=>i.onchange=()=>{const id=i.dataset.ln;S.lines[id]=S.lines[id]||{};const v=i.dataset.k==='p'?Math.max(0,parseInt(i.value)||0):i.value.trim().slice(0,80);if(v===''){admR();return}S.lines[id][i.dataset.k]=v;save();toast('Đã lưu')});
+ $$('[data-hide]').forEach(c=>c.onchange=()=>{const id=c.dataset.hide;S.lines[id]=S.lines[id]||{};S.lines[id].hide=!c.checked;save();admR()});
+ $$('[data-pj]').forEach(c=>c.onchange=()=>{S.proj[+c.dataset.pj].on=c.checked;save()});
+ const m2=$('#mml2');if(m2){m2.onchange=()=>{mmL=m2.value;admR()};$('#apal').onclick=e=>{const b=e.target.closest('[data-off]');if(!b)return;const c=b.dataset.off;if(S.off[c])delete S.off[c];else S.off[c]=1;save();admR()};
+  $('#badd').onclick=()=>{const rows=$('#bulk').value.split('\n').map(r=>r.trim()).filter(Boolean);const ok=[],bad=[];rows.forEach(r=>{const m=r.match(/^(.{1,40}?)\s*[,;\t]\s*#?([0-9a-fA-F]{6})$/);if(m)ok.push(m);else bad.push(r)});
+   const L0=LINES.find(l=>l.id===mmL);let k=cols(mmL).length;S.extra[mmL]=S.extra[mmL]||[];ok.forEach(m=>{k++;const hx=m[2];S.extra[mmL].push({c:'KF'+L0.no+'-'+String(k).padStart(2,'0'),n:m[1].trim(),t:'nhan',rgb:'#'+hx})});save();admR();$('#bm').innerHTML=(ok.length?`<p class="ok">Đã thêm ${ok.length} màu.</p>`:'')+(bad.length?`<p class="err">Bỏ qua ${bad.length} dòng sai định dạng: ${esc(bad.slice(0,3).join(' | '))}</p>`:'')}}
+ const na=$('#nadd');if(na)na.onclick=()=>{const n=$('#nan').value.trim(),u=$('#nau').value.trim();if(!n||!/^[a-z0-9._]{3,30}$/.test(u)||S.acct.find(a=>a.u===u)){$('#nam').innerHTML='<p class="err">Nhập tên đại lý và tên đăng nhập (chữ thường, số, dấu chấm), chưa trùng.</p>';return}S.acct.push({n,u,tier:'Cấp 3 · chiết khấu 15%',on:true});save();admR();toast('Đã tạo tài khoản '+u)};
+}
+/* ---------- mode & plan ---------- */
+function setMode(md){mode=md;$('#site').style.display=md==='site'?'':'none';$('#adm').classList.toggle('on',md==='adm');$('#mSite').classList.toggle('on',md==='site');$('#mAdm').classList.toggle('on',md==='adm');if(md==='adm')admR();else route();window.scrollTo(0,0)}
+function setPlan(p){S.plan=p;save();$('#p0').classList.toggle('on',p==='web');$('#p1').classList.toggle('on',p==='b2b');badge();if(mode==='adm')admR();else{if(p==='web'&&CUR.startsWith('#/portal'))CUR='#/';route()}}
+$('#p0').onclick=()=>setPlan('web');$('#p1').onclick=()=>setPlan('b2b');$('#mSite').onclick=()=>setMode('site');$('#mAdm').onclick=()=>setMode('adm');
+function bh(){document.documentElement.style.setProperty('--bh',(innerWidth>700?$('.bar').offsetHeight:0)+'px')}addEventListener('resize',bh);bh();
+CUR=location.hash.startsWith('#/')?location.hash:'#/';setPlan(S.plan);
+</script>
+<script>window.FWFX={accent:"#000",preBg:"#000"}</script>
+<!-- FwdLab FX layer v1 -->
+<style id="fwfx-css">
+.fwfx-pre{position:fixed;inset:0;z-index:9999;background:var(--fwfx-bg,#0B0B0C);color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:clamp(18px,4vw,48px);font:500 clamp(14px,1.2vw,16px)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+.fwfx-pre b{font-size:clamp(56px,12vw,180px);font-weight:600;letter-spacing:-.05em;line-height:.85;font-variant-numeric:tabular-nums}
+.fwfx-pre span{opacity:.7;max-width:28ch}
+.fwfx-pre.out{transform:translateY(-100%)}
+.fwfx-wipe{position:fixed;inset:0;z-index:9998;background:var(--fwfx-ac,#111);transform:translateY(100%);pointer-events:none}
+.fwfx-wipe.go{animation:fwfxw .75s cubic-bezier(.76,0,.24,1)}
+@keyframes fwfxw{0%,15%{transform:translateY(0)}100%{transform:translateY(-100%)}}
+.fwfx-prog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--fwfx-ac,#111);z-index:9997;pointer-events:none}
+.fwfx-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.fwfx-w>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.19,1,.22,1)}
+.fwfx-h.fwfx-in .fwfx-w>span{transform:none}
+img.fwfx-i{clip-path:inset(0 0 100% 0);transition:clip-path 1.25s cubic-bezier(.19,1,.22,1)}
+img.fwfx-i.fwfx-in{clip-path:inset(0 0 0 0)}
+.fwfx-cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--fwfx-ac,#111);z-index:9996;pointer-events:none;display:none;align-items:center;justify-content:center;transition:width .3s,height .3s,margin .3s,opacity .3s;mix-blend-mode:normal}
+.fwfx-cur i{font:500 12px/1 system-ui,sans-serif;font-style:normal;color:#fff;opacity:0;transition:opacity .2s}
+.fwfx-cur.big{width:80px;height:80px;margin:-40px 0 0 -40px;opacity:.92}.fwfx-cur.big i{opacity:1}
+@media (pointer:fine){html.fwfx .fwfx-cur{display:flex}}
+.fwlab{background:#111;color:#e9ecee;font:12px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:6px 14px}
+.fwlab a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.fwdock{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;flex-direction:column;gap:10px}
+.fwdock a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.fwdock .z{background:#0068FF}.fwdock .c{background:#111}
+@media (max-width:760px){.fwdock{right:12px;bottom:12px}.fwdock a{width:48px;height:48px}}
+@media (max-width:760px){.bar .lab,.bar .dmn{display:block!important;flex-basis:100%;order:9;text-align:center;font-size:11px;line-height:1.4;opacity:.85}}
+@media (prefers-reduced-motion:reduce){.fwfx-pre,.fwfx-wipe,.fwfx-prog,.fwfx-cur{display:none!important}.fwfx-w>span{transform:none!important}img.fwfx-i{clip-path:none!important}}
+</style>
+<script id="fwfx-js">
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM)return;
+var D=document,R=D.documentElement;R.classList.add('fwfx');
+var cfg=window.FWFX||{};
+function ac(){var v=getComputedStyle(R).getPropertyValue('--ac').trim();return cfg.accent||v||'#111'}
+var SKIP=cfg.skip||'nav,header,footer,form,dialog,[role=dialog],.adm,.admin,#adm,.md,.modal,.ov,.mm,.menu,.bar,.demo,.fwlab,.toast,.card,.tabbar';
+function ok(el){return !el.closest(SKIP)&&!el.closest('[data-fx-off]')}
+// split headings
+function split(h){if(h.dataset.fwfx)return;h.dataset.fwfx=1;var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=D.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(D.createTextNode(t));return}var w=D.createElement('span');w.className='fwfx-w';var s=D.createElement('span');s.textContent=t;s.style.transitionDelay=(i++*0.04)+'s';w.appendChild(s);f.appendChild(w)});c.parentNode.replaceChild(f,c)}else if(c.nodeType===1&&!/^(SVG|IMG|BR)$/i.test(c.tagName))walk(c)})})(h);h.classList.add('fwfx-h');io.observe(h)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target._fwImg||e.target;t.classList.add('fwfx-in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+var par=[];
+function scan(root){
+ (root.querySelectorAll?root:D).querySelectorAll('h1,h2').forEach(function(h){if(ok(h)&&!h.closest('.sw,.split')&&h.textContent.trim().length<140&&!h.querySelector('.wd,.ln,.fwfx-w'))split(h)});
+ (root.querySelectorAll?root:D).querySelectorAll('img').forEach(function(im){if(im.dataset.fwfx||!ok(im))return;im.dataset.fwfx=1;var go=function(){var r=im.getBoundingClientRect();if(r.width<240||r.height<160)return;if(getComputedStyle(im).position==='fixed')return;
+   if(!im.closest('.rvg,.panel,.hbg,.fb,.px')){var w=im.parentElement;if(w&&!w._fwImg){w._fwImg=im;im.classList.add('fwfx-i');io.observe(w)}}
+   var p=im.parentElement;if(p&&p.clientHeight>innerHeight*.45&&getComputedStyle(p).overflow!=='visible'&&getComputedStyle(im).transform==='none'&&!im.closest('.px,.hbg')&&!cfg.noParallax){par.push(im);im.style.willChange='transform'}};
+   if(im.complete)go();else im.addEventListener('load',go,{once:true})})}
+// preloader
+var pre=null;if(!cfg.noPreload&&!sessionStorage.getItem('fwfx-pre')){sessionStorage.setItem('fwfx-pre',1);pre=D.createElement('div');pre.className='fwfx-pre';pre.style.setProperty('--fwfx-bg',cfg.preBg||'#0B0B0C');var nm=(cfg.name||D.title.split(/[·|–-]/)[0]).trim();pre.innerHTML='<span>'+nm.replace(/[<&]/g,'')+'</span><b>0</b>';D.body.appendChild(pre);var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);pre.querySelector('b').textContent=Math.round(e*100);if(k<1)requestAnimationFrame(f);else{pre.classList.add('out');setTimeout(function(){pre.remove()},1000)}})(t0)}
+// wipe on route change
+var wipe=D.createElement('div');wipe.className='fwfx-wipe';D.body.appendChild(wipe);
+var prog=D.createElement('div');prog.className='fwfx-prog';D.body.appendChild(prog);
+var lastH=location.hash;function rt(){var h=location.hash;if(cfg.wipe!==false&&/^#\//.test(h)&&h!==lastH){wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go')}lastH=h}addEventListener('hashchange',rt);['pushState','replaceState'].forEach(function(k){var o=history[k];history[k]=function(){var r=o.apply(this,arguments);rt();return r}});
+function setAc(){var a=ac();wipe.style.background=a;prog.style.background=a;cur.style.background=a}
+// cursor
+var cur=D.createElement('div');cur.className='fwfx-cur';cur.innerHTML='<i>Xem</i>';D.body.appendChild(cur);setAc();
+if(cfg.noCursor)cur.remove();if(!cfg.noCursor&&matchMedia('(pointer:fine)').matches){var x=-99,y=-99,cx=-99,cy=-99;addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY});(function lp(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;cur.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(lp)})();
+ D.addEventListener('pointerover',function(e){var im=e.target.closest&&e.target.closest('img,figure,[data-cursor]');var big=!!(im&&ok(im)&&(im.tagName!=='IMG'||im.getBoundingClientRect().width>200)&&(im.closest('a,button,[data-open],[role=button]')||im.dataset.cursor));cur.classList.toggle('big',big);cur.firstChild.textContent=(im&&im.dataset&&im.dataset.cursor)||'Xem'});
+ D.addEventListener('pointermove',function(e){var b=e.target.closest&&e.target.closest('.btn,.btn-p,.cta a');if(!b||!ok(b)||b.offsetWidth>420)return;var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.15)+'px,'+((e.clientY-r.top-r.height/2)*.25)+'px)';b.style.transition='transform .2s';if(!b._fw){b._fw=1;b.addEventListener('pointerleave',function(){b.style.transform=''})}})}
+// scroll loop
+function onS(){var h=D.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+ par=par.filter(function(im){return D.contains(im)});par.forEach(function(im){var b=im.parentElement.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;var k=(b.top+b.height/2-innerHeight/2)/innerHeight;im.style.transform='scale(1.14) translateY('+(k*-7).toFixed(2)+'%)'})}
+addEventListener('scroll',function(){requestAnimationFrame(onS)},{passive:true});
+// observe dynamic content (SPA)
+var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){scan(D.body);setAc();onS()},60)}).observe(D.body,{childList:true,subtree:true});
+scan(D.body);onS();
+})();
+</script>
+
+</body>
+</html>

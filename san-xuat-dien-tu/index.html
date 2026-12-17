@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Bản dựng thử: website nhà máy EMS, năng lực SMT, chứng chỉ, form báo giá kèm file Gerber/BOM.">
+<meta property="og:type" content="website"><meta property="og:title" content="TRAMI Electronics · Lắp ráp bo mạch điện tử PCBA · FwdLab"><meta property="og:description" content="Bản dựng thử: website nhà máy EMS, năng lực SMT, chứng chỉ, form báo giá kèm file Gerber/BOM.">
+<meta property="og:url" content="https://iammrt.github.io/fwdlab-demo/san-xuat-dien-tu/"><meta property="og:image" content="https://iammrt.github.io/fwdlab-demo/san-xuat-dien-tu/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TRAMI Electronics · Lắp ráp bo mạch điện tử PCBA · bản dựng thử FwdLab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M8 10h16M16 10v13' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='23' r='3' fill='%231F4BFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{--bg:#fff;--sf:#F3F4F5;--ink:#0D0E10;--mu:#5C6066;--ln:rgba(13,14,16,.12);--ac:#1F4BFF;--acs:#EBEFFF;--r:8px}
+*{box-sizing:border-box}html,body{margin:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}a{color:inherit}
+img{display:block;max-width:100%}:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:4px}
+.mono{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.w{max-width:1360px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* topbar */
+.util{background:var(--ink);color:rgba(255,255,255,.75);font-size:13px}
+.util .w{display:flex;gap:22px;align-items:center;height:36px}.util a{text-decoration:none}.util a:hover{color:#fff}.util .sp{flex:1}
+.util b{color:#fff;font-weight:500}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.sc{border-color:var(--ln)}
+header .w{display:flex;align-items:center;height:72px;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{height:30px;width:auto}
+.logo .wm{font-weight:600;font-size:19px;letter-spacing:.06em}.logo .wm span{font-weight:400;color:var(--mu);letter-spacing:0;font-size:14px;margin-left:6px}
+nav.mn{display:flex;gap:26px;font-size:15px;margin-left:18px}nav.mn a{text-decoration:none;color:#33363B;white-space:nowrap}nav.mn a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:7px}
+header .sp{flex:1}
+.lang{font-size:14px;color:var(--mu);white-space:nowrap}.lang b{color:var(--ink);font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:var(--r);font-weight:500;font-size:15px;background:var(--ink);color:#fff;text-decoration:none;white-space:nowrap;transition:background .15s}
+.btn:hover{background:var(--ac)}.btn.ac{background:var(--ac)}.btn.ac:hover{background:#163BD6}
+.btn.ln{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.btn.ln:hover{background:var(--sf)}
+.btn.wl{background:#fff;color:var(--ink)}.btn.wl:hover{background:var(--acs)}
+.btn.sm{height:40px;padding:0 16px;font-size:14px}
+.mb{display:none;width:44px;height:44px;place-items:center}
+/* hero */
+.hero{padding:clamp(40px,6vw,80px) 0 0}
+.hero h1{font-size:clamp(46px,7.6vw,124px);line-height:.95;letter-spacing:-.045em;font-weight:600;margin:0;max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.hrow{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:34px}
+.hrow p{font-size:clamp(17px,1.4vw,20px);color:#2E3136;max-width:46ch;margin:0}
+.hrow .cta{display:flex;gap:10px;flex-wrap:wrap}
+.himg{position:relative;margin-top:clamp(36px,5vw,64px);border-radius:12px;overflow:hidden;aspect-ratio:21/9}
+.himg img{width:100%;height:100%;object-fit:cover}
+.spec{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(13,14,16,.78);backdrop-filter:blur(8px);color:#fff}
+.spec div{padding:18px 22px;border-left:1px solid rgba(255,255,255,.14)}.spec div:first-child{border-left:0}
+.spec b{display:block;font-size:clamp(22px,2.2vw,32px);font-weight:500;letter-spacing:-.02em}.spec span{font-size:13px;color:rgba(255,255,255,.7)}
+/* clients strip */
+.trust{display:flex;align-items:center;gap:clamp(22px,4vw,56px);padding:34px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap;color:var(--mu);font-size:14px}
+.trust .c{display:flex;gap:10px;align-items:center;color:var(--ink);font-weight:500}
+.trust .c svg{width:20px;height:20px;stroke:var(--ac);fill:none;stroke-width:1.8}
+/* sections */
+.sec{padding:clamp(80px,10vw,144px) 0}
+.lb{font-size:15px;color:var(--mu);margin:0 0 16px}
+h2{font-size:clamp(36px,4.8vw,72px);line-height:1;letter-spacing:-.04em;font-weight:600;margin:0;max-width:15ch}
+.lead{font-size:19px;color:#2E3136;max-width:50ch;margin:22px 0 0}
+.sh{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+/* services tabs */
+.svc{display:grid;grid-template-columns:360px 1fr;gap:clamp(28px,5vw,72px);margin-top:56px;border-top:1px solid var(--ink)}
+.tabs{display:flex;flex-direction:column}
+.tabs button{display:grid;grid-template-columns:1fr auto;gap:10px;text-align:left;padding:20px 0;border-bottom:1px solid var(--ln);font-size:clamp(19px,1.6vw,23px);color:#7A7E84;transition:color .15s}
+.tabs button span{font-size:13px;color:var(--mu)}.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink)}.tabs button[aria-selected=true]::after{content:"";grid-column:1/-1;height:2px;background:var(--ac);margin-top:14px;margin-bottom:-21px}
+.panel{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;padding-top:28px}
+.panel img{border-radius:10px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.panel h3{font-size:30px;letter-spacing:-.02em;font-weight:500;margin:0 0 12px}.panel p{color:#2E3136;margin:0 0 22px}
+.kv{border-top:1px solid var(--ln)}.kv div{display:grid;grid-template-columns:1fr auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:15px}.kv dt{color:var(--mu)}.kv dd{margin:0;text-align:right}
+/* macro */
+.fb{position:relative;height:min(78vh,760px);overflow:hidden}.fb img{width:100%;height:100%;object-fit:cover}
+.fb .tx{position:absolute;left:0;right:0;bottom:clamp(28px,5vw,64px);color:#fff}
+.fb h2{color:#fff;max-width:17ch}
+/* capability table */
+.cap{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.cap table{width:100%;border-collapse:collapse;font-size:15.5px}
+.cap caption{text-align:left;font-weight:500;font-size:17px;padding:0 0 12px;border-bottom:1px solid var(--ink)}
+.cap th{text-align:left;font-weight:400;color:var(--mu);padding:12px 0;border-bottom:1px solid var(--ln);width:52%}
+.cap td{padding:12px 0;border-bottom:1px solid var(--ln);text-align:right}
+/* industries */
+.ind{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.ind figure{margin:0}.ind img{border-radius:10px;width:100%;aspect-ratio:3/4;object-fit:cover}
+.ind figure:nth-child(even){margin-top:56px}
+.ind h3{font-size:20px;font-weight:500;margin:14px 0 4px}.ind p{margin:0;font-size:14.5px;color:var(--mu)}
+/* process */
+.dk{background:var(--ink);color:#fff}.dk .lb{color:rgba(255,255,255,.55)}.dk .lead{color:rgba(255,255,255,.78)}
+.proc{display:grid;grid-template-columns:repeat(6,1fr);margin-top:64px;border-top:1px solid rgba(255,255,255,.22)}
+.proc li{list-style:none;padding:22px 22px 0 0;position:relative}
+.proc li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--ac)}
+.proc b{display:block;font-weight:400;font-size:13px;color:rgba(255,255,255,.5);margin-bottom:22px}
+.proc h3{font-size:20px;font-weight:500;margin:0 0 8px}.proc p{margin:0;font-size:14.5px;color:rgba(255,255,255,.7)}
+.proc ol{padding:0;margin:0;display:contents}
+/* factory gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:56px}
+.gal figure{margin:0}.gal img{border-radius:10px;width:100%;height:100%;object-fit:cover}
+.gal .a{grid-row:1/3}.gal .a img{min-height:560px}.gal .b img,.gal .c img,.gal .d img,.gal .e img{aspect-ratio:4/3}
+figcaption{font-size:13px;color:var(--mu);margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;border-top:1px solid var(--ink)}
+.facts div{padding:22px 22px 0 0}.facts b{display:block;font-size:clamp(30px,3vw,44px);font-weight:500;letter-spacing:-.03em}.facts span{font-size:14.5px;color:var(--mu)}
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:48px;border-top:1px solid var(--ln)}
+.certs div{padding:20px 18px 20px 0;border-bottom:1px solid var(--ln)}.certs b{font-weight:500;display:block}.certs span{font-size:14px;color:var(--mu)}
+/* RFQ */
+.rfq{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,6vw,96px)}
+.rfq aside p{color:#2E3136}
+.ch{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--ln)}
+.ch li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--ln);align-items:center;text-decoration:none}
+.ch li a{display:flex;gap:14px;align-items:center;text-decoration:none;width:100%}
+.ch i{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:13px;color:#fff;flex:none}
+.ch small{display:block;color:var(--mu);font-size:13.5px}
+form .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:block;font-size:14px;color:#2E3136;margin:18px 0 6px}
+.in{width:100%;height:50px;border:1px solid rgba(13,14,16,.22);border-radius:var(--r);padding:0 14px;font-size:16px;background:#fff}
+textarea.in{height:auto;padding:12px 14px;resize:vertical}
+.in:focus{border-color:var(--ink);outline:0;box-shadow:0 0 0 3px rgba(31,75,255,.16)}.in[aria-invalid=true]{border-color:#D12E2E}
+.err{color:#D12E2E;font-size:13px;min-height:18px;margin-top:4px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{border:1px solid rgba(13,14,16,.22);border-radius:var(--r);padding:9px 14px;font-size:14.5px}.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.drop{border:1.5px dashed rgba(13,14,16,.3);border-radius:10px;padding:22px;text-align:center;font-size:14.5px;color:var(--mu);cursor:pointer;transition:.15s}
+.drop:hover,.drop.ov{border-color:var(--ac);background:var(--acs);color:var(--ink)}
+.drop b{color:var(--ink);font-weight:500}
+.files{list-style:none;padding:0;margin:10px 0 0;font-size:14px}.files li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--ln)}
+.files button{color:var(--mu)}
+.ok{background:var(--acs);border-radius:12px;padding:30px}
+.ok h3{font-size:30px;font-weight:500;letter-spacing:-.02em;margin:0 0 8px}
+.est{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:10px;overflow:hidden;margin:18px 0 6px}
+.est div{background:#fff;padding:14px}.est b{display:block;font-size:22px;font-weight:500}.est span{font-size:13px;color:var(--mu)}
+/* map */
+.map{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:56px}
+.mapbox{border-radius:12px;background:var(--sf);position:relative;overflow:hidden;min-height:380px}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.addr{display:grid;gap:0;border-top:1px solid var(--ink)}.addr div{padding:18px 0;border-bottom:1px solid var(--ln)}.addr b{display:block;font-weight:500;margin-bottom:4px}.addr span{color:var(--mu);font-size:15px}
+/* footer */
+footer{background:var(--ink);color:rgba(255,255,255,.72);padding:88px 0 110px;font-size:14.5px}
+footer .big{color:#fff;font-size:clamp(44px,8vw,128px);line-height:.92;letter-spacing:-.05em;font-weight:600;margin:0 0 64px}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font-weight:500;margin:0 0 12px;font-size:14.5px}footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:#fff}
+footer .legal{border-top:1px solid rgba(255,255,255,.16);margin-top:56px;padding-top:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.5)}
+/* dock */
+.dock{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;flex-direction:column;gap:10px}
+.dock a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.dock a:hover{transform:translateY(-2px)}
+.zl{background:#0068FF}.ph{background:var(--ink)}.ms{background:#0A7CFF}
+.bar{display:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:8px;font-size:14.5px;opacity:0;transition:.25s;z-index:90;pointer-events:none;max-width:92vw}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1080px){.proc{grid-template-columns:repeat(3,1fr);row-gap:36px}.certs{grid-template-columns:repeat(3,1fr)}.spec{grid-template-columns:repeat(3,1fr)}.spec div:nth-child(n+4){display:none}}
+@media (max-width:1100px){
+ nav.mn{display:none;position:absolute;left:0;right:0;top:72px;background:#fff;flex-direction:column;gap:16px;padding:20px clamp(18px,4vw,48px) 28px;margin:0;border-bottom:1px solid var(--ln);font-size:19px}nav.mn.on{display:flex}
+ .mb{display:grid}.lang{display:none}
+}
+@media (max-width:900px){
+ .util .hide{display:none}header .btn{display:none}
+ .hrow,.sh,.svc,.panel,.cap,.rfq,.map{grid-template-columns:1fr}.himg{aspect-ratio:4/5}.spec{grid-template-columns:1fr 1fr}.spec div:nth-child(n+3){display:none}.spec div:nth-child(3){border-left:0}
+ .tabs{flex-direction:row;overflow-x:auto;gap:22px;border-bottom:1px solid var(--ln)}.tabs button{white-space:nowrap;border:0;font-size:17px}.tabs button span{display:none}.tabs button[aria-selected=true]::after{margin-bottom:-20px}
+ .panel img{aspect-ratio:4/3}
+ .ind{grid-template-columns:1fr 1fr}.ind figure:nth-child(even){margin-top:36px}
+ .proc{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}.gal .a{grid-column:1/-1;grid-row:auto}.gal .a img{min-height:0;aspect-ratio:4/3}
+ .facts{grid-template-columns:1fr 1fr;row-gap:24px}.certs{grid-template-columns:1fr 1fr}
+ form .g2{grid-template-columns:1fr}footer .cols{grid-template-columns:1fr 1fr}
+ .dock{display:none}
+ .bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--ln);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+ .bar a{height:46px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;gap:6px;font-weight:500;font-size:14.5px;text-decoration:none}
+ .bar .z{background:#0068FF;color:#fff}.bar .c{box-shadow:inset 0 0 0 1px var(--ink)}.bar .q{background:var(--ink);color:#fff}
+ footer{padding-bottom:120px}.est{grid-template-columns:1fr}
+}
+@media (max-width:520px){.proc,.facts,.ind{grid-template-columns:1fr}.ind figure:nth-child(even){margin-top:0}.certs{grid-template-columns:1fr}.util .w{gap:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ===== motion layer ===== */
+.hx{position:relative;min-height:calc(100svh - 108px);background:#08090B;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hbg{position:absolute;inset:0}.hbg img{width:100%;height:100%;object-fit:cover;opacity:.42;transform:scale(1.12);filter:saturate(.6)}
+.hx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.2) 0%,rgba(8,9,11,.55) 55%,#08090B 100%);pointer-events:none}
+.traces{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.traces path{fill:none;stroke:#1F4BFF;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.traces path.dim{stroke:rgba(255,255,255,.16);stroke-width:1}
+.traces circle{fill:#08090B;stroke:#1F4BFF;stroke-width:1.6;transform-box:fill-box;transform-origin:center}
+.traces circle.on{fill:#7D97FF;filter:drop-shadow(0 0 6px #1F4BFF)}
+.hin{position:relative;z-index:2;padding-top:clamp(60px,10vh,120px);padding-bottom:28px}
+.eye{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.7);margin:0 0 26px}
+.eye .dot{width:8px;height:8px;border-radius:50%;background:#1F4BFF;box-shadow:0 0 0 4px rgba(31,75,255,.25);animation:pl 2s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 9px rgba(31,75,255,0)}}
+.hx h1{font-size:clamp(48px,8.6vw,150px);line-height:.92;letter-spacing:-.05em;font-weight:600;margin:0}
+.hx h1 em{font-style:normal;color:#5C7CFF}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}.ln>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.19,1,.22,1)}
+.is-in .ln>span,.ln.is-in>span{transform:none}
+.split .ln:nth-child(2)>span{transition-delay:.08s}.split .ln:nth-child(3)>span{transition-delay:.16s}
+.hx .hrow{margin-top:40px}.hx .hrow p{color:rgba(255,255,255,.75)}
+.btn.gh{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}.btn.gh:hover{background:#fff;color:#08090B}
+.btn{position:relative;overflow:hidden}.btn>span{position:relative;z-index:1}
+.btn.ac::before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .45s cubic-bezier(.19,1,.22,1)}
+.btn.ac:hover{background:var(--ac)}.btn.ac:hover::before{transform:none}.btn.ac:hover>span{color:#08090B}
+.hx .spec{position:relative;z-index:2;background:none;backdrop-filter:none;border-top:1px solid rgba(255,255,255,.14);margin:0 clamp(18px,4vw,48px)}
+.hx .spec div{padding:22px 22px 26px 0;border-left:0}.hx .spec div+div{padding-left:22px;border-left:1px solid rgba(255,255,255,.12)}
+.scr{position:absolute;right:clamp(18px,4vw,48px);top:clamp(60px,10vh,120px);z-index:2;width:26px;height:42px;border:1px solid rgba(255,255,255,.4);border-radius:13px}
+.scr span{position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;background:#fff;border-radius:2px;animation:sc 1.8s infinite}
+@keyframes sc{60%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.19,1,.22,1)}.rv.is-in,.is-in .rv{opacity:1;transform:none}
+.hx .rv{transition-delay:.45s}.hx .spec.rv{transition-delay:.6s}
+/* marquee */
+.mq{background:#08090B;color:#fff;overflow:hidden;border-top:1px solid rgba(255,255,255,.08);padding:22px 0}
+.mqt{display:flex;width:max-content;gap:40px;align-items:center;animation:mq 38s linear infinite;font-size:clamp(30px,4vw,64px);font-weight:600;letter-spacing:-.04em;white-space:nowrap}
+.mqt span:nth-child(4n+3){color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55)}
+.mqt i{width:14px;height:14px;border-radius:50%;background:#1F4BFF;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* word reveal */
+.sw .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.sw .wd>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.19,1,.22,1)}
+.sw.is-in .wd>span{transform:none}
+/* image clip reveal + parallax */
+.rvg figure,.panel img,.ct-img{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s cubic-bezier(.19,1,.22,1)}
+.rvg.is-in figure,.panel.is-in img{clip-path:inset(0 0 0 0)}
+.rvg figure:nth-child(2){transition-delay:.1s}.rvg figure:nth-child(3){transition-delay:.2s}.rvg figure:nth-child(4){transition-delay:.3s}.rvg figure:nth-child(5){transition-delay:.4s}
+.ind figure,.gal figure{overflow:hidden;border-radius:10px}.ind img,.gal img{transition:transform 1.2s cubic-bezier(.19,1,.22,1)}
+.ind figure:hover img,.gal figure:hover img{transform:scale(1.06)}
+.ind figure{overflow:visible}.ind figure>img{border-radius:10px}
+.px img{transform:scale(1.18);will-change:transform}
+.fb .tx h2{text-shadow:0 2px 40px rgba(0,0,0,.4)}
+.fb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.55));pointer-events:none}.fb .tx{z-index:1}
+.rvt tr{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}.rvt.is-in tr{opacity:1;transform:none}
+/* horizontal process */
+.hs{position:relative;height:340vh}
+.hsin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,6vh,72px)}
+.hshead{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;width:100%}
+.track{position:relative;display:flex;gap:28px;padding:0 clamp(18px,4vw,48px);will-change:transform;width:max-content}
+.wire{position:absolute;left:0;top:-22px;width:100%;height:40px;overflow:visible}
+.wire path{stroke:#1F4BFF;stroke-width:2;fill:none}
+.st{width:clamp(280px,28vw,420px);flex:none;border-top:1px solid rgba(255,255,255,.2);padding-top:22px;position:relative}
+.st::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:#08090B;border:2px solid #1F4BFF}
+.st .n{display:block;font-size:clamp(70px,8vw,128px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35);margin-bottom:22px}
+.st.on .n{color:#fff;-webkit-text-stroke:0}.st .n{transition:color .5s}
+.st b{display:block;font-weight:400;font-size:13px;color:rgba(255,255,255,.5);margin-bottom:10px}
+.st h3{font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.02em;margin:0 0 8px}.st p{margin:0;color:rgba(255,255,255,.68);max-width:32ch}
+.dk{background:#08090B}
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:100;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#1F4BFF;transition:width .3s,height .3s,margin .3s,background .3s;display:none;align-items:center;justify-content:center;mix-blend-mode:normal}
+.cur span{font-size:12px;font-weight:500;color:#fff;opacity:0;transition:opacity .2s}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:rgba(31,75,255,.92)}.cur.big span{opacity:1}
+@media (pointer:fine){.cur{display:flex}}
+#bigw .ln>span{transition-duration:1.4s}#bigw .ln:nth-child(2)>span{transition-delay:.1s}
+header{transition:transform .45s cubic-bezier(.19,1,.22,1),border-color .2s}header.hide{transform:translateY(-100%)}
+@media (max-width:900px){
+ .hs{height:auto}.hsin{position:relative;height:auto;padding:90px 0}.hshead{grid-template-columns:1fr}
+ .track{flex-direction:column;width:auto;transform:none!important;gap:40px}.wire{display:none}.st{width:auto}.st .n{color:#fff;-webkit-text-stroke:0;font-size:64px}
+ .hx .spec{grid-template-columns:1fr 1fr}.scr{display:none}.hx h1{font-size:clamp(38px,10.5vw,64px)}
+}
+@media (prefers-reduced-motion:reduce){
+ .ln>span,.sw .wd>span{transform:none!important}.rv{opacity:1;transform:none}.rvg figure,.panel img{clip-path:none}.rvt tr{opacity:1;transform:none}
+ .mqt{animation:none}.px img{transform:none}.traces{display:none}.cur{display:none!important}
+ .hs{height:auto}.hsin{position:relative;height:auto;padding:90px 0}.track{flex-wrap:wrap;width:auto;transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="fwlab">Bản dựng thử của FwdLab · ảnh minh hoạ · Muốn làm web như này? <a href="https://zalo.me/0896207741" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap">Zalo FwdLab 0896 207 741</a></div>
+<div class="util"><div class="w"><span class="hide">KCN Quang Châu, Bắc Giang</span><span class="hide">Thứ 2 – Thứ 7 · 7:30–17:30</span><span class="sp"></span><a href="tel:02043688168">Hotline <b class="mono">0204 3688 168</b></a><a href="mailto:sales@trami-ems.vn" class="hide">sales@trami-ems.vn</a></div></div>
+<header id="hdr"><div class="w">
+ <a class="logo" href="#top" aria-label="TRAMI Electronics, về đầu trang"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0D0E10"/><path d="M10 12.5h20M20 12.5v11.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="28.5" r="3.6" fill="#1F4BFF"/><circle cx="20" cy="28.5" r="1.3" fill="#fff"/></svg><span class="wm">TRAMI<span>Electronics</span></span></a>
+ <nav class="mn" id="mn" aria-label="Điều hướng chính"><a href="#dich-vu">Dịch vụ</a><a href="#nang-luc">Năng lực</a><a href="#nganh">Lĩnh vực</a><a href="#nha-may">Nhà máy</a><a href="#lien-he">Liên hệ</a></nav>
+ <span class="sp"></span><span class="lang" aria-label="Ngôn ngữ"><b>VI</b> / EN</span><a class="btn sm" href="#bao-gia">Gửi yêu cầu báo giá</a>
+ <button class="mb" id="mbtn" aria-label="Mở menu" aria-expanded="false" aria-controls="mn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D0E10" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+</div></header>
+
+<main id="top">
+<section class="hx" id="hx">
+ <div class="hbg"><img src="anh/pnp.jpg" alt="Đầu gắp linh kiện trên dây chuyền SMT" fetchpriority="high"></div>
+ <svg class="traces" id="traces" aria-hidden="true"></svg>
+ <div class="w hin">
+  <p class="eye rv"><span class="dot"></span>Nhà máy EMS · Bắc Giang, Việt Nam</p>
+  <h1 class="split"><span class="ln"><span>Lắp ráp bo mạch</span></span><span class="ln"><span>điện tử, <em>đúng chuẩn</em></span></span><span class="ln"><span>từ mẫu đầu tiên</span></span></h1>
+  <div class="hrow rv"><p>Từ 10 bo mẫu đến 2 triệu điểm hàn mỗi ngày. Kiểm tra AOI, X-ray và thử chức năng 100% trước khi xuất xưởng.</p>
+  <div class="cta"><a class="btn ac mg" href="#bao-gia"><span>Báo giá trong 24 giờ</span></a><a class="btn gh mg" href="#nang-luc"><span>Xem năng lực SMT</span></a></div></div>
+ </div>
+ <div class="spec rv"><div><b class="mono" data-c="6">0</b><span>dây chuyền SMT</span></div><div><b class="mono">01005</b><span>linh kiện nhỏ nhất</span></div><div><b class="mono">0,35 mm</b><span>bước chân BGA</span></div><div><b class="mono" data-c="99.6" data-d="1" data-s="%">0</b><span>tỷ lệ đạt lần đầu</span></div><div><b class="mono" data-c="48" data-s=" h">0</b><span>giao bo mẫu nhanh</span></div></div>
+ <a class="scr" href="#dich-vu" aria-label="Cuộn xuống"><span></span></a>
+</section>
+<div class="mq" aria-hidden="true"><div class="mqt"><span>SMT</span><i></i><span>THT</span><i></i><span>AOI 3D</span><i></i><span>X-ray</span><i></i><span>ICT</span><i></i><span>FCT</span><i></i><span>Box build</span><i></i><span>Conformal coating</span><i></i><span>NPI 48h</span><i></i><span>SMT</span><i></i><span>THT</span><i></i><span>AOI 3D</span><i></i><span>X-ray</span><i></i><span>ICT</span><i></i><span>FCT</span><i></i><span>Box build</span><i></i><span>Conformal coating</span><i></i><span>NPI 48h</span><i></i></div></div>
+<div class="w"><div class="trust"><span>Đạt chuẩn</span>
+  <span class="c"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>ISO 9001:2015</span>
+  <span class="c"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>IATF 16949</span>
+  <span class="c"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>ISO 13485</span>
+  <span class="c"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>IPC-A-610 Class 3</span>
+  <span class="c"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>RoHS · REACH</span></div>
+</div></div>
+
+<section class="sec" id="dich-vu"><div class="w">
+ <div class="sh"><div><p class="lb">Dịch vụ</p><h2 class="sw">Một đầu mối, từ file Gerber đến thùng hàng</h2></div><p class="lead">Khách gửi thiết kế, TRAMI lo mua linh kiện, lắp ráp, kiểm thử, đóng gói và làm thủ tục xuất khẩu. Một kỹ sư dự án theo đơn hàng từ đầu đến cuối.</p></div>
+ <div class="svc"><div class="tabs" role="tablist" aria-label="Dịch vụ" id="tabs"></div><div id="panel" role="tabpanel"></div></div>
+</div></section>
+
+<section class="fb px"><img src="anh/chip.jpg" alt="Cận cảnh vi mạch và linh kiện dán trên bo mạch" loading="lazy"><div class="tx"><div class="w"><h2 class="sw">Mỗi điểm hàn đều có ảnh AOI lưu theo số serial</h2></div></div></section>
+
+<section class="sec" id="nang-luc"><div class="w">
+ <div class="sh"><div><p class="lb">Năng lực kỹ thuật</p><h2 class="sw">Thông số dây chuyền</h2></div><p class="lead">Gửi file Gerber và BOM, kỹ sư DFM kiểm tra khả năng sản xuất miễn phí trong 24 giờ, báo trước điểm có thể gây lỗi.</p></div>
+ <div class="cap rvt">
+  <table><caption>Lắp ráp SMT</caption><tbody>
+   <tr><th scope="row">Máy gắp đặt</th><td>Fuji NXT III, Yamaha YSM20R</td></tr>
+   <tr><th scope="row">Tốc độ gắp đặt</th><td class="mono">95.000 CPH / line</td></tr>
+   <tr><th scope="row">Linh kiện nhỏ nhất</th><td class="mono">01005 (0,4 × 0,2 mm)</td></tr>
+   <tr><th scope="row">BGA, QFN</th><td class="mono">bước 0,35 mm</td></tr>
+   <tr><th scope="row">Kích thước bo</th><td class="mono">50×50 – 510×460 mm</td></tr>
+   <tr><th scope="row">In kem hàn, kiểm tra kem</th><td>DEK Horizon, SPI 3D Koh Young</td></tr>
+   <tr><th scope="row">Lò reflow</th><td>Heller 10 vùng, khí N₂</td></tr></tbody></table>
+  <table><caption>THT, kiểm thử, hoàn thiện</caption><tbody>
+   <tr><th scope="row">Hàn xuyên lỗ</th><td>Hàn sóng, hàn chọn lọc</td></tr>
+   <tr><th scope="row">Kiểm tra quang học</th><td>AOI 3D sau reflow, 100% bo</td></tr>
+   <tr><th scope="row">X-ray</th><td>Kiểm tra BGA, QFN, void</td></tr>
+   <tr><th scope="row">Kiểm thử điện</th><td>ICT, flying probe, FCT theo jig khách</td></tr>
+   <tr><th scope="row">Phủ bảo vệ</th><td>Conformal coating tự động</td></tr>
+   <tr><th scope="row">Truy xuất</th><td>Mã serial laser, MES theo từng bo</td></tr>
+   <tr><th scope="row">Đơn hàng nhỏ nhất</th><td class="mono">10 bo (mẫu NPI)</td></tr></tbody></table>
+ </div>
+</div></section>
+
+<section class="sec" id="nganh" style="padding-top:0"><div class="w">
+ <p class="lb">Lĩnh vực</p><h2 class="sw">Bo mạch cho thiết bị cần chạy bền</h2>
+ <div class="ind rvg">
+  <figure><img src="anh/proto.jpg" alt="Bo mạch vi điều khiển và nhíp gắp linh kiện" loading="lazy"><h3>IoT và nhà thông minh</h3><p>Cảm biến, gateway, khoá cửa, công tắc thông minh.</p></figure>
+  <figure><img src="anh/smd.jpg" alt="Cận cảnh tụ điện dán trên bo mạch xanh" loading="lazy"><h3>Điện tử ô tô, xe điện</h3><p>Bo điều khiển, sạc, đèn LED theo IATF 16949.</p></figure>
+  <figure><img src="anh/clean.jpg" alt="Kỹ sư mặc đồ phòng sạch vận hành thiết bị" loading="lazy"><h3>Thiết bị y tế</h3><p>Lắp trong phòng sạch, hồ sơ theo ISO 13485.</p></figure>
+  <figure><img src="anh/repair.jpg" alt="Kỹ thuật viên lắp ráp máy chủ" loading="lazy"><h3>Công nghiệp, viễn thông</h3><p>Bo nguồn, PLC, thiết bị mạng, box build hoàn chỉnh.</p></figure>
+ </div>
+</div></section>
+
+<section class="hs dk" id="quy-trinh"><div class="hsin"><div class="w hshead"><div><p class="lb">Quy trình</p><h2 class="sw">Đơn hàng đi qua 6 bước, bước nào cũng có báo cáo</h2></div><p class="lead">Khách theo dõi tiến độ trên cổng khách hàng và nhận báo cáo chất lượng kèm mỗi lô.</p></div>
+<div class="track" id="track"><svg class="wire" viewBox="0 0 2400 40" preserveAspectRatio="none" aria-hidden="true"><path id="wirep" d="M0 20 H2400" /></svg><article class="st"><span class="n mono">01</span><b>Bước 1 · 24 giờ</b><h3>Nhận file, báo giá</h3><p>Gerber, BOM, bản vẽ lắp. Báo giá chi tiết theo số lượng.</p></article><article class="st"><span class="n mono">02</span><b>Bước 2 · 1–2 ngày</b><h3>Kiểm tra DFM</h3><p>Rà thiết kế, đề xuất chỉnh trước khi làm stencil.</p></article><article class="st"><span class="n mono">03</span><b>Bước 3 · 3–15 ngày</b><h3>Mua linh kiện</h3><p>Từ nhà phân phối chính hãng, có chứng từ xuất xứ.</p></article><article class="st"><span class="n mono">04</span><b>Bước 4 · 48 giờ</b><h3>Bo mẫu NPI</h3><p>Khách duyệt mẫu và báo cáo FAI trước khi chạy loạt.</p></article><article class="st"><span class="n mono">05</span><b>Bước 5</b><h3>Sản xuất loạt</h3><p>SMT, THT, AOI, X-ray, ICT, FCT theo kế hoạch.</p></article><article class="st"><span class="n mono">06</span><b>Bước 6</b><h3>Đóng gói, giao hàng</h3><p>Túi chống tĩnh điện, giao nội địa hoặc xuất khẩu.</p></article></div></div></section>
+
+<section class="sec" id="nha-may"><div class="w">
+ <div class="sh"><div><p class="lb">Nhà máy</p><h2 class="sw">12.000 m² tại Bắc Giang, cách Hà Nội 45 phút</h2></div><p class="lead">Nhà xưởng kiểm soát tĩnh điện toàn khu, phòng sạch ISO 7 cho dòng y tế, kho linh kiện có tủ chống ẩm và quản lý MSL.</p></div>
+ <div class="gal rvg">
+  <figure class="a"><img src="anh/worker.jpg" alt="Công nhân vận hành máy trong xưởng" loading="lazy"></figure>
+  <figure class="b"><img src="anh/pnp.jpg" alt="Đầu gắp linh kiện trên máy SMT" loading="lazy"><figcaption>Máy gắp đặt linh kiện</figcaption></figure>
+  <figure class="c"><img src="anh/staff.jpg" alt="Nhân viên kiểm soát chất lượng tại bàn làm việc" loading="lazy"><figcaption>Kiểm soát chất lượng đầu ra</figcaption></figure>
+  <figure class="d" style="grid-column:2/4"><img src="anh/clean.jpg" alt="Khu phòng sạch" loading="lazy" style="aspect-ratio:16/7"><figcaption>Phòng sạch ISO 7</figcaption></figure>
+ </div>
+ <div class="facts"><div><b class="mono" data-c="2015" data-n="1">2015</b><span>thành lập</span></div><div><b class="mono" data-c="450" data-s="+">450+</b><span>kỹ sư và công nhân</span></div><div><b class="mono">2 triệu</b><span>điểm hàn mỗi ngày</span></div><div><b class="mono" data-c="18">18</b><span>quốc gia nhận hàng</span></div></div>
+ <div class="certs"><div><b>ISO 9001:2015</b><span>Quản lý chất lượng</span></div><div><b>IATF 16949</b><span>Linh kiện ô tô</span></div><div><b>ISO 13485</b><span>Thiết bị y tế</span></div><div><b>ISO 14001</b><span>Môi trường</span></div><div><b>IPC-A-610</b><span>Đánh giá mối hàn Class 3</span></div></div>
+</div></section>
+
+<section class="sec" id="bao-gia" style="background:var(--sf)"><div class="w rfq">
+ <aside><p class="lb">Yêu cầu báo giá</p><h2 class="sw">Gửi file, nhận báo giá trong 24 giờ</h2><p class="lead" style="font-size:17px">Thông tin thiết kế của khách được bảo mật theo thoả thuận NDA, ký ngay khi nhận file nếu khách yêu cầu.</p>
+  <ul class="ch">
+   <li><a href="https://zalo.me/" target="_blank" rel="noopener"><i class="zl">Zalo</i><span>Nhắn Zalo kỹ sư kinh doanh<small>Phản hồi trong 15 phút giờ hành chính</small></span></a></li>
+   <li><a href="tel:02043688168"><i class="ph">Gọi</i><span class="mono" style="font-family:inherit">0204 3688 168<small>Thứ 2 – Thứ 7, 7:30–17:30</small></span></a></li>
+   <li><a href="mailto:sales@trami-ems.vn"><i style="background:#5C6066">Mail</i><span>sales@trami-ems.vn<small>Gửi file lớn qua email hoặc link Drive</small></span></a></li>
+  </ul></aside>
+ <div id="rfqbox"></div>
+</div></section>
+
+<section class="sec" id="lien-he"><div class="w">
+ <p class="lb">Liên hệ</p><h2 class="sw">Ghé thăm nhà máy</h2>
+ <div class="map">
+  <div class="mapbox" role="img" aria-label="Sơ đồ vị trí nhà máy tại KCN Quang Châu, Bắc Giang"><svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 300 C120 260 220 250 330 200 S520 110 620 80" stroke="#fff" stroke-width="14" fill="none"/><path d="M-10 300 C120 260 220 250 330 200 S520 110 620 80" stroke="#C9CDD2" stroke-width="2" fill="none" stroke-dasharray="8 8"/><path d="M60 -10 L170 390" stroke="#fff" stroke-width="9" fill="none"/><path d="M420 -10 C400 120 440 260 380 390" stroke="#fff" stroke-width="7" fill="none"/><rect x="282" y="132" width="96" height="62" rx="4" fill="#E2E5E8"/><rect x="200" y="210" width="70" height="44" rx="4" fill="#E2E5E8"/><rect x="392" y="200" width="80" height="52" rx="4" fill="#E2E5E8"/><text x="470" y="72" font-size="13" fill="#5C6066" font-family="Geist,sans-serif">QL1A · Cao tốc Hà Nội – Bắc Giang</text><circle cx="330" cy="163" r="24" fill="#1F4BFF" opacity=".15"/><circle cx="330" cy="163" r="9" fill="#1F4BFF"/><circle cx="330" cy="163" r="3.5" fill="#fff"/><text x="346" y="150" font-size="15" font-weight="600" fill="#0D0E10" font-family="Geist,sans-serif">TRAMI Electronics</text></svg>
+   <a class="btn sm wl" style="position:absolute;left:18px;bottom:18px" href="https://www.google.com/maps/search/?api=1&query=KCN+Quang+Chau+Viet+Yen+Bac+Giang" target="_blank" rel="noopener">Mở Google Maps</a></div>
+  <div class="addr"><div><b>Nhà máy</b><span>Lô C4, KCN Quang Châu, thị xã Việt Yên, tỉnh Bắc Giang</span></div><div><b>Văn phòng kinh doanh</b><span>Tầng 12, toà nhà Thành Công, 80 Dịch Vọng Hậu, Cầu Giấy, Hà Nội</span></div><div><b>Giờ làm việc</b><span>Thứ 2 – Thứ 7, 7:30–17:30. Sản xuất 3 ca, 24/7</span></div><div><b>Hotline · Email</b><span class="mono">0204 3688 168</span> · <span>sales@trami-ems.vn</span></div></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="w"><p class="big" id="bigw"><span class="ln"><span>TRAMI</span></span><span class="ln"><span>Electronics</span></span></p>
+ <div class="cols"><div><p style="max-width:40ch;margin:0">Công ty TNHH Điện tử TRAMI Việt Nam. Lắp ráp bo mạch điện tử PCBA, box build và kiểm thử cho nhà sản xuất thiết bị.</p></div>
+ <div><h4>Dịch vụ</h4><a href="#dich-vu">Lắp ráp SMT</a><a href="#dich-vu">Hàn xuyên lỗ</a><a href="#dich-vu">Box build</a><a href="#dich-vu">Kiểm thử ICT, FCT</a></div>
+ <div><h4>Công ty</h4><a href="#nha-may">Nhà máy</a><a href="#nha-may">Chứng nhận</a><a href="#lien-he">Tuyển dụng</a><a href="#lien-he">Liên hệ</a></div>
+ <div><h4>Kết nối</h4><a href="https://zalo.me/" target="_blank" rel="noopener">Zalo</a><a href="#lien-he">Facebook</a><a href="#lien-he">LinkedIn</a><a href="mailto:sales@trami-ems.vn">sales@trami-ems.vn</a></div></div>
+ <div class="legal"><span>© 2026 Công ty TNHH Điện tử TRAMI Việt Nam</span><span>Chính sách bảo mật · Điều khoản</span></div></div></footer>
+
+<div class="dock" aria-label="Liên hệ nhanh"><a class="zl" href="https://zalo.me/" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a><a class="ph" href="tel:02043688168" aria-label="Gọi hotline"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></a></div>
+<nav class="bar" aria-label="Liên hệ nhanh"><a class="z" href="https://zalo.me/" target="_blank" rel="noopener">Zalo</a><a class="c" href="tel:02043688168">Gọi ngay</a><a class="q" href="#bao-gia">Báo giá 24h</a></nav>
+<div class="cur" id="cur" aria-hidden="true"><span></span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SV=[
+ ['smt','Lắp ráp SMT','PCBA','anh/pnp.jpg','Máy gắp đặt linh kiện trên dây chuyền SMT','Lắp linh kiện dán từ 01005 đến BGA bước 0,35 mm trên 6 dây chuyền tự động. Kiểm tra kem hàn 3D trước reflow, AOI 3D sau reflow cho 100% bo.',[['Dây chuyền','6 line Fuji, Yamaha'],['Công suất','2 triệu điểm hàn/ngày'],['Bo hai mặt, bo dẻo','Có'],['Tỷ lệ đạt lần đầu','99,6%']]],
+ ['tht','Hàn xuyên lỗ','THT','anh/repair.jpg','Kỹ thuật viên lắp linh kiện vào bo mạch','Hàn sóng cho bo nhiều linh kiện cắm, hàn chọn lọc cho bo hỗn hợp SMT và THT, hàn tay cho linh kiện đặc biệt bởi thợ có chứng chỉ IPC J-STD-001.',[['Hàn sóng','2 máy, khí N₂'],['Hàn chọn lọc','Có'],['Thợ hàn tay','Chứng chỉ IPC J-STD-001'],['Phủ bảo vệ','Conformal coating']]],
+ ['box','Lắp ráp thành phẩm','Box build','anh/staff.jpg','Nhân viên kiểm tra sản phẩm tại bàn làm việc','Lắp bo vào vỏ, đi dây, nạp firmware, dán nhãn, đóng hộp theo quy cách của khách. Hàng ra khỏi xưởng là bán được ngay.',[['Đi dây, bó cáp','Có'],['Nạp firmware','Theo phiên bản khách duyệt'],['Đóng gói','Hộp, thùng theo thiết kế khách'],['Giao hàng','Nội địa, xuất khẩu FOB, DAP']]],
+ ['test','Kiểm thử','ICT · FCT','anh/clean.jpg','Kỹ sư vận hành thiết bị kiểm thử','Kiểm tra mạch bằng ICT hoặc flying probe, thử chức năng FCT bằng jig thiết kế riêng, X-ray cho BGA. Kết quả lưu theo số serial từng bo.',[['ICT, flying probe','Có'],['FCT','Thiết kế jig theo sản phẩm'],['X-ray','Kiểm tra void BGA, QFN'],['Burn-in','Theo yêu cầu']]],
+ ['npi','Bo mẫu nhanh','NPI','anh/proto.jpg','Bo mạch mẫu và nhíp gắp vi mạch','Làm bo mẫu từ 10 cái trong 48 giờ khi đủ linh kiện, kèm báo cáo DFM và FAI để chuyển sang sản xuất loạt không phải sửa lại.',[['Số lượng','Từ 10 bo'],['Thời gian','48 giờ khi đủ linh kiện'],['Báo cáo','DFM, FAI'],['Mua linh kiện','Digi-Key, Mouser, Arrow, WPG']]]];
+let cur='smt';
+function tabs(){$('#tabs').innerHTML=SV.map(s=>`<button role="tab" id="t-${s[0]}" aria-controls="panel" aria-selected="${s[0]===cur}" tabindex="${s[0]===cur?0:-1}" data-tab="${s[0]}">${s[1]}<span>${s[2]}</span></button>`).join('');
+ const s=SV.find(x=>x[0]===cur);$('#panel').setAttribute('aria-labelledby','t-'+cur);
+ $('#panel').innerHTML=`<div class="panel"><img src="${s[3]}" alt="${s[4]}"><div><h3>${s[1]}</h3><p>${s[5]}</p><dl class="kv">${s[6].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><p style="margin-top:24px"><a class="btn sm" href="#bao-gia" data-svc="${s[1]}">Báo giá ${s[1].toLowerCase()}</a></p></div></div>`}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){cur=b.dataset.tab;tabs();$('#t-'+cur).focus()}});
+$('#tabs').addEventListener('keydown',e=>{const i=SV.findIndex(x=>x[0]===cur);let n=null;if(['ArrowDown','ArrowRight'].includes(e.key))n=(i+1)%SV.length;if(['ArrowUp','ArrowLeft'].includes(e.key))n=(i-1+SV.length)%SV.length;if(n!==null){e.preventDefault();cur=SV[n][0];tabs();$('#t-'+cur).focus()}});
+tabs();
+/* RFQ */
+const pick={svc:'Lắp ráp SMT'};let files=[];
+function rfq(){files=[];$('#rfqbox').innerHTML=`<form id="frq" novalidate>
+ <label class="f" id="l-svc">Dịch vụ cần báo giá</label><div class="seg" role="group" aria-labelledby="l-svc" data-k="svc">${SV.map(s=>`<button type="button" aria-pressed="${pick.svc===s[1]}">${s[1]}</button>`).join('')}</div>
+ <div class="g2"><div><label class="f" for="qty">Số lượng bo</label><input class="in mono" id="qty" inputmode="numeric" placeholder="VD: 1000"><div class="err" id="e-qty"></div></div>
+ <div><label class="f" for="side">Số mặt lắp linh kiện</label><select class="in" id="side"><option>1 mặt</option><option selected>2 mặt</option></select></div></div>
+ <div class="g2"><div><label class="f" for="parts">Số linh kiện trên 1 bo (ước tính)</label><input class="in mono" id="parts" inputmode="numeric" placeholder="VD: 250"></div>
+ <div><label class="f" for="src">Linh kiện</label><select class="in" id="src"><option>TRAMI mua trọn gói</option><option>Khách cấp một phần</option><option>Khách cấp toàn bộ</option></select></div></div>
+ <div id="est" aria-live="polite"></div>
+ <label class="f">File Gerber, BOM, bản vẽ</label><div class="drop" id="drop" tabindex="0" role="button" aria-describedby="dh"><b>Kéo thả file vào đây</b> hoặc bấm để chọn<div id="dh" style="font-size:13px;margin-top:4px">.zip, .rar, .xlsx, .csv, .pdf · tối đa 50 MB</div><input type="file" id="fi" multiple class="sr" tabindex="-1" accept=".zip,.rar,.7z,.xlsx,.xls,.csv,.pdf,.gbr,.txt"></div><ul class="files" id="fl"></ul>
+ <div class="g2"><div><label class="f" for="nm">Họ tên</label><input class="in" id="nm" autocomplete="name"><div class="err" id="e-nm"></div></div><div><label class="f" for="co">Công ty</label><input class="in" id="co" autocomplete="organization"></div></div>
+ <div class="g2"><div><label class="f" for="pn">Số điện thoại / Zalo</label><input class="in mono" id="pn" inputmode="tel" autocomplete="tel"><div class="err" id="e-pn"></div></div><div><label class="f" for="em">Email</label><input class="in" id="em" type="email" autocomplete="email"><div class="err" id="e-em"></div></div></div>
+ <label class="f" for="mst">Mã số thuế (để xuất hoá đơn VAT, không bắt buộc)</label><input class="in mono" id="mst" inputmode="numeric"><div class="err" id="e-mst"></div>
+ <label class="f" for="nt">Yêu cầu thêm</label><textarea class="in" id="nt" rows="3" placeholder="Tiêu chuẩn IPC, thời gian giao, yêu cầu kiểm thử…"></textarea>
+ <label style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:16px 0 20px"><input type="checkbox" id="nda" style="margin-top:4px"> Tôi cần ký NDA trước khi gửi thiết kế chi tiết</label>
+ <button class="btn ac" style="width:100%">Gửi yêu cầu báo giá</button></form>`;
+ $$('[data-k]').forEach(g=>$$('button',g).forEach(b=>b.onclick=()=>{$$('button',g).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');pick[g.dataset.k]=b.textContent;est()}));
+ ['qty','parts','side','src'].forEach(id=>$('#'+id).addEventListener('input',est));
+ const dr=$('#drop'),fi=$('#fi');dr.onclick=()=>fi.click();dr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
+ ['dragenter','dragover'].forEach(k=>dr.addEventListener(k,e=>{e.preventDefault();dr.classList.add('ov')}));['dragleave','drop'].forEach(k=>dr.addEventListener(k,e=>{e.preventDefault();dr.classList.remove('ov')}));
+ dr.addEventListener('drop',e=>addF(e.dataTransfer.files));fi.onchange=()=>{addF(fi.files);fi.value=''};
+ $('#frq').onsubmit=submit}
+function addF(list){for(const f of list){if(f.size>50*1024*1024){toast(f.name+' lớn hơn 50 MB, gửi qua email hoặc link Drive');continue}if(!files.some(x=>x.name===f.name))files.push(f)}drawF()}
+function drawF(){$('#fl').innerHTML=files.map((f,i)=>`<li><span>${esc(f.name)} <span style="color:var(--mu)">· ${(f.size/1024/1024).toFixed(f.size>1048576?1:2)} MB</span></span><button type="button" data-rm="${i}" aria-label="Bỏ file ${esc(f.name)}">Bỏ</button></li>`).join('');$$('[data-rm]').forEach(b=>b.onclick=()=>{files.splice(+b.dataset.rm,1);drawF()})}
+function est(){const q=+($('#qty').value.replace(/\D/g,'')||0),p=+($('#parts').value.replace(/\D/g,'')||0);const box=$('#est');
+ if(!q||!p){box.innerHTML='';return}
+ const sides=$('#side').value.startsWith('2')?2:1;const pts=q*p;const days=Math.max(2,Math.ceil(pts/1800000))+(sides-1)+( $('#src').selectedIndex===0?10:0);
+ const lines=Math.min(6,Math.max(1,Math.ceil(pts/2000000)));
+ box.innerHTML=`<div class="est"><div><b class="mono">${pts.toLocaleString('vi-VN')}</b><span>điểm hàn cần lắp</span></div><div><b class="mono">${lines}</b><span>dây chuyền phù hợp</span></div><div><b class="mono">~${days} ngày</b><span>thời gian giao dự kiến</span></div></div><p style="font-size:13px;color:var(--mu);margin:0">Ước tính sơ bộ, kỹ sư gửi báo giá chính xác sau khi xem file.</p>`}
+function submit(e){e.preventDefault();let first=null;const set=(id,m)=>{$('#e-'+id).textContent=m;$('#'+id).setAttribute('aria-invalid',!!m);if(m&&!first)first=$('#'+id)};
+ const q=$('#qty').value.replace(/\D/g,''),nm=$('#nm').value.trim(),pn=$('#pn').value.replace(/[\s.]/g,''),em=$('#em').value.trim(),mst=$('#mst').value.replace(/\D/g,'');
+ set('qty',!q||+q<1?'Nhập số lượng bo cần làm':'');set('nm',nm.length<2?'Nhập họ tên người liên hệ':'');
+ set('pn',/^(0|\+84)\d{9,10}$/.test(pn)?'':'Số điện thoại chưa đúng, ví dụ 0912 345 678');
+ set('em',em&&!/^\S+@\S+\.\S+$/.test(em)?'Email chưa đúng định dạng':'');
+ set('mst',mst&&!/^(\d{10}|\d{13})$/.test(mst)?'Mã số thuế gồm 10 hoặc 13 chữ số':'');
+ if(first){first.focus();return}
+ const code='RFQ-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+String(Math.floor(Math.random()*900)+100);
+ $('#rfqbox').innerHTML=`<div class="ok" role="status" tabindex="-1" id="okb"><p class="lb mono" style="margin:0 0 8px">${code}</p><h3>Đã nhận yêu cầu của ${esc(nm)}</h3><p style="margin:0 0 18px">Kỹ sư kinh doanh sẽ gọi số <span class="mono">${esc($('#pn')?$('#pn').value:pn)}</span> và gửi báo giá ${esc(pick.svc.toLowerCase())} cho ${Number(q).toLocaleString('vi-VN')} bo trong 24 giờ làm việc.${files.length?` Đã nhận ${files.length} file.`:' Anh chị có thể gửi thêm file qua Zalo hoặc email.'}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sm" href="https://zalo.me/" target="_blank" rel="noopener" style="background:#0068FF">Nhắn Zalo kèm mã ${code}</a><button class="btn ln sm" id="again">Gửi yêu cầu khác</button></div></div>`;
+ $('#okb').focus();$('#again').onclick=rfq}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-svc]');if(s){pick.svc=s.dataset.svc;rfq()}
+ if(e.target.closest('#mbtn')){const n=$('#mn');n.classList.toggle('on');$('#mbtn').setAttribute('aria-expanded',n.classList.contains('on'))}else if(e.target.closest('#mn a'))$('#mn').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#mn').classList.remove('on')});
+
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
+rfq();
+
+/* ===== motion ===== */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// split headings into words
+$$('.sw').forEach(h=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='wd';const i=document.createElement('span');i.textContent=t;w.append(i);f.append(w)});c.replaceWith(f)}else walk(c)})};walk(h);$$('.wd>span',h).forEach((x,i)=>x.style.transitionDelay=(i*0.045)+'s')});
+// reveal observer
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');if(e.target.dataset.c!==undefined)count(e.target);$$('[data-c]',e.target).forEach(count);io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+$$('.sw,.rv,.rvg,.rvt,.split,#bigw,.facts,.panel').forEach(el=>io.observe(el));
+const mo=new MutationObserver(()=>$$('.panel:not(.is-in)').forEach(el=>io.observe(el)));mo.observe($('#panel'),{childList:true});
+$$('.rvt tr').forEach((r,i)=>r.style.transitionDelay=(i%8*0.05)+'s');
+// counters
+function count(el){if(el._c)return;el._c=1;const to=parseFloat(el.dataset.c),d=+(el.dataset.d||0),suf=el.dataset.s||'',noSep=el.dataset.n;if(RM){el.textContent=fmt(to);return}
+ const t0=performance.now(),dur=1600;function fmt(v){let s=v.toFixed(d);if(!noSep)s=Number(s).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});return s+suf}
+ const f=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4);el.textContent=fmt(to*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+// hero intro
+requestAnimationFrame(()=>setTimeout(()=>{$('#hx').classList.add('is-in');$$('#hx [data-c]').forEach(c=>setTimeout(()=>count(c),700))},80));
+// PCB traces
+(function(){const svg=$('#traces');if(!svg||RM)return;const W=1600,H=900;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+ let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;const NS='http://www.w3.org/2000/svg';const paths=[];
+ for(let i=0;i<26;i++){let x=W*(.5+r()*.5),y=r()*H*.8+20;const pts=[[x,y]];let dir=r()<.5?0:1;for(let k=0;k<5;k++){const L=60+r()*220;if(dir===0){x+=(r()<.7?1:-1)*L}else{y+=(r()<.5?1:-1)*L*.6}const dg=60*(r()<.5?1:-1);if(r()<.5){x+=dg;y+=dg*(r()<.5?1:-1)}x=Math.max(W*.42,Math.min(W-10,x));y=Math.max(10,Math.min(H-10,y));pts.push([x,y]);dir=1-dir}
+  const p=document.createElementNS(NS,'path');p.setAttribute('d','M'+pts.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join(' L'));if(i%3)p.classList.add('dim');svg.append(p);
+  const c=document.createElementNS(NS,'circle');const e=pts[pts.length-1];c.setAttribute('cx',e[0]);c.setAttribute('cy',e[1]);c.setAttribute('r',i%3?2.5:4.5);svg.append(c);paths.push([p,c,i%3===0])}
+ paths.forEach(([p,c,hot],i)=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:1800+r()*1600,delay:300+i*70,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'}).onfinish=()=>{if(hot){c.classList.add('on');c.animate([{transform:'scale(.2)'},{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:600,easing:'ease-out'})}}});
+ // signal pulses on hot traces
+ setInterval(()=>{const hot=paths.filter(x=>x[2]);const [p]=hot[Math.floor(r()*hot.length)];const L=p.getTotalLength();const q=p.cloneNode();q.classList.remove('dim');q.style.stroke='#B9C7FF';q.style.strokeWidth='2.4';q.style.strokeDasharray=`40 ${L}`;svg.append(q);q.animate([{strokeDashoffset:40},{strokeDashoffset:-L}],{duration:1400,easing:'linear'}).onfinish=()=>q.remove()},700);
+ // mouse parallax
+ $('#hx').addEventListener('pointermove',e=>{const b=$('#hx').getBoundingClientRect();const dx=(e.clientX-b.left)/b.width-.5,dy=(e.clientY-b.top)/b.height-.5;svg.style.transform=`translate(${dx*-18}px,${dy*-12}px)`;$('.hbg img').style.translate=`${dx*14}px ${dy*10}px`})})();
+// scroll: parallax, horizontal track, header hide
+let lastY=0;const hdr=$('#hdr'),track=$('#track'),hs=$('#quy-trinh'),sts=$$('.st'),wire=$('#wirep');
+if(wire){const L=wire.getTotalLength();wire.style.strokeDasharray=L;wire.style.strokeDashoffset=L;wire._L=L}
+function onScroll(){const y=scrollY;
+ hdr.classList.toggle('sc',y>140);hdr.classList.toggle('hide',y>600&&y>lastY);lastY=y;
+ if(RM)return;
+ const hb=$('.hbg img');if(hb&&y<innerHeight*1.2)hb.style.transform=`scale(1.12) translateY(${y*.25}px)`;
+ $$('.px').forEach(s=>{const b=s.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;const k=(b.top+b.height/2-innerHeight/2)/innerHeight;s.querySelector('img').style.transform=`scale(1.18) translateY(${k*-9}%)`});
+ if(hs&&innerWidth>900){const b=hs.getBoundingClientRect();const tot=hs.offsetHeight-innerHeight;const k=Math.min(1,Math.max(0,-b.top/tot));const max=track.scrollWidth-innerWidth+80;track.style.transform=`translateX(${-k*max}px)`;
+  if(wire)wire.style.strokeDashoffset=wire._L*(1-k);sts.forEach((s,i)=>s.classList.toggle('on',k>=i/(sts.length-1)-.02))}}
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});onScroll();
+// cursor + magnetic
+(function(){if(RM||!matchMedia('(pointer:fine)').matches)return;const c=$('#cur');let x=0,y=0,cx=0,cy=0;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY});
+ (function lp(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(lp)})();
+ document.addEventListener('pointerover',e=>{const f=e.target.closest('.ind figure,.gal figure');const big=!!f;c.classList.toggle('big',big);c.firstElementChild.textContent=big?'Xem':''});
+ $$('.mg').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')})})();
+</script>
+<script>window.FWFX={accent:"#1F4BFF",preBg:"#08090B",noCursor:true,noParallax:true}</script>
+<!-- FwdLab FX layer v1 -->
+<style id="fwfx-css">
+.fwfx-pre{position:fixed;inset:0;z-index:9999;background:var(--fwfx-bg,#0B0B0C);color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:clamp(18px,4vw,48px);font:500 clamp(14px,1.2vw,16px)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+.fwfx-pre b{font-size:clamp(56px,12vw,180px);font-weight:600;letter-spacing:-.05em;line-height:.85;font-variant-numeric:tabular-nums}
+.fwfx-pre span{opacity:.7;max-width:28ch}
+.fwfx-pre.out{transform:translateY(-100%)}
+.fwfx-wipe{position:fixed;inset:0;z-index:9998;background:var(--fwfx-ac,#111);transform:translateY(100%);pointer-events:none}
+.fwfx-wipe.go{animation:fwfxw .75s cubic-bezier(.76,0,.24,1)}
+@keyframes fwfxw{0%,15%{transform:translateY(0)}100%{transform:translateY(-100%)}}
+.fwfx-prog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--fwfx-ac,#111);z-index:9997;pointer-events:none}
+.fwfx-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.fwfx-w>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.19,1,.22,1)}
+.fwfx-h.fwfx-in .fwfx-w>span{transform:none}
+img.fwfx-i{clip-path:inset(0 0 100% 0);transition:clip-path 1.25s cubic-bezier(.19,1,.22,1)}
+img.fwfx-i.fwfx-in{clip-path:inset(0 0 0 0)}
+.fwfx-cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--fwfx-ac,#111);z-index:9996;pointer-events:none;display:none;align-items:center;justify-content:center;transition:width .3s,height .3s,margin .3s,opacity .3s;mix-blend-mode:normal}
+.fwfx-cur i{font:500 12px/1 system-ui,sans-serif;font-style:normal;color:#fff;opacity:0;transition:opacity .2s}
+.fwfx-cur.big{width:80px;height:80px;margin:-40px 0 0 -40px;opacity:.92}.fwfx-cur.big i{opacity:1}
+@media (pointer:fine){html.fwfx .fwfx-cur{display:flex}}
+.fwlab{background:#111;color:#e9ecee;font:12px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:6px 14px}
+.fwlab a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.fwdock{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;flex-direction:column;gap:10px}
+.fwdock a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.fwdock .z{background:#0068FF}.fwdock .c{background:#111}
+@media (max-width:760px){.fwdock{right:12px;bottom:12px}.fwdock a{width:48px;height:48px}}
+@media (max-width:760px){.bar .lab,.bar .dmn{display:block!important;flex-basis:100%;order:9;text-align:center;font-size:11px;line-height:1.4;opacity:.85}}
+@media (prefers-reduced-motion:reduce){.fwfx-pre,.fwfx-wipe,.fwfx-prog,.fwfx-cur{display:none!important}.fwfx-w>span{transform:none!important}img.fwfx-i{clip-path:none!important}}
+</style>
+<script id="fwfx-js">
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM)return;
+var D=document,R=D.documentElement;R.classList.add('fwfx');
+var cfg=window.FWFX||{};
+function ac(){var v=getComputedStyle(R).getPropertyValue('--ac').trim();return cfg.accent||v||'#111'}
+var SKIP=cfg.skip||'nav,header,footer,form,dialog,[role=dialog],.adm,.admin,#adm,.md,.modal,.ov,.mm,.menu,.bar,.demo,.fwlab,.toast,.card,.tabbar';
+function ok(el){return !el.closest(SKIP)&&!el.closest('[data-fx-off]')}
+// split headings
+function split(h){if(h.dataset.fwfx)return;h.dataset.fwfx=1;var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=D.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(D.createTextNode(t));return}var w=D.createElement('span');w.className='fwfx-w';var s=D.createElement('span');s.textContent=t;s.style.transitionDelay=(i++*0.04)+'s';w.appendChild(s);f.appendChild(w)});c.parentNode.replaceChild(f,c)}else if(c.nodeType===1&&!/^(SVG|IMG|BR)$/i.test(c.tagName))walk(c)})})(h);h.classList.add('fwfx-h');io.observe(h)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target._fwImg||e.target;t.classList.add('fwfx-in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+var par=[];
+function scan(root){
+ (root.querySelectorAll?root:D).querySelectorAll('h1,h2').forEach(function(h){if(ok(h)&&!h.closest('.sw,.split')&&h.textContent.trim().length<140&&!h.querySelector('.wd,.ln,.fwfx-w'))split(h)});
+ (root.querySelectorAll?root:D).querySelectorAll('img').forEach(function(im){if(im.dataset.fwfx||!ok(im))return;im.dataset.fwfx=1;var go=function(){var r=im.getBoundingClientRect();if(r.width<240||r.height<160)return;if(getComputedStyle(im).position==='fixed')return;
+   if(!im.closest('.rvg,.panel,.hbg,.fb,.px')){var w=im.parentElement;if(w&&!w._fwImg){w._fwImg=im;im.classList.add('fwfx-i');io.observe(w)}}
+   var p=im.parentElement;if(p&&p.clientHeight>innerHeight*.45&&getComputedStyle(p).overflow!=='visible'&&getComputedStyle(im).transform==='none'&&!im.closest('.px,.hbg')&&!cfg.noParallax){par.push(im);im.style.willChange='transform'}};
+   if(im.complete)go();else im.addEventListener('load',go,{once:true})})}
+// preloader
+var pre=null;if(!cfg.noPreload&&!sessionStorage.getItem('fwfx-pre')){sessionStorage.setItem('fwfx-pre',1);pre=D.createElement('div');pre.className='fwfx-pre';pre.style.setProperty('--fwfx-bg',cfg.preBg||'#0B0B0C');var nm=(cfg.name||D.title.split(/[·|–-]/)[0]).trim();pre.innerHTML='<span>'+nm.replace(/[<&]/g,'')+'</span><b>0</b>';D.body.appendChild(pre);var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);pre.querySelector('b').textContent=Math.round(e*100);if(k<1)requestAnimationFrame(f);else{pre.classList.add('out');setTimeout(function(){pre.remove()},1000)}})(t0)}
+// wipe on route change
+var wipe=D.createElement('div');wipe.className='fwfx-wipe';D.body.appendChild(wipe);
+var prog=D.createElement('div');prog.className='fwfx-prog';D.body.appendChild(prog);
+var lastH=location.hash;function rt(){var h=location.hash;if(cfg.wipe!==false&&/^#\//.test(h)&&h!==lastH){wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go')}lastH=h}addEventListener('hashchange',rt);['pushState','replaceState'].forEach(function(k){var o=history[k];history[k]=function(){var r=o.apply(this,arguments);rt();return r}});
+function setAc(){var a=ac();wipe.style.background=a;prog.style.background=a;cur.style.background=a}
+// cursor
+var cur=D.createElement('div');cur.className='fwfx-cur';cur.innerHTML='<i>Xem</i>';D.body.appendChild(cur);setAc();
+if(cfg.noCursor)cur.remove();if(!cfg.noCursor&&matchMedia('(pointer:fine)').matches){var x=-99,y=-99,cx=-99,cy=-99;addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY});(function lp(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;cur.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(lp)})();
+ D.addEventListener('pointerover',function(e){var im=e.target.closest&&e.target.closest('img,figure,[data-cursor]');var big=!!(im&&ok(im)&&(im.tagName!=='IMG'||im.getBoundingClientRect().width>200)&&(im.closest('a,button,[data-open],[role=button]')||im.dataset.cursor));cur.classList.toggle('big',big);cur.firstChild.textContent=(im&&im.dataset&&im.dataset.cursor)||'Xem'});
+ D.addEventListener('pointermove',function(e){var b=e.target.closest&&e.target.closest('.btn,.btn-p,.cta a');if(!b||!ok(b)||b.offsetWidth>420)return;var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.15)+'px,'+((e.clientY-r.top-r.height/2)*.25)+'px)';b.style.transition='transform .2s';if(!b._fw){b._fw=1;b.addEventListener('pointerleave',function(){b.style.transform=''})}})}
+// scroll loop
+function onS(){var h=D.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+ par=par.filter(function(im){return D.contains(im)});par.forEach(function(im){var b=im.parentElement.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;var k=(b.top+b.height/2-innerHeight/2)/innerHeight;im.style.transform='scale(1.14) translateY('+(k*-7).toFixed(2)+'%)'})}
+addEventListener('scroll',function(){requestAnimationFrame(onS)},{passive:true});
+// observe dynamic content (SPA)
+var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){scan(D.body);setAc();onS()},60)}).observe(D.body,{childList:true,subtree:true});
+scan(D.body);onS();
+})();
+</script>
+
+</body>
+</html>

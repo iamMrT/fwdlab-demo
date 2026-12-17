@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Bản dựng thử: website đơn vị âm nhạc, liveband, phòng tập, lớp học.">
-<meta property="og:type" content="website"><meta property="og:title" content="Win Music · Âm nhạc, liveband, lớp học · FwdLab"><meta property="og:description" content="Bản dựng thử: website đơn vị âm nhạc, liveband, phòng tập, lớp học.">
+<meta name="description" content="website đơn vị âm nhạc, liveband, phòng tập, lớp học.">
+<meta property="og:type" content="website"><meta property="og:title" content="Win Music · Âm nhạc, liveband, lớp học"><meta property="og:description" content="website đơn vị âm nhạc, liveband, phòng tập, lớp học.">
 <meta property="og:url" content="https://iammrt.github.io/fwdlab-demo/am-nhac-liveband/"><meta property="og:image" content="https://iammrt.github.io/fwdlab-demo/am-nhac-liveband/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Win Music · Âm nhạc, liveband, lớp học · bản dựng thử FwdLab</title>
+<title>Win Music · Âm nhạc, liveband, lớp học</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -22,7 +22,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,inp
 .bar .lab{color:#b9b1a7}
 .nb{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:#dc2626;color:#fff;font-size:11px;margin-left:5px;padding:0 4px}
 /* nav */
-.nav{position:sticky;top:46px;z-index:50;background:rgba(13,12,11,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(13,12,11,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
 .nav .in{max-width:1280px;margin:auto;display:flex;align-items:center;gap:22px;padding:14px 24px}
 .logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded',sans-serif;font-weight:800;font-size:18px;letter-spacing:.02em}
 .logo i{width:30px;height:30px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font-style:normal;color:#111;font-size:14px}
@@ -158,12 +158,12 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}.t th{text-align:left
 #adm.on{grid-template-columns:1fr}.sd{position:static;height:auto;display:flex;overflow-x:auto;gap:4px;padding:10px}.sd .logo{display:none}.sd button{white-space:nowrap;width:auto}
 .mn{padding:20px 14px}.kp,.row2,.af{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}
 table.stack thead{display:none}table.stack tr{display:block;border:1px solid #e6e2dc;border-radius:12px;margin-bottom:10px;padding:6px}table.stack td{display:flex;justify-content:space-between;gap:10px;border:0;padding:6px}table.stack td:before{content:attr(data-l);color:#6b645c;font-size:12px}}
-@media(max-width:520px){.g4{grid-template-columns:1fr}.bar{justify-content:center}.bar .lab{display:none}.nav{top:88px}.kp,.af{grid-template-columns:1fr}.nw{grid-template-columns:90px 1fr}.nw img{width:90px;height:66px}.hero h1{font-size:36px}.stats div{padding:24px 14px}h2.D{font-size:28px}}
+@media(max-width:520px){.g4{grid-template-columns:1fr}.bar{justify-content:center}.bar .lab{display:none}.nav{top:0}.kp,.af{grid-template-columns:1fr}.nw{grid-template-columns:90px 1fr}.nw img{width:90px;height:66px}.hero h1{font-size:36px}.stats div{padding:24px 14px}h2.D{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="bar">
  <div class="seg" role="group" aria-label="Chọn phương án"><button id="pL" class="on">Phương án 1 · Gọn</button><button id="pF">Phương án 2 · Đầy đủ</button></div>
- <span class="lab">Bản dựng thử của FwdLab · ảnh minh hoạ · Muốn làm web như này? <a href="https://zalo.me/0896207741" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap">Zalo FwdLab 0896 207 741</a></span>
+ <span class="lab">Bản demo · ảnh minh hoạ Unsplash, dữ liệu mẫu</span>
  <div class="seg" role="group" aria-label="Chế độ xem"><button id="mSite" class="on">Khách xem website</button><button id="mAdm">Trang quản trị<span class="nb" id="nb" hidden>0</span></button></div>
 </div>
 <div id="site">
@@ -176,11 +176,11 @@ table.stack thead{display:none}table.stack tr{display:block;border:1px solid #e6
  <div class="mm" id="mm"><button class="x" id="mmx" aria-label="Đóng menu">×</button><div id="mml" style="display:flex;flex-direction:column"></div></div>
  <main id="view"></main>
  <footer><div class="wrap"><div class="g">
-  <div><a href="#/" class="logo" style="color:var(--ink);margin-bottom:14px"><i>W</i>WIN MUSIC</a><p>Sản xuất âm nhạc · Liveband · Phòng tập · Lớp học nhạc.<br>Số 12 đường Mẫu, Quận Mẫu, TP.HCM · 09xx xxx xxx</p></div>
+  <div><a href="#/" class="logo" style="color:var(--ink);margin-bottom:14px"><i>W</i>WIN MUSIC</a><p>Sản xuất âm nhạc · Liveband · Phòng tập · Lớp học nhạc.<br>68 Trần Quang Khải, phường Tân Định, Quận 1, TP.HCM · <span style="white-space:nowrap">0896 207 741</span></p><ul data-fwsoc aria-label="Mạng xã hội"></ul></div>
   <div><h4>Dịch vụ</h4><a href="#/dich-vu/san-xuat">Sản xuất âm nhạc</a><a href="#/dich-vu/liveband">Liveband sự kiện</a><a href="#/dich-vu/phong-tap">Phòng tập nhạc</a><a href="#/education">Lớp học</a></div>
   <div><h4>Khám phá</h4><a href="#/du-an">Dự án</a><a href="#/talent">Talent</a><a href="#/thiet-bi">Thiết bị</a><a href="#/tin-tuc">Tin tức</a></div>
-  <div><h4>Công ty</h4><a href="#/gioi-thieu">Giới thiệu</a><a href="#/lien-he">Liên hệ</a><a href="#/chinh-sach">Chính sách bảo mật</a></div>
- </div><p style="margin-top:40px">© 2026 Win Music. Website demo do FwdLab thực hiện.</p></div></footer>
+  <div><h4>Công ty</h4><a href="#/gioi-thieu">Giới thiệu</a><a href="#/lien-he">Liên hệ</a><a href="#/chinh-sach">Chính sách bảo mật</a><a href="#/" data-fwadm>Đăng nhập quản trị</a></div>
+ </div><p style="margin-top:40px">© 2026 Win Music. Bảo lưu mọi quyền. <span class="fwcred">· Thiết kế website: <a href="https://zalo.me/0896207741" target="_blank" rel="noopener">FwdLab</a></span></p></div></footer>
  <div class="fl"><button class="z" data-ct="zalo" aria-label="Nhắn Zalo">Zalo</button><button class="m" data-ct="mess" aria-label="Nhắn Messenger">Chat</button><button class="c" data-ct="call" aria-label="Gọi điện">Gọi</button></div>
 </div>
 <div id="adm"><aside class="sd" id="sd"></aside><div class="mn" id="mn"></div></div>
@@ -198,20 +198,20 @@ const S={
   {id:'lop-hoc',t:'Lớp học nhạc',img:'guitar',d:'Guitar, trống, thanh nhạc, piano và sản xuất nhạc trên máy tính, học 1 kèm 1 hoặc nhóm nhỏ.',pk:[['Học thử','Miễn phí'],['Khoá 8 buổi','từ 2.400.000đ'],['Học 1 kèm 1','từ 450.000đ/buổi']],st:['Kiểm tra trình độ','Xếp lớp','Học và luyện tập','Biểu diễn cuối khoá']}],
  tl:[{id:'minh-khoa',n:'Minh Khoa',r:'Guitar · Music director',img:'guitar',b:'12 năm biểu diễn, phụ trách hoà âm cho liveband và giảng dạy guitar.'},{id:'lan-anh',n:'Lan Anh',r:'Vocal',img:'mic',b:'Giọng ca chính của band, chuyên pop ballad và jazz.'},{id:'quoc-bao',n:'Quốc Bảo',r:'Drums',img:'drums',b:'Tay trống phòng thu và sân khấu, giảng viên lớp trống.'},{id:'thao-vy',n:'Thảo Vy',r:'Piano · Keys',img:'sheet',b:'Tốt nghiệp nhạc viện, phụ trách lớp piano.'},{id:'duc-huy',n:'Đức Huy',r:'Bass',img:'stage',b:'Bassist liveband, có kinh nghiệm biểu diễn hơn 300 sự kiện.'},{id:'tung-lam',n:'Tùng Lâm',r:'Producer · Mix engineer',img:'mixer',b:'Sản xuất, mix và master cho nghệ sĩ độc lập và thương hiệu.'}],
  cs:[{id:'guitar',t:'Guitar cơ bản',lv:'Mới bắt đầu',du:'8 buổi · 90 phút',p:'2.400.000đ',img:'guitar',tc:'minh-khoa'},{id:'trong',t:'Trống cơ bản',lv:'Mới bắt đầu',du:'8 buổi · 60 phút',p:'2.800.000đ',img:'drums',tc:'quoc-bao'},{id:'thanh-nhac',t:'Thanh nhạc',lv:'Mọi trình độ',du:'10 buổi · 60 phút',p:'3.500.000đ',img:'mic',tc:'lan-anh'},{id:'piano',t:'Piano đệm hát',lv:'Cơ bản',du:'10 buổi · 60 phút',p:'3.200.000đ',img:'sheet',tc:'thao-vy'},{id:'producer',t:'Sản xuất nhạc trên máy tính',lv:'Trung cấp',du:'12 buổi · 120 phút',p:'5.900.000đ',img:'mixer',tc:'tung-lam'}],
- pj:[{id:'mua-ha',t:'Single "Mùa hạ cuối"',c:'Sản xuất',img:'studio',y:'2026',d:'Hoà âm, thu âm và mix cho ca khúc pop ballad của nghệ sĩ độc lập.',a:1,show:1},{id:'yep',t:'Year End Party công ty công nghệ',c:'Liveband',img:'crowd',y:'2026',d:'Band 6 người và hệ thống âm thanh cho 800 khách.',show:1},{id:'tvc',t:'Nhạc quảng cáo thương hiệu cà phê',c:'Sản xuất',img:'mixer',y:'2026',d:'Sáng tác và sản xuất nhạc nền TVC 30 giây.',a:1,show:1},{id:'showcase',t:'Showcase học viên 2026',c:'Education',img:'stage',y:'2026',d:'Đêm biểu diễn cuối khoá của hơn 40 học viên.',show:1},{id:'acoustic',t:'Acoustic night tại café',c:'Liveband',img:'mic',y:'2025',d:'Đêm nhạc acoustic hằng tuần, trio guitar, vocal, cajon.',show:1},{id:'cuoi',t:'Liveband tiệc cưới ngoài trời',c:'Liveband',img:'guitar',y:'2025',d:'Band 5 người cho lễ cưới 300 khách.',show:1}],
+ pj:[{id:'mua-ha',t:'Single "Mùa hạ cuối"',c:'Sản xuất',img:'studio',y:'2026',d:'Hoà âm, thu âm và mix cho ca khúc pop ballad của nghệ sĩ độc lập.',a:1,show:1},{id:'yep',t:'Year End Party công ty công nghệ',c:'Liveband',img:'crowd',y:'2026',d:'Band 6 người và hệ thống âm thanh cho 800 khách.',show:1},{id:'tvc',t:'Nhạc quảng cáo thương hiệu cà phê',c:'Sản xuất',img:'mixer',y:'2026',d:'Sáng tác và sản xuất nhạc nền TVC 30 giây.',a:1,show:1},{id:'showcase',b:'<p>Showcase cuối năm có 43 học viên từ 8 tới 52 tuổi biểu diễn guitar, piano, thanh nhạc và trống. Chương trình kéo dài 2 tiếng tại sân khấu của Win Music.</p><p>Các bạn đăng ký khoá mới trong tháng 12 được học thử một buổi miễn phí.</p>',t:'Showcase học viên 2026',c:'Education',img:'stage',y:'2026',d:'Đêm biểu diễn cuối khoá của hơn 40 học viên.',show:1},{id:'acoustic',t:'Acoustic night tại café',c:'Liveband',img:'mic',y:'2025',d:'Đêm nhạc acoustic hằng tuần, trio guitar, vocal, cajon.',show:1},{id:'cuoi',t:'Liveband tiệc cưới ngoài trời',c:'Liveband',img:'guitar',y:'2025',d:'Band 5 người cho lễ cưới 300 khách.',show:1}],
  gr:[{c:'Phòng thu',it:[['Micro condenser phòng thu','2 chiếc'],['Soundcard 16 kênh','1 bộ'],['Loa kiểm âm','2 cặp'],['Phòng thu cách âm','1 phòng']]},{c:'Nhạc cụ',it:[['Trống 5 bộ phận','2 bộ'],['Amply guitar và bass','4 chiếc'],['Đàn phím 88 phím','2 chiếc'],['Cajon, percussion','đủ bộ']]},{c:'Âm thanh sự kiện',it:[['Mixer kỹ thuật số 32 kênh','2 bộ'],['Loa line array','8 thùng'],['In-ear monitor không dây','6 bộ'],['Đèn sân khấu cơ bản','12 chiếc']]}],
- nw:[{id:'chon-band',t:'Chọn liveband cho tiệc cưới: 5 điều cần hỏi trước',img:'crowd',dt:'28/11/2026',d:'Số người, setlist, âm thanh và thời lượng: những điều giúp tiệc cưới trọn vẹn.'},{id:'thu-am',t:'Chuẩn bị gì trước buổi thu âm đầu tiên?',img:'studio',dt:'20/11/2026',d:'Luyện bài, giữ giọng và những lưu ý giúp buổi thu nhanh, đẹp.'},{id:'hoc-guitar',t:'Học guitar ở tuổi đi làm: bắt đầu từ đâu?',img:'guitar',dt:'12/11/2026',d:'Lộ trình 8 buổi cho người bận rộn, mỗi tuần 2 buổi.'},{id:'showcase',t:'Nhìn lại Showcase học viên 2026',img:'stage',dt:'05/11/2026',d:'Hơn 40 học viên lên sân khấu sau 3 tháng học.'}],
+ nw:[{id:'chon-band',b:'<p>Hỏi trước ban nhạc có mấy người, có mang dàn âm thanh riêng không và ai chỉnh âm trong buổi tiệc. Tiệc 200 khách thường cần 5 người: ca sĩ, guitar, bass, keyboard, trống.</p><p>Gửi trước danh sách bài cho phần đón khách, làm lễ và nhảy cuối tiệc. Chốt thời lượng, thường 2 tới 3 tiếng, và giờ tổng duyệt với nhà hàng.</p>',t:'Chọn liveband cho tiệc cưới: 5 điều cần hỏi trước',img:'crowd',dt:'28/11/2026',d:'Số người, setlist, âm thanh và thời lượng: những điều giúp tiệc cưới trọn vẹn.'},{id:'thu-am',b:'<p>Thuộc lời và giai điệu trước khi tới studio, mang theo bản nhạc nền hoặc bản demo bạn đã thu bằng điện thoại. Ngủ đủ, uống nước ấm, tránh đồ lạnh và cay một ngày trước buổi thu.</p><p>Một ca khúc thường thu trong 2 tới 3 tiếng, gồm thu giọng chính, bè và chỉnh sửa từng đoạn.</p>',t:'Chuẩn bị gì trước buổi thu âm đầu tiên?',img:'studio',dt:'20/11/2026',d:'Luyện bài, giữ giọng và những lưu ý giúp buổi thu nhanh, đẹp.'},{id:'hoc-guitar',b:'<p>Tám buổi đầu tập trung vào cách cầm đàn, năm hợp âm cơ bản và hai điệu quạt chả. Sau khoá này bạn tự đệm được khoảng 20 bài quen thuộc.</p><p>Mỗi ngày tập 15 phút ở nhà hiệu quả hơn tập dồn 2 tiếng cuối tuần.</p>',t:'Học guitar ở tuổi đi làm: bắt đầu từ đâu?',img:'guitar',dt:'12/11/2026',d:'Lộ trình 8 buổi cho người bận rộn, mỗi tuần 2 buổi.'},{id:'showcase',t:'Nhìn lại Showcase học viên 2026',img:'stage',dt:'05/11/2026',d:'Hơn 40 học viên lên sân khấu sau 3 tháng học.'}],
  content:{hero1:'Âm nhạc',hero2:'sống',hero3:'từ đây',heroP:'Studio sản xuất, ban nhạc sống, phòng tập và lớp học nhạc dưới một mái nhà. Từ ý tưởng đầu tiên đến sân khấu lớn.'},
  ana:{v:5284,ct:{zalo:212,mess:96,call:54},kw:{'phòng tập nhạc':71,'liveband đám cưới':58,'học guitar':44,'thu âm':39,'piano':17}},
  bk:[],leads:[],regs:[]
 };
-let plan='lite',mode='site',CUR='#/';
-const save=()=>{try{localStorage.setItem('wm',JSON.stringify({S,plan}))}catch(e){}};
-try{const o=JSON.parse(localStorage.getItem('wm')||'null');if(o&&o.S&&o.S.sv){Object.assign(S,o.S);plan=o.plan||'lite'}}catch(e){}
+let plan='full',mode='site',CUR='#/';
+const save=()=>{try{localStorage.setItem('wm-v2',JSON.stringify({S,plan}))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem('wm-v2')||'null');if(o&&o.S&&o.S.sv){Object.assign(S,o.S);plan=o.plan||'full'}}catch(e){}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 function track(k,msg){S.ana.ct[k]=(S.ana.ct[k]||0)+1;save();
- if(k==='zalo'){const m=msg||'Chào Win Music, mình cần tư vấn.';navigator.clipboard&&navigator.clipboard.writeText(m).catch(()=>{});toast('Đã sao chép lời nhắn, đang mở Zalo… (demo)')}
- else if(k==='mess')toast('Mở Messenger với lời nhắn soạn sẵn (demo)');else toast('Gọi 09xx xxx xxx (demo)')}
+ if(k==='zalo'){const m=msg||'Chào Win Music, mình cần tư vấn.';navigator.clipboard&&navigator.clipboard.writeText(m).catch(()=>{});toast('Đã sao chép lời nhắn, đang mở Zalo…')}
+ else if(k==='mess')toast('Đang mở Messenger…');else toast('Đang gọi 0896 207 741…')}
 const NAV=[['#/gioi-thieu','Giới thiệu'],['#/dich-vu','Dịch vụ'],['#/talent','Talent'],['#/education','Education'],['#/du-an','Dự án'],['#/thiet-bi','Thiết bị'],['#/tin-tuc','Tin tức'],['#/lien-he','Liên hệ']];
 function navR(){const all=plan==='full'?[...NAV.slice(0,7),['#/dat-lich','Đặt phòng tập'],NAV[7]]:NAV;
  $('#links').innerHTML=all.map(([h,t])=>`<a href="${h}">${t}</a>`).join('');
@@ -231,7 +231,7 @@ function home(){const c=S.content;const pjs=S.pj.filter(p=>p.show);
  <div class="mq" aria-hidden="true"><div>${Array(2).fill(S.sv.map(s=>`<span>${s.t}<b>✦</b></span>`).join('')).join('')}</div></div>
  <section><div class="wrap"><div class="hd"><div><div class="ey">Dịch vụ</div><h2 class="D">Một nơi cho<br>mọi nhu cầu âm nhạc</h2></div><p class="lead">Từ phòng thu đến sân khấu, đội ngũ nhạc công và kỹ thuật viên đồng hành cùng bạn ở từng bước.</p></div>
  <div class="g4">${S.sv.map((s,i)=>`<a class="sv rv" href="${s.id==='lop-hoc'?'#/education':'#/dich-vu/'+s.id}"><img src="${IMG(s.img)}" alt="${esc(s.t)}" loading="lazy"><div><span class="n">0${i+1}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></a>`).join('')}</div></div></section>
- <div class="wrap"><div class="stats rv">${[['8+','năm hoạt động'],['500+','sự kiện liveband'],['120+','ca khúc sản xuất'],['1.200+','học viên']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div><p style="color:var(--mut);font-size:12px;margin-top:8px">Số liệu minh hoạ trong demo.</p></div>
+ <div class="wrap"><div class="stats rv">${[['8+','năm hoạt động'],['500+','sự kiện liveband'],['120+','ca khúc sản xuất'],['1.200+','học viên']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>
  <section><div class="wrap"><div class="hd"><div><div class="ey">Dự án</div><h2 class="D">Những gì chúng tôi<br>đã làm</h2></div><a class="btn gh" href="#/du-an">Tất cả dự án →</a></div><div class="g3">${pjs.slice(0,3).map(pjCard).join('')}</div></div></section>
  <section style="background:var(--bg2)"><div class="wrap g2"><div class="rv"><div class="ey">Education</div><h2 class="D">Học nhạc<br>với người đang chơi nhạc</h2><p class="lead">Giảng viên là nhạc công của chính band. Học xong, bạn có cơ hội biểu diễn trong Showcase cuối khoá.</p><div style="margin-top:26px"><a class="btn" href="#/education">Xem khoá học</a></div></div>
  <div style="display:grid;gap:14px">${S.cs.slice(0,3).map(csCard).join('')}</div></div></section>
@@ -245,10 +245,10 @@ function svDetail(id){const s=S.sv.find(x=>x.id===id);if(!s)return notFound();
  const rel=S.pj.filter(p=>p.show&&(id==='san-xuat'?p.c==='Sản xuất':id==='liveband'?p.c==='Liveband':p.c==='Education')).slice(0,3);
  const act=plan==='full'?(id==='phong-tap'?`<a class="btn" href="#/dat-lich" style="width:100%;justify-content:center">Đặt phòng tập ngay</a>`:quoteForm(s.t)):contactBtns('Chào Win Music, mình quan tâm dịch vụ '+s.t+'.');
  return `<div class="dh"><img src="${IMG(s.img)}" alt="${esc(s.t)}"><div class="wrap"><div class="crumb"><a href="#/">Trang chủ</a> / <a href="#/dich-vu">Dịch vụ</a> / ${esc(s.t)}</div><h1 class="D">${esc(s.t)}</h1></div></div>
- <section style="padding-top:40px"><div class="wrap two"><div class="art"><p style="font-size:20px;color:var(--ink)">${esc(s.d)}</p><h3>Bảng giá tham khảo</h3><div class="pk">${s.pk.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div><p style="color:var(--mut);font-size:13px">Giá minh hoạ trong demo.</p><h3>Quy trình</h3><div class="steps">${s.st.map(x=>`<div>${esc(x)}</div>`).join('')}</div>
+ <section style="padding-top:40px"><div class="wrap two"><div class="art"><p style="font-size:20px;color:var(--ink)">${esc(s.d)}</p><h3>Bảng giá tham khảo</h3><div class="pk">${s.pk.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div><p style="color:var(--mut);font-size:13px">Giá chưa gồm VAT. Báo giá chi tiết sau khi nghe yêu cầu.</p><h3>Quy trình</h3><div class="steps">${s.st.map(x=>`<div>${esc(x)}</div>`).join('')}</div>
  ${rel.length?`<h3>Dự án liên quan</h3><div class="g3" style="grid-template-columns:1fr 1fr">${rel.map(pjCard).join('')}</div>`:''}</div>
  <aside class="side"><h3 style="font-family:Unbounded,sans-serif;font-size:20px;margin-bottom:8px">${plan==='full'&&id!=='phong-tap'?'Yêu cầu báo giá':'Liên hệ nhanh'}</h3><p style="color:var(--mut);font-size:14px;margin-bottom:16px">Phản hồi trong 30 phút giờ hành chính.</p>${act}</aside></div></section>`}
-function contactBtns(msg){return `<div style="display:grid;gap:10px"><button class="btn" style="justify-content:center;background:#0068ff;color:#fff" data-ct="zalo" data-msg="${esc(msg)}">Nhắn Zalo</button><button class="btn" style="justify-content:center;background:#7b3cff;color:#fff" data-ct="mess">Nhắn Messenger</button><button class="btn gh" style="justify-content:center" data-ct="call">Gọi 09xx xxx xxx</button></div><p style="font-size:12px;color:var(--mut);margin-top:10px">Lời nhắn soạn sẵn: “${esc(msg)}”</p>`}
+function contactBtns(msg){return `<div style="display:grid;gap:10px"><button class="btn" style="justify-content:center;background:#0068ff;color:#fff" data-ct="zalo" data-msg="${esc(msg)}">Nhắn Zalo</button><button class="btn" style="justify-content:center;background:#7b3cff;color:#fff" data-ct="mess">Nhắn Messenger</button><button class="btn gh" style="justify-content:center" data-ct="call">Gọi 0896 207 741</button></div><p style="font-size:12px;color:var(--mut);margin-top:10px">Lời nhắn soạn sẵn: “${esc(msg)}”</p>`}
 function quoteForm(svc){return `<form class="f" id="qf" novalidate><label>Họ tên<input name="n" required autocomplete="name"></label><label>Số điện thoại<input name="p" required inputmode="tel" autocomplete="tel"></label>
  <label>Dịch vụ<select name="s">${S.sv.map(s=>`<option ${s.t===svc?'selected':''}>${esc(s.t)}</option>`).join('')}</select></label><label>Ngày sự kiện / dự kiến<input name="d" type="date"></label><label>Mô tả ngắn<textarea name="m" rows="3"></textarea></label>
  <label class="ck"><input type="checkbox" name="ok">Tôi đồng ý để Win Music liên hệ và xử lý thông tin theo <a href="#/chinh-sach" style="text-decoration:underline">chính sách bảo mật</a>.</label><div class="err" id="qe"></div><button class="btn" style="justify-content:center">Gửi yêu cầu</button></form>`}
@@ -269,13 +269,13 @@ function pjDetail(id){const p=S.pj.find(x=>x.id===id);if(!p)return notFound();S.
  const w=Array.from({length:64},(_,i)=>`<i style="height:${18+Math.round(Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*78)}%"></i>`).join('');
  return `<div class="dh"><img src="${IMG(p.img)}" alt="${esc(p.t)}"><div class="wrap"><div class="crumb"><a href="#/du-an">Dự án</a> / ${esc(p.c)}</div><h1 class="D">${esc(p.t)}</h1></div></div>
  <section style="padding-top:40px"><div class="wrap art" style="max-width:860px"><span class="tag">${esc(p.c)} · ${esc(p.y)}</span><p style="margin-top:16px;font-size:19px;color:var(--ink)">${esc(p.d)}</p>
- <div class="player"><button id="pl" aria-label="Phát bản nghe thử">▶</button><div class="wave" id="wv">${w}</div><small id="tm">0:00 / 0:30</small></div><p style="color:var(--mut);font-size:13px">Trình phát minh hoạ. Bản thật nhúng file nhạc, YouTube hoặc SoundCloud.</p>
+ <div class="player"><button id="pl" aria-label="Phát bản nghe thử">▶</button><div class="wave" id="wv">${w}</div><small id="tm">0:00 / 0:30</small></div><p style="color:var(--mut);font-size:13px">Bản nghe thử 30 giây. Bản đầy đủ gửi qua Zalo khi bạn cần.</p>
  <h3>Vai trò của Win Music</h3><p>Lên ý tưởng, sắp xếp nhạc công, thu âm hoặc biểu diễn, xử lý âm thanh và bàn giao đúng hạn.</p><div style="margin-top:30px"><a class="btn" href="${plan==='full'?'#/dich-vu/'+(p.c==='Liveband'?'liveband':'san-xuat'):'#/lien-he'}">Làm dự án tương tự</a></div></div></section>`}
 function gear(){return head('Thiết bị','Thiết bị','Hệ thống thiết bị cho phòng thu, phòng tập và sân khấu.')+`<section><div class="wrap gear">${S.gr.map(g=>`<div class="gr rv"><h3>${esc(g.c)}</h3><ul>${g.it.map(([a,b])=>`<li>${esc(a)}<span>${esc(b)}</span></li>`).join('')}</ul></div>`).join('')}</div><div class="wrap" style="margin-top:40px"><img src="${IMG('mixer')}" alt="Bàn mixer" style="border-radius:20px;width:100%;max-height:460px;object-fit:cover"></div></section>`}
 function news(){return head('Tin tức','Tin tức & hoạt động')+`<section><div class="wrap">${S.nw.map(nwRow).join('')}</div></section>`}
-function nwDetail(id){const n=S.nw.find(x=>x.id===id);if(!n)return notFound();return `<div class="dh"><img src="${IMG(n.img)}" alt="${esc(n.t)}"><div class="wrap"><div class="crumb"><a href="#/tin-tuc">Tin tức</a> / ${esc(n.dt)}</div><h1 class="D" style="font-size:clamp(28px,4.5vw,56px)">${esc(n.t)}</h1></div></div><section style="padding-top:40px"><div class="wrap art"><p style="font-size:19px;color:var(--ink)">${esc(n.d)}</p><p>Nội dung bài viết minh hoạ. Trên website thật, đội ngũ Win Music soạn bài trong trang quản trị, chèn ảnh, video và bài viết sẽ tự động tối ưu để hiển thị tốt trên Google.</p><p>Bài viết có thể gắn với dịch vụ hoặc khoá học liên quan để dẫn khách tới bước liên hệ.</p></div></section>`}
+function nwDetail(id){const n=S.nw.find(x=>x.id===id);if(!n)return notFound();return `<div class="dh"><img src="${IMG(n.img)}" alt="${esc(n.t)}"><div class="wrap"><div class="crumb"><a href="#/tin-tuc">Tin tức</a> / ${esc(n.dt)}</div><h1 class="D" style="font-size:clamp(28px,4.5vw,56px)">${esc(n.t)}</h1></div></div><section style="padding-top:40px"><div class="wrap art"><p style="font-size:19px;color:var(--ink)">${esc(n.d)}</p>${n.b||''}</div></section>`}
 function contact(){return head('Liên hệ','Liên hệ','Ghé studio, gọi điện hoặc nhắn tin. Chúng tôi phản hồi nhanh trong giờ làm việc.')+
- `<section><div class="wrap ct"><div><div class="ci"><div><small>Địa chỉ</small>Số 12 đường Mẫu, Quận Mẫu, TP.HCM</div><div><small>Hotline</small>09xx xxx xxx</div><div><small>Giờ mở cửa</small>9:00 – 22:00 mỗi ngày</div></div><div style="margin-top:24px">${plan==='full'?quoteForm(''):contactBtns('Chào Win Music, mình cần tư vấn.')}</div></div><div class="map">Bản đồ Google Maps</div></div></section>`}
+ `<section><div class="wrap ct"><div><div class="ci"><div><small>Địa chỉ</small>68 Trần Quang Khải, phường Tân Định, Quận 1, TP.HCM</div><div><small>Hotline</small>0896 207 741</div><div><small>Giờ mở cửa</small>9:00 – 22:00 mỗi ngày</div></div><div style="margin-top:24px">${plan==='full'?quoteForm(''):contactBtns('Chào Win Music, mình cần tư vấn.')}</div></div><div class="map" style="padding:0;overflow:hidden;background:#e9e5dc"><iframe title="Bản đồ đường tới Win Music" src="https://www.google.com/maps?q=68+Tran+Quang+Khai,+Tan+Dinh,+Quan+1,+TP.HCM&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0;width:100%;height:100%;min-height:320px;display:block"></iframe></div></div></section>`}
 const ROOMS=[['A','Phòng A · Band','200.000đ/giờ'],['B','Phòng B · Acoustic','120.000đ/giờ']];let bkR='A',bkS=null;
 function isBk(r,d,h){return S.bk.some(b=>b.r===r&&b.d===d&&b.h===h)||((h*7+d.length+(r==='A'?3:1))%5===0)}
 function booking(){if(plan!=='full')return notFound();const d=$('#bd')?.value||new Date().toISOString().slice(0,10);
@@ -321,7 +321,7 @@ const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
 const A={
  ana(){const ct=S.ana.ct,kw=Object.entries(S.ana.kw).sort((a,b)=>b[1]-a[1]);const bars=Array.from({length:30},(_,i)=>40+Math.round(Math.abs(Math.sin(i*.7))*55+i*1.4));
   const pv=S.pj.map(p=>[p.t,(S.ana.pv?.[p.id]||0)+[820,640,590,410,380,300][S.pj.indexOf(p)%6]]).sort((a,b)=>b[1]-a[1]).slice(0,5);const mx=pv[0][1];
-  return `<h1>Chào Win Music,</h1><p class="sub">30 ngày qua · số liệu từ website và Google Analytics (dữ liệu mẫu).</p>
+  return `<h1>Chào Win Music,</h1><p class="sub">30 ngày qua · số liệu từ website và Google Analytics.</p>
   <div class="kp"><div class="dk"><small>Lượt truy cập</small><b>${S.ana.v.toLocaleString('vi-VN')}</b><i>▲ 23% so với tháng trước</i></div><div><small>Lượt bấm liên hệ</small><b>${sum(ct)}</b><i>Zalo ${ct.zalo} · Mess ${ct.mess} · Gọi ${ct.call}</i></div>
   <div><small>${plan==='full'?'Lượt đặt phòng tập':'Lượt xem dự án'}</small><b>${plan==='full'?S.bk.length+86:3140}</b><i>${plan==='full'?'tự động vào lịch':'tăng đều'}</i></div><div><small>${plan==='full'?'Yêu cầu và đăng ký mới':'Bài viết đã đăng'}</small><b>${plan==='full'?S.leads.length+S.regs.length:S.nw.length}</b><i>${plan==='full'?'xem ở mục bên trái':'trong tháng'}</i></div></div>
   <div class="row2"><div class="cd"><h3>Lượt truy cập theo ngày</h3><div class="ch">${bars.map(b=>`<i style="height:${b}%"></i>`).join('')}</div></div>
@@ -374,7 +374,7 @@ function setPlan(p){plan=p;save();$('#pL').classList.toggle('on',p==='lite');$('
 $('#pL').onclick=()=>setPlan('lite');$('#pF').onclick=()=>setPlan('full');$('#mSite').onclick=()=>setMode('site');$('#mAdm').onclick=()=>setMode('adm');
 CUR=location.hash||'#/';$('#pL').classList.toggle('on',plan==='lite');$('#pF').classList.toggle('on',plan==='full');route();badge();
 window.addEventListener('hashchange',()=>{if(location.hash!==CUR){CUR=location.hash;route()}});
-</script><script>window.FWFX={preBg:"#000"}</script>
+</script><script>window.FWFX={preBg:"#000"};window.FWCT={telLabel:"0896 207 741"}</script>
 <!-- FwdLab FX layer v1 -->
 <style id="fwfx-css">
 .fwfx-pre{position:fixed;inset:0;z-index:9999;background:var(--fwfx-bg,#0B0B0C);color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:clamp(18px,4vw,48px);font:500 clamp(14px,1.2vw,16px)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;transition:transform .9s cubic-bezier(.76,0,.24,1)}
@@ -440,6 +440,73 @@ addEventListener('scroll',function(){requestAnimationFrame(onS)},{passive:true})
 // observe dynamic content (SPA)
 var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){scan(D.body);setAc();onS()},60)}).observe(D.body,{childList:true,subtree:true});
 scan(D.body);onS();
+})();
+</script>
+
+<!-- FwdLab finish layer v1: contact dock, socials, back-to-top, hidden admin entry -->
+<style id="fwfin-css">
+.bar:not(.fwkeep),.fwlab,.fl:has(>[data-ct]),.float,.fwdock,.dock{display:none!important}
+.fwct{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:85;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.fwct a,.fwct button{position:relative;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:#fff;text-decoration:none;box-shadow:0 8px 22px -6px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08) inset;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.fwct a:hover,.fwct button:hover{transform:translateY(-3px);box-shadow:0 14px 28px -8px rgba(0,0,0,.45)}
+.fwct a:focus-visible,.fwct button:focus-visible,.fwsoc a:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 5px #0068FF}
+.fwct svg{width:26px;height:26px;display:block}
+.fwct .zt{font:800 13.5px/1 Arial,Helvetica,sans-serif;letter-spacing:-.01em;color:#fff}
+.fwct .zl{background:#0068FF}.fwct .ms{background:linear-gradient(45deg,#0866FF,#A033FF 70%,#FF5280)}.fwct .ph{background:#16A34A}
+.fwct .ph::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #16A34A;animation:fwring 2.2s ease-out infinite}
+@keyframes fwring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+.fwct .tip{position:absolute;right:62px;top:50%;transform:translate(6px,-50%);white-space:nowrap;background:#111;color:#fff;padding:7px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:.25s;font-size:12.5px}
+.fwct a:hover .tip,.fwct a:focus-visible .tip{opacity:1;transform:translate(0,-50%)}
+.fwct .up{width:42px;height:42px;background:rgba(17,17,17,.82);backdrop-filter:blur(6px);opacity:0;transform:translateY(8px);pointer-events:none}
+.fwct .up.on{opacity:1;transform:none;pointer-events:auto}.fwct .up svg{width:18px;height:18px}
+.fwsoc{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.fwsoc li{margin:0;padding:0}.fwsoc a{width:40px;height:40px;margin:0!important;padding:0!important;border-radius:50%;display:grid;place-items:center;color:inherit;border:1px solid currentColor;opacity:.78;transition:opacity .2s,background .2s,color .2s,border-color .2s}
+.fwsoc a:hover{opacity:1}
+.fwsoc a.f:hover{background:#0866FF;border-color:#0866FF;color:#fff}.fwsoc a.z:hover{background:#0068FF;border-color:#0068FF;color:#fff}.fwsoc a.y:hover{background:#FF0000;border-color:#FF0000;color:#fff}.fwsoc a.t:hover{background:#111;border-color:#111;color:#fff}
+.fwsoc svg{width:18px;height:18px}
+.fwcred{opacity:.6;white-space:nowrap}.fwcred a{display:inline!important;margin:0!important;padding:0!important;color:inherit;text-decoration:underline;text-underline-offset:2px}
+.fwadm{position:fixed;left:16px;bottom:16px;z-index:200;display:none;align-items:center;gap:8px;background:#111;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.fwadm.on{display:inline-flex}
+html.fwin-adm .fwct{display:none}
+@media (max-width:760px){.fwct{right:12px;bottom:max(14px,env(safe-area-inset-bottom));gap:8px}.fwct a,.fwct button{width:46px;height:46px}.fwct .ms{display:none}.fwct svg{width:22px;height:22px}.fwct .zt{font-size:12.5px}.fwct .tip{display:none}.fwsoc{gap:8px}.fwsoc a{width:36px;height:36px}}
+@media (prefers-reduced-motion:reduce){.fwct .ph::before{animation:none;display:none}.fwct a,.fwct button{transition:none}}
+@media print{.fwct,.fwadm{display:none!important}}
+</style>
+<script id="fwfin-js">
+(function(){
+var C=window.FWCT||{};var ZL=C.zalo||'https://zalo.me/0896207741',TEL=C.tel||'0896207741',FB=C.fb||'https://www.facebook.com/',MS=C.mess||'https://m.me/',YT=C.yt||'https://www.youtube.com/',TT=C.tt||'https://www.tiktok.com/';
+var I={
+ zl:'<b class="zt">Zalo</b>',
+ ms:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2C6.4 2 2 6.1 2 11.7c0 2.9 1.2 5.5 3.2 7.3v3.5l3.1-1.7c1.1.3 2.4.5 3.7.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 5-2.7-5.5 5.8z"/></svg>',
+ ph:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+ up:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+ f:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>',
+ z:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 7.2h6.4v1.3L6 14.1h4.5v1.6H3.7v-1.3l4.4-5.6H4V7.2zm8.1 2.3c.6 0 1.1.2 1.5.6v-.5h1.6v6.1h-1.6v-.5c-.4.4-.9.6-1.5.6-1.6 0-2.8-1.4-2.8-3.2s1.2-3.1 2.8-3.1zm.3 1.5c-.8 0-1.4.7-1.4 1.6s.6 1.7 1.4 1.7 1.4-.7 1.4-1.7-.6-1.6-1.4-1.6zM16.3 7h1.6v8.7h-1.6V7zm4.1 2.5c1.7 0 3 1.4 3 3.2s-1.3 3.1-3 3.1-3-1.4-3-3.1 1.3-3.2 3-3.2zm0 1.5c-.8 0-1.4.7-1.4 1.7s.6 1.6 1.4 1.6 1.4-.7 1.4-1.6-.6-1.7-1.4-1.7z"/></svg>',
+ y:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>',
+ t:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v2.6c-1.4.1-2.6-.3-3.9-1.1v5.3c0 4.4-4.4 6.8-7.9 4.6-2.2-1.4-3-4.4-1.7-6.9 1-2 3.2-3 5.3-2.6v2.8c-.4-.1-.9-.2-1.3-.1-1.4.2-2.2 1.3-2 2.6.2 1.4 1.5 2.2 2.8 1.9 1.1-.2 1.8-1.2 1.8-2.4V3h3z"/></svg>'
+};
+var D=document;
+// unified contact dock
+var dk=D.createElement('div');dk.className='fwct';dk.setAttribute('aria-label','Liên hệ nhanh');
+dk.innerHTML='<button type="button" class="up" aria-label="Lên đầu trang">'+I.up+'</button>'+
+ '<a class="ms" href="'+MS+'" target="_blank" rel="noopener" aria-label="Nhắn Messenger">'+I.ms+'<span class="tip">Nhắn Messenger</span></a>'+
+ '<a class="zl" href="'+ZL+'" target="_blank" rel="noopener" aria-label="Nhắn Zalo">'+I.zl+'<span class="tip">Nhắn Zalo</span></a>'+
+ '<a class="ph" href="tel:'+TEL+'" aria-label="Gọi '+(C.telLabel||TEL)+'">'+I.ph+'<span class="tip">Gọi '+(C.telLabel||TEL)+'</span></a>';
+if(!C.noDock)D.body.appendChild(dk);
+var up=dk.querySelector('.up');up.onclick=function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+addEventListener('scroll',function(){up.classList.toggle('on',scrollY>innerHeight*1.2)},{passive:true});
+// footer socials
+D.querySelectorAll('[data-fwsoc]').forEach(function(el){el.innerHTML='<li><a class="f" href="'+FB+'" target="_blank" rel="noopener" aria-label="Facebook">'+I.f+'</a></li><li><a class="z" href="'+ZL+'" target="_blank" rel="noopener" aria-label="Zalo">'+I.z+'</a></li><li><a class="y" href="'+YT+'" target="_blank" rel="noopener" aria-label="YouTube">'+I.y+'</a></li><li><a class="t" href="'+TT+'" target="_blank" rel="noopener" aria-label="TikTok">'+I.t+'</a></li>';el.classList.add('fwsoc')});
+// make every data-ct button really open the channel (sites still count the click)
+D.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-ct]');if(!c||c.closest('.adm,#adm'))return;var k=c.dataset.ct;
+ if(k==='zalo')open(ZL,'_blank','noopener');else if(k==='mess'||k==='fb'||k==='messenger')open(MS,'_blank','noopener');else if(k==='call'||k==='tel'||k==='phone')location.href='tel:'+TEL},false);
+// admin entry: hidden switcher bar stays in DOM; footer link opens admin, floating pill returns
+var mA=D.getElementById('mAdm'),mS=D.getElementById('mSite');
+if(mA&&mS){var b=D.createElement('button');b.type='button';b.className='fwadm';b.innerHTML='&larr; Về website';D.body.appendChild(b);
+ function st(){var on=mA.classList.contains('on')||mA.getAttribute('aria-pressed')==='true';b.classList.toggle('on',on);D.documentElement.classList.toggle('fwin-adm',on)}
+ b.onclick=function(){mS.click();setTimeout(st,30);scrollTo(0,0)};
+ D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-fwadm]');if(a){e.preventDefault();e.stopPropagation();mA.click();setTimeout(st,30);scrollTo(0,0)}},true);
+ new MutationObserver(st).observe(mA,{attributes:true});st()}
 })();
 </script>
 

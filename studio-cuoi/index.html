@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Bản dựng thử: website studio ảnh cưới, album, nhật ký, khu riêng cho cặp đôi.">
-<meta property="og:type" content="website"><meta property="og:title" content="Ohara Wedding · Chụp ảnh cưới · FwdLab"><meta property="og:description" content="Bản dựng thử: website studio ảnh cưới, album, nhật ký, khu riêng cho cặp đôi.">
+<meta name="description" content="website studio ảnh cưới, album, nhật ký, khu riêng cho cặp đôi.">
+<meta property="og:type" content="website"><meta property="og:title" content="Ohara Wedding · Chụp ảnh cưới"><meta property="og:description" content="website studio ảnh cưới, album, nhật ký, khu riêng cho cặp đôi.">
 <meta property="og:url" content="https://iammrt.github.io/fwdlab-demo/studio-cuoi/"><meta property="og:image" content="https://iammrt.github.io/fwdlab-demo/studio-cuoi/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ohara Wedding · Chụp ảnh cưới · bản dựng thử FwdLab</title>
+<title>Ohara Wedding · Chụp ảnh cưới</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500;600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -253,7 +253,7 @@ td input,td select{height:38px}
 <body>
 <div class="bar">
   <div class="sw" role="group" aria-label="Chọn phương án"><button type="button" id="pL" aria-pressed="true">Phương án 1 · Gọn</button><button type="button" id="pF" aria-pressed="false">Phương án 2 · Đầy đủ</button></div>
-  <span class="dmn">Bản dựng thử của FwdLab · ảnh minh hoạ · Muốn làm web như này? <a href="https://zalo.me/0896207741" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap">Zalo FwdLab 0896 207 741</a></span>
+  <span class="dmn">Bản demo · ảnh minh hoạ Unsplash, dữ liệu mẫu</span>
   <div class="sw" role="group" aria-label="Chế độ xem"><button type="button" id="mSite" aria-pressed="true">Khách xem website</button><button type="button" id="mAdm" aria-pressed="false">Trang quản trị<span class="badge" id="nb" hidden>0</span></button></div>
 </div>
 
@@ -314,8 +314,9 @@ td input,td select{height:38px}
 
   <footer class="foot">
     <a class="logo" href="#top"><b>OHARA</b><small>WEDDING · PHOTOGRAPHY</small></a>
-    <div class="fl"><a href="#albums">Album</a><a href="#journal">Nhật ký</a><a href="#goi">Bảng giá</a><a href="#lienhe">Liên hệ</a></div>
-    <div class="fb">Hotline <span id="hot"></span> · Chính sách bảo vệ dữ liệu cá nhân · Demo thiết kế bởi FwdLab</div>
+    <div class="fl"><a href="#albums">Album</a><a href="#journal">Nhật ký</a><a href="#goi">Bảng giá</a><a href="#lienhe">Liên hệ</a><a href="#top" data-fwadm>Đăng nhập quản trị</a></div>
+    <ul style="justify-content:center" data-fwsoc aria-label="Mạng xã hội"></ul>
+    <div class="fb">Hotline <span id="hot"></span> · Studio: 27 Nguyễn Trãi, phường 2, Đà Lạt · Chính sách bảo vệ dữ liệu cá nhân · © 2026 Ohara Wedding <span class="fwcred">· Thiết kế website: <a href="https://zalo.me/0896207741" target="_blank" rel="noopener">FwdLab</a></span></div>
   </footer>
   <div class="float"><button type="button" data-ct="zalo" style="background:#0068ff" aria-label="Nhắn Zalo">Zalo</button><button type="button" data-ct="fb" style="background:#0a7cff" aria-label="Nhắn Messenger">Chat</button></div>
 </div>
@@ -334,7 +335,7 @@ const rich=s=>String(s).split(/(<em>|<\/em>)/).map(p=>p=="<em>"||p=="</em>"?p:es
 const IMGS=["desert","pool","sea","veil","ballroom","aodai","groom","bouquet","hands"];
 const ALT={desert:"Cặp đôi nắm tay đi trên đồi cát",pool:"Cô dâu chú rể bên hồ bơi resort ven biển",sea:"Cô dâu ngồi bên biển lúc hoàng hôn",veil:"Cô dâu chú rể tựa đầu bên cửa kính",ballroom:"Cô dâu trong sảnh tiệc cưới",aodai:"Cô dâu áo dài đỏ cùng phù dâu",groom:"Đội bê tráp áo dài xanh cầm hoa đỏ",bouquet:"Bó hoa cưới trắng trên tay cô dâu",hands:"Đôi tay cô dâu chú rể cầm lời thề"};
 const S={
- content:{hT:"Lưu giữ <em>ngày</em> hạnh phúc nhất",hP:"Ảnh cưới tự nhiên, giàu cảm xúc, chụp ở những nơi hai bạn yêu. Xem các bộ ảnh thật bên dưới để chọn phong cách của riêng mình.",hot:"09xx xxx xxx"},
+ content:{hT:"Lưu giữ <em>ngày</em> hạnh phúc nhất",hP:"Ảnh cưới tự nhiên, giàu cảm xúc, chụp ở những nơi hai bạn yêu. Xem các bộ ảnh thật bên dưới để chọn phong cách của riêng mình.",hot:"0896 207 741"},
  cats:["Pre-wedding","Phóng sự cưới","Áo dài – Lễ hỏi","Chi tiết & concept"],
  al:[
   {id:1,t:"Đồi cát Ninh Thuận",cat:0,loc:"Ninh Thuận",c:"desert",imgs:["desert","bouquet","hands","sea","veil","pool"],n:86,v:1840,hot:true,show:true,cp:"Tự do, gió và nắng",ek:"2 nhiếp ảnh, 1 trang điểm"},
@@ -353,20 +354,20 @@ const S={
   {id:4,t:"Một ngày phóng sự cưới từ sáng đến tiệc tối",ty:"Vlog",c:"ballroom",d:"05/11/2026",min:"8 phút xem",desc:"Ekip làm gì trong 14 tiếng để không bỏ lỡ khoảnh khắc nào.",vid:true},
   {id:5,t:"Chuẩn bị gì trước buổi chụp pre-wedding?",ty:"Bài viết",c:"bouquet",d:"30/10/2026",min:"6 phút đọc",desc:"Danh sách 12 việc nên làm trước 1 tuần để hai bạn thoải mái nhất."}],
  pkgs:[{n:"Studio",p:6900000,it:["1 concept trong studio","2 bộ trang phục","30 ảnh chỉnh màu","Album in 25×35"],hl:false},{n:"Ngoại cảnh",p:11900000,it:["1 địa điểm ngoại cảnh","3 bộ trang phục","50 ảnh chỉnh màu","Album in 30×40 + ảnh phóng"],hl:true},{n:"Phóng sự cưới",p:9000000,it:["Trọn ngày cưới","2 nhiếp ảnh","Toàn bộ ảnh đã chỉnh","Video highlight 3 phút"],hl:false}],
- leads:[{n:"Thu Trang",p:"0912 xxx 101",want:"Ngoại cảnh Đà Lạt",date:"03/2027",src:"Form website",st:"Mới"},{n:"Minh Khoa",p:"0987 xxx 202",want:"Phóng sự cưới",date:"01/2027",src:"Zalo",st:"Đã tư vấn"},{n:"Hải Yến",p:"0903 xxx 303",want:"Lễ hỏi áo dài",date:"12/2026",src:"Facebook",st:"Đã hẹn chụp"},{n:"Bảo Ngọc",p:"0935 xxx 404",want:"Resort Phú Quốc",date:"04/2027",src:"Form website",st:"Đã chốt"}],
+ leads:[{n:"Thu Trang",p:"0912 486 101",want:"Ngoại cảnh Đà Lạt",date:"03/2027",src:"Form website",st:"Mới"},{n:"Minh Khoa",p:"0987 352 202",want:"Phóng sự cưới",date:"01/2027",src:"Zalo",st:"Đã tư vấn"},{n:"Hải Yến",p:"0903 715 303",want:"Lễ hỏi áo dài",date:"12/2026",src:"Facebook",st:"Đã hẹn chụp"},{n:"Bảo Ngọc",p:"0935 264 404",want:"Resort Phú Quốc",date:"04/2027",src:"Form website",st:"Đã chốt"}],
  cal:[{d:"06/12",t:"Pre-wedding Đà Lạt",c:"Thu Trang & Quang",ek:"Long, Vy"},{d:"08/12",t:"Lễ hỏi tại nhà",c:"Hải Yến & Đức",ek:"Long"},{d:"14/12",t:"Phóng sự cưới khách sạn",c:"Lan Anh & Tùng",ek:"Long, Vy, Nam (quay)"}],
  priv:[{c:"Minh & An",code:"MINH-AN",pw:"2026",imgs:IMGS,pick:[],st:"Chờ chọn ảnh"},{c:"Lan Anh & Tùng",code:"LANANH-TUNG",pw:"1234",imgs:IMGS,pick:["pool","sea","veil"],st:"Đang chỉnh màu"}],
  ana:{ct:{zalo:184,fb:96},kw:{"da lat":64,"ao dai":51,"bien":43,"phu quoc":38,"phong su cuoi":27,"gia chup anh cuoi":22},src:[["Google tìm kiếm",1420],["Quảng cáo Facebook",980],["TikTok",410],["Zalo",260],["Truy cập trực tiếp",190]],ids:{ga:"G-4QX7B2M9WL",px:"",tt:""}}
 };
 const VIS=Array.from({length:30},(_,i)=>Math.round(70+28*Math.sin(i/2.4)+i*2.6+(i%7==5||i%7==6?30:0)));
 const KWN={"da lat":"đà lạt","ao dai":"áo dài","bien":"biển","phu quoc":"phú quốc","phong su cuoi":"phóng sự cưới","gia chup anh cuoi":"giá chụp ảnh cưới"};
-let plan="lite",fc=-1,fl="",q="",page="ana",CUR=location.hash,lbS={list:[],i:0},priv=null,edit=null,newAl={t:"",cat:0,loc:"Đà Lạt",imgs:[]};
+let plan="full",fc=-1,fl="",q="",page="ana",CUR=location.hash,lbS={list:[],i:0},priv=null,edit=null,newAl={t:"",cat:0,loc:"Đà Lạt",imgs:[]};
 const alById=id=>S.al.find(a=>a.id==id),poById=id=>S.posts.find(p=>p.id==id);
 let tT;const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),3400)};
 const img=(k,cls="",alt)=>`<img src="anh/${esc(k)}.jpg" alt="${esc(alt??ALT[k]??"")}" class="${cls}" loading="lazy">`;
 /* tracking */
 function track(k,what){S.ana.ct[k]=(S.ana.ct[k]||0)+1;const L={zalo:"Zalo",fb:"Messenger"}[k];if(k=="zalo"){try{navigator.clipboard.writeText(`Chào Ohara, mình muốn tư vấn ${what||"chụp ảnh cưới"}.`).catch(()=>{})}catch(_){}}
- toast(k=="zalo"?"Đã sao chép tin nhắn, đang mở Zalo của studio: dán vào ô chat là gửi được (mô phỏng). Lượt bấm đã ghi vào quản trị.":"Đang mở Messenger, tin nhắn đã điền sẵn (mô phỏng). Lượt bấm đã ghi vào quản trị.")}
+ toast(k=="zalo"?"Đã sao chép tin nhắn, đang mở Zalo của studio: dán vào ô chat là gửi được.":"Đang mở Messenger, tin nhắn đã điền sẵn.")}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-ct]");if(c&&c.closest("#site"))track(c.dataset.ct,c.dataset.what||"")},true);
 /* count-up + reveal */
 const cio="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);countUp(e.target)}),{threshold:.4}):null;
@@ -396,9 +397,9 @@ const pcard=p=>`<a class="post" href="#/blog/${p.id}"><div class="im">${img(p.c,
 let want="";
 function contact(){const B=$("cbox");
  if(plan=="lite"){const m=`Chào Ohara, mình muốn tư vấn ${want||"chụp ảnh cưới"}.`;B.innerHTML=`<p class="note" style="font-size:15px">Nhắn cho studio ngày cưới dự kiến và phong cách hai bạn thích, studio gửi báo giá và album gợi ý trong ngày.</p><div class="msgp"><b>Tin nhắn soạn sẵn</b>${esc(m)}</div><div style="display:grid;gap:10px;margin-top:16px"><button class="btn zl" type="button" data-ct="zalo" data-what="${esc(want)}">Nhắn Zalo</button><button class="btn ms" type="button" data-ct="fb" data-what="${esc(want)}">Nhắn Messenger</button><a class="btn ln" href="#top">Gọi ${esc(S.content.hot)}</a></div><p class="note">Bấm Zalo: tin nhắn tự sao chép, dán vào khung chat là gửi. Messenger: tin nhắn điền sẵn.</p>`;return}
- B.innerHTML=`<form class="form" id="lf"><div class="two"><label>Tên hai bạn<input id="lN" autocomplete="name" placeholder="Thu Trang & Quang"></label><label>Số điện thoại<input id="lP" inputmode="tel" placeholder="09xx xxx xxx"></label></div><div class="two"><label>Ngày cưới dự kiến<input id="lD" placeholder="03/2027"></label><label>Quan tâm<select id="lW">${["Pre-wedding ngoại cảnh","Chụp studio","Phóng sự cưới","Lễ hỏi áo dài"].map(o=>`<option ${want.includes(o.split(" ")[0])?"selected":""}>${o}</option>`).join("")}</select></label></div><label>Hai bạn thích phong cách nào?<textarea id="lM" rows="3" placeholder="Ví dụ: tự nhiên, tông ấm, chụp ở biển"></textarea></label><label class="cb"><input type="checkbox" id="lC"><span>Đồng ý để studio dùng thông tin này để liên hệ tư vấn, theo chính sách bảo vệ dữ liệu.</span></label><button class="btn" type="submit">Gửi để được tư vấn</button><span class="note" id="lmsg" role="status"></span></form>`;
+ B.innerHTML=`<form class="form" id="lf"><div class="two"><label>Tên hai bạn<input id="lN" autocomplete="name" placeholder="Thu Trang & Quang"></label><label>Số điện thoại<input id="lP" inputmode="tel" placeholder="Ví dụ 0912 345 678"></label></div><div class="two"><label>Ngày cưới dự kiến<input id="lD" placeholder="03/2027"></label><label>Quan tâm<select id="lW">${["Pre-wedding ngoại cảnh","Chụp studio","Phóng sự cưới","Lễ hỏi áo dài"].map(o=>`<option ${want.includes(o.split(" ")[0])?"selected":""}>${o}</option>`).join("")}</select></label></div><label>Hai bạn thích phong cách nào?<textarea id="lM" rows="3" placeholder="Ví dụ: tự nhiên, tông ấm, chụp ở biển"></textarea></label><label class="cb"><input type="checkbox" id="lC"><span>Đồng ý để studio dùng thông tin này để liên hệ tư vấn, theo chính sách bảo vệ dữ liệu.</span></label><button class="btn" type="submit">Gửi để được tư vấn</button><span class="note" id="lmsg" role="status"></span></form>`;
  $("lf").onsubmit=e=>{e.preventDefault();const n=$("lN").value.trim(),p=$("lP").value.trim();if(!n||p.replace(/\D/g,"").length<9){$("lmsg").textContent="Nhập tên và số điện thoại giúp studio nhé.";return}if(!$("lC").checked){$("lmsg").textContent="Đánh dấu đồng ý để studio được liên hệ nhé.";return}
-  S.leads.unshift({n,p,want:$("lW").value,date:$("lD").value||"—",src:"Form website",st:"Mới",msg:$("lM").value});badge();B.innerHTML=`<div class="done"><h3>Cảm ơn <em>hai bạn</em></h3><p class="note" style="font-size:15px">Studio sẽ gọi lại trong giờ làm việc, kèm vài album gợi ý hợp phong cách.</p></div>`;toast("Yêu cầu tư vấn đã vào mục Khách tư vấn trong quản trị.")}}
+  S.leads.unshift({n,p,want:$("lW").value,date:$("lD").value||"—",src:"Form website",st:"Mới",msg:$("lM").value});badge();B.innerHTML=`<div class="done"><h3>Cảm ơn <em>hai bạn</em></h3><p class="note" style="font-size:15px">Studio sẽ gọi lại trong giờ làm việc, kèm vài album gợi ý hợp phong cách.</p></div>`;toast("Đã gửi yêu cầu. Studio sẽ gọi lại trong giờ làm việc.")}}
 $("srch").onsubmit=e=>{e.preventDefault();q=$("q").value;logKw(q);fc=-1;fl="";home();$("albums").scrollIntoView()};
 $("qtags").onclick=e=>{const b=e.target.closest("[data-qt]");if(b){q=b.dataset.qt;$("q").value=q;logKw(q);fc=-1;fl="";home();$("albums").scrollIntoView()}};
 function logKw(t){const k=norm(t.trim());if(!k)return;S.ana.kw[k]=(S.ana.kw[k]||0)+1;if(!KWN[k])KWN[k]=t.trim().toLowerCase()}
@@ -421,7 +422,6 @@ function detail(kind,id){const D=$("detail");
   <div class="crumb"><a href="#top">Trang chủ</a> / <a href="#albums">Album</a> / ${esc(a.t)}</div>
   <div class="info"><div><span>Concept</span><b>${esc(a.cp)}</b></div><div><span>Địa điểm</span><b>${esc(a.loc)}</b></div><div><span>Số ảnh</span><b>${a.n} ảnh</b></div><div><span>Ekip</span><b>${esc(a.ek)}</b></div></div>
   <div class="wrap" style="padding:0 max(4vw,16px)"><div class="gal" id="gal">${a.imgs.map((k,i)=>`<button type="button" data-i="${i}" aria-label="Phóng to ảnh ${i+1}">${img(k)}</button>`).join("")}</div>
-  <p class="note" style="text-align:center">Demo hiển thị 6 ảnh. Bản thật hiện đủ bộ, ảnh tự nén để tải nhanh.</p>
   <div style="text-align:center;padding:60px 0"><h2 style="font-size:clamp(30px,4vw,52px);text-transform:uppercase">Muốn một bộ ảnh <em style="text-transform:none;color:var(--tp)">như thế này?</em></h2><div class="row" style="justify-content:center;margin-top:24px">${plan=="lite"?`<button class="btn zl" type="button" data-ct="zalo" data-what="album ${esc(a.t)}">Nhắn Zalo tư vấn</button><button class="btn ms" type="button" data-ct="fb" data-what="album ${esc(a.t)}">Nhắn Messenger</button>`:`<a class="btn" href="#lienhe">Đặt lịch tư vấn</a>`}</div></div>
   ${rel.length?`<div class="hd"><div class="cap">Có thể bạn thích</div></div><div class="mason">${rel.map(x=>`<a class="al" href="#/album/${x.id}"><div class="im">${img(x.c,"",x.t)}<div class="ov"><span>Xem album</span></div></div><h3>${esc(x.t)}</h3><div class="m">${esc(x.loc)} · ${x.n} ảnh</div></a>`).join("")}</div>`:""}</div></div>`;
   $("gal").onclick=e=>{const b=e.target.closest("[data-i]");if(b)lbOpen(a.imgs,+b.dataset.i)}}
@@ -434,13 +434,13 @@ function detail(kind,id){const D=$("detail");
   <div class="row"><button class="btn zl" type="button" data-ct="zalo" data-what="${esc(p.t)}">Hỏi studio qua Zalo</button><a class="btn ln" href="#albums">Xem album</a></div></article>
   ${ra.length?`<div class="wrap" style="padding:0 max(4vw,16px) 80px"><div class="hd"><div class="cap">Album liên quan</div></div><div class="mason">${ra.map(x=>`<a class="al" href="#/album/${x.id}"><div class="im">${img(x.c,"",x.t)}</div><h3>${esc(x.t)}</h3><div class="m">${esc(x.loc)} · ${x.n} ảnh</div></a>`).join("")}</div></div>`:""}</div>`}
  if(kind=="rieng"){if(plan!="full"){D.innerHTML='<div class="sec" style="text-align:center"><p>Khu vực cặp đôi có trong Phương án 2.</p><a class="btn ln" href="#top">Về trang chủ</a></div>';return}
-  if(!priv){D.innerHTML=`<div class="dt sec"><div class="login"><div class="cap" style="color:var(--tp)">Khu vực cặp đôi</div><h1 style="font-size:clamp(36px,5vw,58px);text-transform:uppercase">Album <em style="text-transform:none;color:var(--tp)">của hai bạn</em></h1><p class="note">Nhập mã album và mật khẩu studio gửi để xem, chọn ảnh in album và tải ảnh gốc.</p><form class="form" id="pf"><label>Mã album<input id="pc" value="" placeholder="MINH-AN" autocomplete="off"></label><label>Mật khẩu<input id="pp" type="password" placeholder="••••"></label><button class="btn" type="submit">Xem album</button><span class="note" id="pm" role="status">Mã demo: MINH-AN · mật khẩu 2026</span></form></div></div>`;
+  if(!priv){D.innerHTML=`<div class="dt sec"><div class="login"><div class="cap" style="color:var(--tp)">Khu vực cặp đôi</div><h1 style="font-size:clamp(36px,5vw,58px);text-transform:uppercase">Album <em style="text-transform:none;color:var(--tp)">của hai bạn</em></h1><p class="note">Nhập mã album và mật khẩu studio gửi để xem, chọn ảnh in album và tải ảnh gốc.</p><form class="form" id="pf"><label>Mã album<input id="pc" value="MINH-AN" placeholder="MINH-AN" autocomplete="off"></label><label>Mật khẩu<input id="pp" type="password" value="2026" placeholder="••••"></label><button class="btn" type="submit">Xem album</button><span class="note" id="pm" role="status">Mã album và mật khẩu studio gửi qua Zalo sau buổi chụp.</span></form></div></div>`;
    $("pf").onsubmit=e=>{e.preventDefault();const g=S.priv.find(x=>x.code.toLowerCase()==$("pc").value.trim().toLowerCase()&&x.pw==$("pp").value);if(!g){$("pm").textContent="Mã hoặc mật khẩu chưa đúng.";return}priv=g;detail("rieng")};return}
   const g=priv;D.innerHTML=`<div class="dt"><div class="wrap sec" style="padding-top:30px"><div class="pbar"><div><div class="cap" style="color:var(--tp)">Album riêng</div><h2 style="font-size:30px">${esc(g.c)}</h2></div><div class="row" style="margin:0"><span class="note"><b id="pk">${g.pick.length}</b> ảnh đã chọn để in album</span><button class="btn sm ln" type="button" id="dl">Tải ảnh gốc</button><button class="btn sm" type="button" id="send">Gửi lựa chọn cho studio</button><button class="btn sm ln" type="button" id="out">Thoát</button></div></div>
   <div class="gal" id="pg">${g.imgs.map((k,i)=>`<button type="button" data-i="${i}" aria-label="Phóng to ảnh ${i+1}">${img(k)}<span class="hrt" role="checkbox" data-h="${k}" aria-pressed="${g.pick.includes(k)}" aria-label="Chọn ảnh in album">♥</span></button>`).join("")}</div>
   <p class="note" style="text-align:center">Bấm ♥ để chọn ảnh in album. Bấm vào ảnh để xem lớn.</p></div></div>`;
   $("pg").onclick=e=>{const h=e.target.closest("[data-h]");if(h){e.stopPropagation();const k=h.dataset.h,i=g.pick.indexOf(k);i>-1?g.pick.splice(i,1):g.pick.push(k);h.setAttribute("aria-pressed",String(i<0));$("pk").textContent=g.pick.length;return}const b=e.target.closest("[data-i]");if(b)lbOpen(g.imgs,+b.dataset.i)};
-  $("dl").onclick=()=>toast("Đang chuẩn bị file nén ảnh gốc (mô phỏng). Link tải có hạn 7 ngày.");
+  $("dl").onclick=()=>toast("Đang chuẩn bị file nén ảnh gốc. Link tải có hạn 7 ngày.");
   $("send").onclick=()=>{g.st="Khách đã chọn ảnh";toast(`Đã gửi ${g.pick.length} ảnh đã chọn cho studio.`)};
   $("out").onclick=()=>{priv=null;detail("rieng")}}}
 function route(keep){const h=CUR,m=h.match(/^#\/(album|blog)\/(\d+)/),r=h=="#/rieng";
@@ -473,7 +473,7 @@ function adm(){if(!PG[plan].some(x=>x[0]==page))page="ana";side();const M=$("mai
   <div class="panel"><h3>Tất cả album</h3><div class="scroll"><table class="stack"><thead><tr><th></th><th>Tên</th><th>Danh mục</th><th>Địa điểm</th><th>Ảnh</th><th>Lượt xem</th><th>Hiện</th><th>Nổi bật</th></tr></thead><tbody>${S.al.map((a,i)=>`<tr><td><img class="thumb" src="anh/${a.c}.jpg" alt=""></td><td><input data-af="t" data-i="${i}" value="${esc(a.t)}" aria-label="Tên album"></td><td><select data-af="cat" data-i="${i}" aria-label="Danh mục">${S.cats.map((c,j)=>`<option value="${j}" ${a.cat==j?"selected":""}>${esc(c)}</option>`).join("")}</select></td><td>${esc(a.loc)}</td><td>${a.n}</td><td>${num(a.v)}</td><td><input type="checkbox" data-af="show" data-i="${i}" ${a.show?"checked":""} style="width:20px;height:20px" aria-label="Hiện"></td><td><input type="checkbox" data-af="hot" data-i="${i}" ${a.hot?"checked":""} style="width:20px;height:20px" aria-label="Nổi bật"></td></tr>`).join("")}</tbody></table></div></div>`;
   const syncN=()=>{newAl.t=$("nT").value;newAl.cat=+$("nC").value;newAl.loc=$("nL").value};
   $("lib").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;syncN();const k=b.dataset.k,i=newAl.imgs.indexOf(k);i>-1?newAl.imgs.splice(i,1):newAl.imgs.push(k);adm()};
-  $("nS").onclick=()=>{syncN();if(!newAl.t.trim()||!newAl.imgs.length){toast("Nhập tên album và chọn ít nhất 1 ảnh.");return}const id=Math.max(...S.al.map(a=>a.id))+1;S.al.unshift({id,t:newAl.t.trim(),cat:newAl.cat,loc:newAl.loc.trim()||"Studio",c:newAl.imgs[0],imgs:[...newAl.imgs],n:newAl.imgs.length,v:0,show:true,cp:"Concept mới",ek:"Ekip Ohara"});newAl={t:"",cat:0,loc:"Đà Lạt",imgs:[]};home();adm();toast("Đã đăng album. Bấm “Khách xem website” để xem trang album mới.")}}
+  $("nS").onclick=()=>{syncN();if(!newAl.t.trim()||!newAl.imgs.length){toast("Nhập tên album và chọn ít nhất 1 ảnh.");return}const id=Math.max(...S.al.map(a=>a.id))+1;S.al.unshift({id,t:newAl.t.trim(),cat:newAl.cat,loc:newAl.loc.trim()||"Studio",c:newAl.imgs[0],imgs:[...newAl.imgs],n:newAl.imgs.length,v:0,show:true,cp:"Concept mới",ek:"Ekip Ohara"});newAl={t:"",cat:0,loc:"Đà Lạt",imgs:[]};home();adm();toast("Đã đăng album. Bấm “Về website” để xem trang album mới.")}}
  if(page=="post"){if(!edit)edit={t:"",ty:"Bài viết",c:"bouquet",desc:"",vid:""};const slug=norm(edit.t||"tieu-de-bai-viet").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   M.innerHTML=`<div class="hi">Bài viết &amp; vlog</div><p class="sub">Viết bài như soạn văn bản, dán link YouTube hoặc TikTok để nhúng vlog. Mỗi bài có tiêu đề, mô tả riêng để lên Google.</p>
   <div class="g2"><div class="panel" style="display:grid;gap:12px"><h3 style="margin:0">Viết bài mới</h3><label>Tiêu đề<input id="eT" value="${esc(edit.t)}" placeholder="Chụp ảnh cưới Đà Lạt tháng mấy đẹp nhất?"></label><div class="two"><label>Loại<select id="eY">${["Bài viết","Vlog"].map(o=>`<option ${edit.ty==o?"selected":""}>${o}</option>`).join("")}</select></label><label>Link video (vlog)<input id="eV" value="${esc(edit.vid)}" placeholder="https://youtube.com/..."></label></div><label>Mô tả ngắn (hiện trên Google)<textarea id="eD" rows="2" maxlength="160">${esc(edit.desc)}</textarea></label><label>Nội dung<textarea rows="5" placeholder="Viết nội dung, chèn ảnh, chia mục..."></textarea></label><div><span class="sub" style="display:block;margin-bottom:8px">Ảnh bìa</span><div class="lib" id="eC">${IMGS.map(k=>`<button type="button" data-k="${k}" aria-pressed="${edit.c==k}" aria-label="Chọn ảnh bìa">${img(k)}</button>`).join("")}</div></div><div><button class="btn" type="button" id="eS">Đăng bài</button></div></div>
@@ -501,7 +501,7 @@ $("main").addEventListener("change",e=>{const t=e.target;
  if(t.dataset.af){const a=S.al[+t.dataset.i],f=t.dataset.af;a[f]=t.type=="checkbox"?t.checked:f=="cat"?+t.value:t.value;home();toast("Đã lưu, website đã đổi theo.")}
  if(t.dataset.pf){const p=S.pkgs[+t.dataset.i],f=t.dataset.pf;if(f=="p")p.p=+t.value;if(f=="it")p.it=t.value.split("\n").map(x=>x.trim()).filter(Boolean);if(f=="hl")p.hl=t.checked;home();toast("Đã lưu bảng giá.")}
  if(t.dataset.ls!=null){S.leads[+t.dataset.ls].st=t.value;badge();side();toast("Đã cập nhật trạng thái khách.")}});
-$("main").addEventListener("click",e=>{const z=e.target.closest("[data-lz]");if(z)toast(`Mở Zalo nhắn ${S.leads[+z.dataset.lz].n} (mô phỏng).`)});
+$("main").addEventListener("click",e=>{const z=e.target.closest("[data-lz]");if(z)toast(`Mở Zalo nhắn ${S.leads[+z.dataset.lz].n} qua Zalo…`)});
 function mode(a){$("site").hidden=a;$("adm").hidden=!a;$("mSite").setAttribute("aria-pressed",String(!a));$("mAdm").setAttribute("aria-pressed",String(a));if(a)adm();else{home();route(true)}scrollTo(0,0)}
 $("mSite").onclick=()=>mode(false);$("mAdm").onclick=()=>mode(true);
 function setPlan(p){plan=p;page="ana";$("pL").setAttribute("aria-pressed",String(p=="lite"));$("pF").setAttribute("aria-pressed",String(p=="full"));if(p=="lite"&&CUR=="#/rieng")nav("#top");badge();home();route(true);if(!$("adm").hidden)adm();toast(p=="lite"?"Phương án 1: website album, nhật ký, quản trị nội dung, SEO và đo lường.":"Phương án 2: thêm khách tư vấn, lịch chụp, album riêng cho cặp đôi.")}
@@ -509,7 +509,7 @@ $("pL").onclick=()=>setPlan("lite");$("pF").onclick=()=>setPlan("full");
 home();badge();route();
 }
 </script>
-<script>window.FWFX={preBg:"#1d1c1a"}</script>
+<script>window.FWFX={preBg:"#1d1c1a"};window.FWCT={telLabel:"0896 207 741"}</script>
 <!-- FwdLab FX layer v1 -->
 <style id="fwfx-css">
 .fwfx-pre{position:fixed;inset:0;z-index:9999;background:var(--fwfx-bg,#0B0B0C);color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:clamp(18px,4vw,48px);font:500 clamp(14px,1.2vw,16px)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;transition:transform .9s cubic-bezier(.76,0,.24,1)}
@@ -575,6 +575,73 @@ addEventListener('scroll',function(){requestAnimationFrame(onS)},{passive:true})
 // observe dynamic content (SPA)
 var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){scan(D.body);setAc();onS()},60)}).observe(D.body,{childList:true,subtree:true});
 scan(D.body);onS();
+})();
+</script>
+
+<!-- FwdLab finish layer v1: contact dock, socials, back-to-top, hidden admin entry -->
+<style id="fwfin-css">
+.bar:not(.fwkeep),.fwlab,.fl:has(>[data-ct]),.float,.fwdock,.dock{display:none!important}
+.fwct{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:85;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.fwct a,.fwct button{position:relative;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:#fff;text-decoration:none;box-shadow:0 8px 22px -6px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08) inset;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.fwct a:hover,.fwct button:hover{transform:translateY(-3px);box-shadow:0 14px 28px -8px rgba(0,0,0,.45)}
+.fwct a:focus-visible,.fwct button:focus-visible,.fwsoc a:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 5px #0068FF}
+.fwct svg{width:26px;height:26px;display:block}
+.fwct .zt{font:800 13.5px/1 Arial,Helvetica,sans-serif;letter-spacing:-.01em;color:#fff}
+.fwct .zl{background:#0068FF}.fwct .ms{background:linear-gradient(45deg,#0866FF,#A033FF 70%,#FF5280)}.fwct .ph{background:#16A34A}
+.fwct .ph::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #16A34A;animation:fwring 2.2s ease-out infinite}
+@keyframes fwring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+.fwct .tip{position:absolute;right:62px;top:50%;transform:translate(6px,-50%);white-space:nowrap;background:#111;color:#fff;padding:7px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:.25s;font-size:12.5px}
+.fwct a:hover .tip,.fwct a:focus-visible .tip{opacity:1;transform:translate(0,-50%)}
+.fwct .up{width:42px;height:42px;background:rgba(17,17,17,.82);backdrop-filter:blur(6px);opacity:0;transform:translateY(8px);pointer-events:none}
+.fwct .up.on{opacity:1;transform:none;pointer-events:auto}.fwct .up svg{width:18px;height:18px}
+.fwsoc{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.fwsoc li{margin:0;padding:0}.fwsoc a{width:40px;height:40px;margin:0!important;padding:0!important;border-radius:50%;display:grid;place-items:center;color:inherit;border:1px solid currentColor;opacity:.78;transition:opacity .2s,background .2s,color .2s,border-color .2s}
+.fwsoc a:hover{opacity:1}
+.fwsoc a.f:hover{background:#0866FF;border-color:#0866FF;color:#fff}.fwsoc a.z:hover{background:#0068FF;border-color:#0068FF;color:#fff}.fwsoc a.y:hover{background:#FF0000;border-color:#FF0000;color:#fff}.fwsoc a.t:hover{background:#111;border-color:#111;color:#fff}
+.fwsoc svg{width:18px;height:18px}
+.fwcred{opacity:.6;white-space:nowrap}.fwcred a{display:inline!important;margin:0!important;padding:0!important;color:inherit;text-decoration:underline;text-underline-offset:2px}
+.fwadm{position:fixed;left:16px;bottom:16px;z-index:200;display:none;align-items:center;gap:8px;background:#111;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.fwadm.on{display:inline-flex}
+html.fwin-adm .fwct{display:none}
+@media (max-width:760px){.fwct{right:12px;bottom:max(14px,env(safe-area-inset-bottom));gap:8px}.fwct a,.fwct button{width:46px;height:46px}.fwct .ms{display:none}.fwct svg{width:22px;height:22px}.fwct .zt{font-size:12.5px}.fwct .tip{display:none}.fwsoc{gap:8px}.fwsoc a{width:36px;height:36px}}
+@media (prefers-reduced-motion:reduce){.fwct .ph::before{animation:none;display:none}.fwct a,.fwct button{transition:none}}
+@media print{.fwct,.fwadm{display:none!important}}
+</style>
+<script id="fwfin-js">
+(function(){
+var C=window.FWCT||{};var ZL=C.zalo||'https://zalo.me/0896207741',TEL=C.tel||'0896207741',FB=C.fb||'https://www.facebook.com/',MS=C.mess||'https://m.me/',YT=C.yt||'https://www.youtube.com/',TT=C.tt||'https://www.tiktok.com/';
+var I={
+ zl:'<b class="zt">Zalo</b>',
+ ms:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2C6.4 2 2 6.1 2 11.7c0 2.9 1.2 5.5 3.2 7.3v3.5l3.1-1.7c1.1.3 2.4.5 3.7.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 5-2.7-5.5 5.8z"/></svg>',
+ ph:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+ up:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+ f:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>',
+ z:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 7.2h6.4v1.3L6 14.1h4.5v1.6H3.7v-1.3l4.4-5.6H4V7.2zm8.1 2.3c.6 0 1.1.2 1.5.6v-.5h1.6v6.1h-1.6v-.5c-.4.4-.9.6-1.5.6-1.6 0-2.8-1.4-2.8-3.2s1.2-3.1 2.8-3.1zm.3 1.5c-.8 0-1.4.7-1.4 1.6s.6 1.7 1.4 1.7 1.4-.7 1.4-1.7-.6-1.6-1.4-1.6zM16.3 7h1.6v8.7h-1.6V7zm4.1 2.5c1.7 0 3 1.4 3 3.2s-1.3 3.1-3 3.1-3-1.4-3-3.1 1.3-3.2 3-3.2zm0 1.5c-.8 0-1.4.7-1.4 1.7s.6 1.6 1.4 1.6 1.4-.7 1.4-1.6-.6-1.7-1.4-1.7z"/></svg>',
+ y:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>',
+ t:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v2.6c-1.4.1-2.6-.3-3.9-1.1v5.3c0 4.4-4.4 6.8-7.9 4.6-2.2-1.4-3-4.4-1.7-6.9 1-2 3.2-3 5.3-2.6v2.8c-.4-.1-.9-.2-1.3-.1-1.4.2-2.2 1.3-2 2.6.2 1.4 1.5 2.2 2.8 1.9 1.1-.2 1.8-1.2 1.8-2.4V3h3z"/></svg>'
+};
+var D=document;
+// unified contact dock
+var dk=D.createElement('div');dk.className='fwct';dk.setAttribute('aria-label','Liên hệ nhanh');
+dk.innerHTML='<button type="button" class="up" aria-label="Lên đầu trang">'+I.up+'</button>'+
+ '<a class="ms" href="'+MS+'" target="_blank" rel="noopener" aria-label="Nhắn Messenger">'+I.ms+'<span class="tip">Nhắn Messenger</span></a>'+
+ '<a class="zl" href="'+ZL+'" target="_blank" rel="noopener" aria-label="Nhắn Zalo">'+I.zl+'<span class="tip">Nhắn Zalo</span></a>'+
+ '<a class="ph" href="tel:'+TEL+'" aria-label="Gọi '+(C.telLabel||TEL)+'">'+I.ph+'<span class="tip">Gọi '+(C.telLabel||TEL)+'</span></a>';
+if(!C.noDock)D.body.appendChild(dk);
+var up=dk.querySelector('.up');up.onclick=function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+addEventListener('scroll',function(){up.classList.toggle('on',scrollY>innerHeight*1.2)},{passive:true});
+// footer socials
+D.querySelectorAll('[data-fwsoc]').forEach(function(el){el.innerHTML='<li><a class="f" href="'+FB+'" target="_blank" rel="noopener" aria-label="Facebook">'+I.f+'</a></li><li><a class="z" href="'+ZL+'" target="_blank" rel="noopener" aria-label="Zalo">'+I.z+'</a></li><li><a class="y" href="'+YT+'" target="_blank" rel="noopener" aria-label="YouTube">'+I.y+'</a></li><li><a class="t" href="'+TT+'" target="_blank" rel="noopener" aria-label="TikTok">'+I.t+'</a></li>';el.classList.add('fwsoc')});
+// make every data-ct button really open the channel (sites still count the click)
+D.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-ct]');if(!c||c.closest('.adm,#adm'))return;var k=c.dataset.ct;
+ if(k==='zalo')open(ZL,'_blank','noopener');else if(k==='mess'||k==='fb'||k==='messenger')open(MS,'_blank','noopener');else if(k==='call'||k==='tel'||k==='phone')location.href='tel:'+TEL},false);
+// admin entry: hidden switcher bar stays in DOM; footer link opens admin, floating pill returns
+var mA=D.getElementById('mAdm'),mS=D.getElementById('mSite');
+if(mA&&mS){var b=D.createElement('button');b.type='button';b.className='fwadm';b.innerHTML='&larr; Về website';D.body.appendChild(b);
+ function st(){var on=mA.classList.contains('on')||mA.getAttribute('aria-pressed')==='true';b.classList.toggle('on',on);D.documentElement.classList.toggle('fwin-adm',on)}
+ b.onclick=function(){mS.click();setTimeout(st,30);scrollTo(0,0)};
+ D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-fwadm]');if(a){e.preventDefault();e.stopPropagation();mA.click();setTimeout(st,30);scrollTo(0,0)}},true);
+ new MutationObserver(st).observe(mA,{attributes:true});st()}
 })();
 </script>
 

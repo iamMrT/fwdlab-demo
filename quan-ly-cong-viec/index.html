@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Bản dựng thử: Task Tracker Pro bản web cho đội 50–60 người, Kanban, lịch, timeline, tổng quan.">
-<meta property="og:type" content="website"><meta property="og:title" content="Task Tracker Pro · Bản web · FwdLab"><meta property="og:description" content="Bản dựng thử: Task Tracker Pro bản web cho đội 50–60 người, Kanban, lịch, timeline, tổng quan.">
+<meta name="description" content="Task Tracker Pro bản web cho đội 50–60 người, Kanban, lịch, timeline, tổng quan.">
+<meta property="og:type" content="website"><meta property="og:title" content="Task Tracker Pro · Bản web"><meta property="og:description" content="Task Tracker Pro bản web cho đội 50–60 người, Kanban, lịch, timeline, tổng quan.">
 <meta property="og:url" content="https://iammrt.github.io/fwdlab-demo/quan-ly-cong-viec/"><meta property="og:image" content="https://iammrt.github.io/fwdlab-demo/quan-ly-cong-viec/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Task Tracker Pro · Bản web · bản dựng thử FwdLab</title>
+<title>Task Tracker Pro · Bản web</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23B8860B'/%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <style>
 :root{--ac:#B8860B;--ac2:#9C7208;--acs:#FBF4E4;--bg:#F5F5F7;--card:#fff;--ink:#1D1D1F;--mu:#86868B;--mu2:#6E6E73;--ln:#ECECEE;--ln2:#DCDCE0;--red:#E5383B;--redbg:#FDECEC;--org:#E8890C;--blue:#2F6FEB;--grn:#2FA44F;--plum:#5E1A2E}
@@ -234,7 +234,7 @@ h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.02em;line-height:1.2
 <main id="main"></main>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="md" id="md"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="demo">Bản dựng thử FwdLab · <a href="https://zalo.me/0896207741" target="_blank" rel="noopener" style="color:inherit;font-weight:600">Zalo 0896 207 741</a></div>
+
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -256,12 +256,12 @@ function seed(){
   let id=1;const T=[];
   const mk=o=>T.push(Object.assign({id:id++,type:'work',who:1,cat:'Dự án Website',watch:[],imp:false,urg:false,pr:'Trung bình',st:'todo',sched:'one',date:null,time:'',dur:'',start:null,end:null,rec:'none',desc:'',subs:[],att:[],result:'',archived:false,doneAt:null,created:iso(add(D0,-40))},o));
   const d=n=>iso(add(D0,n));
-  mk({t:'Danh sách công việc cần làm tháng 12',imp:true,pr:'Cao',st:'doing',date:d(-17),watch:[2],result:'https://docs.google.com/ (link mẫu)',subs:Array.from({length:19},(_,i)=>({t:'Việc '+(i+1),d:i<14?1:0}))});
+  mk({t:'Danh sách công việc cần làm tháng 12',imp:true,pr:'Cao',st:'doing',date:d(-17),watch:[2],result:'https://docs.google.com/document/d/1kQ_bao-cao-thang-11',subs:Array.from({length:19},(_,i)=>({t:'Việc '+(i+1),d:i<14?1:0}))});
   mk({t:'[Seeding] Đăng bài giới thiệu sản phẩm mới',imp:true,pr:'Cao',st:'doing',sched:'inf',start:d(-29),cat:'Marketing',att:[{n:'Kịch bản seeding',u:'#'}]});
   mk({t:'Thanh toán máy chủ VPS',imp:true,st:'pause',date:d(-14),cat:'Tài chính & Giấy tờ'});
-  mk({t:'[Contents] Triển khai form nội dung mới',imp:true,urg:true,pr:'Cao',st:'doing',sched:'inf',start:d(-29),cat:'Marketing',watch:[3],att:[{n:'Link nội dung mẫu',u:'#'},{n:'Kho video',u:'#'}],result:'https://drive.google.com/ (link mẫu)',subs:[{t:'Nội dung dạng vlog, kể chuyện đời thường',d:1},{t:'Kịch bản video ngắn',d:1},{t:'Form nội dung nước ngoài',d:1},{t:'Form nội dung trong nước',d:1},{t:'Tìm nguồn tham khảo',d:1}]});
+  mk({t:'[Contents] Triển khai form nội dung mới',imp:true,urg:true,pr:'Cao',st:'doing',sched:'inf',start:d(-29),cat:'Marketing',watch:[3],att:[{n:'Link nội dung mẫu',u:'#'},{n:'Kho video',u:'#'}],result:'https://drive.google.com/drive/folders/noi-dung-thang-12',subs:[{t:'Nội dung dạng vlog, kể chuyện đời thường',d:1},{t:'Kịch bản video ngắn',d:1},{t:'Form nội dung nước ngoài',d:1},{t:'Form nội dung trong nước',d:1},{t:'Tìm nguồn tham khảo',d:1}]});
   mk({t:'Làm khoá học tặng khách hàng',imp:true,sched:'inf',start:d(-34),cat:'Kinh doanh',watch:[2]});
-  mk({t:'[Web] Website giáo dục trẻ em',imp:true,st:'pause',sched:'multi',start:d(-16),end:d(-10),result:'https://example.com (link mẫu)',subs:[{t:'Thiết kế giao diện',d:0},{t:'Lập trình trang chủ',d:0},{t:'Nhập nội dung',d:0},{t:'Kiểm thử',d:0},{t:'Bàn giao',d:0}]});
+  mk({t:'[Web] Website giáo dục trẻ em',imp:true,st:'pause',sched:'multi',start:d(-16),end:d(-10),result:'https://docsos.vn/ra-mat',subs:[{t:'Thiết kế giao diện',d:0},{t:'Lập trình trang chủ',d:0},{t:'Nhập nội dung',d:0},{t:'Kiểm thử',d:0},{t:'Bàn giao',d:0}]});
   mk({t:'Cải tiến website công ty',imp:true,sched:'inf',start:d(-25),subs:[{t:'Tốc độ tải',d:1},{t:'Trang dịch vụ',d:1},{t:'SEO',d:1},{t:'Form liên hệ',d:1},{t:'Ảnh mới',d:1},{t:'Blog',d:0},{t:'Bảo mật',d:0},{t:'Sao lưu',d:0},{t:'Báo cáo',d:0}]});
   mk({t:'[Tháng] Lập danh sách việc tháng 12',imp:true,urg:true,st:'doing',sched:'inf',start:d(-6),desc:'Lập việc cho tháng mới',rec:'monthly',subs:[{t:'Việc 1',d:0},{t:'Việc 2',d:0},{t:'Việc 3',d:0},{t:'Việc 4',d:0}]});
   mk({t:'Đọc sách: Bí mật của may mắn',imp:true,urg:true,st:'doing',date:d(-16),cat:'Phát triển & Học tập',type:'personal',subs:Array.from({length:14},(_,i)=>({t:'Chương '+(i+1),d:i<4?1:0}))});

@@ -306,7 +306,7 @@ footer .big{font-size:clamp(34px,5vw,72px);color:#fff;font-weight:600;letter-spa
 .lnote.on{display:block}
 /* admin */
 .adm{background:var(--sf);min-height:80vh;padding:40px 0 120px}
-.adm h1{font-size:clamp(32px,4vw,52px)}
+.adm .admh{font-size:clamp(32px,4vw,52px)}
 .atabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
 .atabs button{min-height:42px;padding:0 16px;border-radius:var(--r1);background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
 .atabs button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
@@ -335,9 +335,65 @@ footer .big{font-size:clamp(34px,5vw,72px);color:#fff;font-weight:600;letter-spa
 @media(pointer:fine){.cur{display:flex}}
 .cur span{opacity:0;transition:opacity .2s}.cur.big span{opacity:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.ln>span,.rv-up,.sp-ch{transform:none!important;opacity:1!important}.rv-clip{clip-path:none!important}.routes .rt{stroke-dashoffset:0}.hz{height:auto}.hz .stick{position:static;height:auto;padding:80px 0}.hz .rowx{flex-direction:column;transform:none!important}.step{width:auto}.cur{display:none!important}.bars .tr i{width:var(--v)}.mq .trk{animation:none}}
+
+/* ===== lớp hiệu ứng v2 (tham chiếu BBF, Awwwards Nominee 14/12/2026; CINDE Invest in Costa Rica) ===== */
+.ldr{position:fixed;inset:0;z-index:200;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;transition:clip-path 1s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
+.ldr.out{clip-path:inset(0 0 100% 0)}
+.ldr-in{display:flex;align-items:center;gap:18px;font-size:clamp(22px,3vw,40px);font-weight:600;letter-spacing:-.03em}
+.ldr-in .tr{position:relative;width:clamp(120px,22vw,320px);height:2px;background:rgba(143,176,255,.25)}
+.ldr-in .tr i{position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--ac2);box-shadow:0 0 0 6px rgba(143,176,255,.18)}
+.ldr-in .tr b{position:absolute;left:0;top:0;height:2px;background:var(--ac2);width:0}
+.ldr-n{font-family:'JetBrains Mono',monospace;font-size:13px;color:#aebde8;display:flex;gap:18px}
+.ldr-n b{color:#fff;font-weight:500;min-width:3ch;text-align:right}
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--ac);transform-origin:0 50%;transform:scaleX(0);z-index:120;pointer-events:none}
+.hero .bgimg{animation:kb 14s ease-out both}
+@keyframes kb{from{scale:1.12}to{scale:1}}
+.hero .who figure,.hero .routes,.hero .f1{transition:translate .6s cubic-bezier(.19,1,.22,1)}
+/* chữ sáng dần theo cuộn */
+.sw{transition:color .35s}
+.scrub .sw{color:#c5c9d0}.scrub .sw.on{color:inherit}
+/* ảnh tràn màn hình mở rộng khi cuộn */
+.full{clip-path:inset(var(--ci,0%) var(--cx,0%) var(--ci,0%) var(--cx,0%) round var(--cr,0px))}
+/* bảng đến kiểu sân bay */
+.board{background:var(--dark);color:#fff;padding:clamp(70px,9vw,120px) 0}
+.board .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+.board h2{color:#fff}
+.board .head p{color:#aebde8;max-width:46ch;margin:0}
+.brd{width:100%;border-collapse:separate;border-spacing:0 8px;font-family:'JetBrains Mono',monospace}
+.brd th{font:500 12.5px 'Hanken Grotesk',sans-serif;color:#8a93a8;text-align:left;padding:0 10px 4px}
+.brd td{padding:0 10px;white-space:nowrap}
+.fl{display:inline-flex;gap:3px}
+.fl s{text-decoration:none;display:inline-grid;place-items:center;width:1.32em;height:1.8em;background:#151b2b;border-radius:3px;font-size:clamp(13px,1.15vw,16px);color:#f2f4f8;position:relative;overflow:hidden}
+.fl s::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
+.fl s.fx{color:#8fb0ff}
+.st-ok .fl s{color:#7ee0a6}
+.brd tr td:first-child{color:#8a93a8}
+.board .nt{font-size:13px;color:#8a93a8;margin-top:18px}
+@media(max-width:900px){.brd .hm{display:none}.fl s{width:1.15em;height:1.6em;font-size:12px}}
+/* thư viện ảnh nhiều tốc độ */
+.gal{position:relative;padding:clamp(80px,10vw,140px) 0 clamp(60px,8vw,120px);overflow:hidden}
+.gal .intro{max-width:30ch;margin:0 auto 60px;text-align:center;font-size:clamp(26px,3vw,44px);font-weight:600;letter-spacing:-.035em;line-height:1.12}
+.gal .grid{position:relative;height:clamp(760px,92vw,1180px);max-width:1440px;margin:0 auto}
+.gal figure{position:absolute;margin:0;will-change:transform}
+.gal figure .ph{height:100%}
+.gal figcaption{font-size:13.5px;color:var(--mu);margin-top:10px;max-width:34ch}
+.gal figcaption b{color:var(--ink);font-weight:600}
+.g1{left:4%;top:6%;width:22%;height:34%}.g2{left:33%;top:0;width:34%;height:52%}.g3{right:4%;top:16%;width:21%;height:30%}
+.g4{left:10%;top:56%;width:26%;height:30%}.g5{right:12%;top:60%;width:30%;height:34%}
+@media(max-width:900px){.gal .grid{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 var(--pad)}.gal figure{position:static;width:auto;height:auto}.gal figure .ph{aspect-ratio:4/5;height:auto}.g2{grid-column:1/-1}.g2 .ph{aspect-ratio:16/10!important}}
+/* ảnh nổi theo chuột trong danh sách dịch vụ */
+.hov{position:fixed;left:0;top:0;width:300px;height:210px;border-radius:10px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;scale:.85;transition:opacity .3s,scale .4s cubic-bezier(.19,1,.22,1);box-shadow:0 20px 50px rgba(11,15,26,.25)}
+.hov.on{opacity:1;scale:1}
+.hov img{width:100%;height:100%;object-fit:cover}
+.svc ol li{transition:padding .4s cubic-bezier(.19,1,.22,1)}
+@media(pointer:fine){.svc ol li:hover{padding-left:14px}}
+.mq .trk{transition:skew .3s}
+@media(prefers-reduced-motion:reduce){.ldr,.prog,.hov{display:none!important}.hero .bgimg{animation:none}.scrub .sw{color:inherit}.full{clip-path:none}.fl s.fx{color:#f2f4f8}}
 </style>
 </head>
 <body>
+<div class="ldr" id="ldr" aria-hidden="true"><div class="ldr-in"><span>Seoul</span><span class="tr"><b id="ldrB"></b><i id="ldrI"></i></span><span>Bắc Ninh</span></div><div class="ldr-n"><span>ICN → HAN</span><span>2.680 km</span><b id="ldrN">0</b></div></div>
+<div class="prog" id="prog" aria-hidden="true"></div>
 
 <div class="band">Bản dựng thử của FwdLab · tên Trần Minh Khôi, ảnh, dự án và số liệu là hồ sơ mẫu · Muốn làm web như này? <a href="https://zalo.me/0896207741" target="_blank" rel="noopener">Zalo FwdLab 0896 207 741</a></div>
 <div class="demo" role="region" aria-label="Chọn phương án xem thử">
@@ -421,7 +477,7 @@ footer .big{font-size:clamp(34px,5vw,72px);color:#fff;font-weight:600;letter-spa
     <div>
       <p class="lbl" data-i18n="p_lbl">Hồ sơ</p>
       <h2 class="split" data-i18n="p_h">Người đi cùng nhà đầu tư từ mảnh đất trống tới ngày chạy máy</h2>
-      <p class="lead" style="margin-top:26px" data-i18n="p_t1">Tư vấn xúc tiến đầu tư FDI là người đi cùng nhà đầu tư nước ngoài từ lúc chọn tỉnh, chọn khu công nghiệp tới khi nhà máy chạy. Việc của tôi là so sánh địa điểm bằng số liệu, đưa đoàn đi khảo sát, đàm phán điều khoản thuê, rồi phối hợp công ty luật làm giấy phép.</p>
+      <p class="lead scrub" style="margin-top:26px" data-i18n="p_t1">Tư vấn xúc tiến đầu tư FDI là người đi cùng nhà đầu tư nước ngoài từ lúc chọn tỉnh, chọn khu công nghiệp tới khi nhà máy chạy. Việc của tôi là so sánh địa điểm bằng số liệu, đưa đoàn đi khảo sát, đàm phán điều khoản thuê, rồi phối hợp công ty luật làm giấy phép.</p>
       <p class="mu" data-i18n="p_t2">Tôi bắt đầu ở phòng xúc tiến đầu tư của một chủ đầu tư hạ tầng khu công nghiệp tại Bắc Ninh, nên quen cách ban quản lý KCN làm việc và những điều khoản hay bị bỏ sót trong hợp đồng thuê đất. Từ 2020 tôi làm độc lập, không nhận hoa hồng từ một KCN cố định, nên shortlist luôn có địa điểm của nhiều chủ đầu tư.</p>
       <dl class="facts">
         <div><dt data-i18n="f1t">Ngôn ngữ làm việc</dt><dd data-i18n="f1d">Tiếng Việt, tiếng Anh, tiếng Hàn (TOPIK 5)</dd></div>
@@ -451,11 +507,11 @@ footer .big{font-size:clamp(34px,5vw,72px);color:#fff;font-weight:600;letter-spa
         <div class="get"><b data-i18n="get">Bạn nhận được</b><span data-i18n="sv1g">Bảng so sánh 3 địa điểm: giá thuê, phí quản lý, thời hạn đất còn lại, công suất điện, tiêu chuẩn xả thải, quãng đường tới cảng và sân bay. Gửi trong 10 ngày làm việc.</span></div>
       </div>
       <ol>
-        <li><h3 data-i18n="sv2">Khảo sát thực địa</h3><span class="t mono">2–3 ngày</span><p data-i18n="sv2t">Đón đoàn tại sân bay, lịch gặp ban quản lý từng KCN, xem đất và nhà xưởng mẫu, phiên dịch Hàn hoặc Anh suốt chuyến.</p></li>
-        <li><h3 data-i18n="sv3">Đàm phán thuê đất, nhà xưởng</h3><span class="t mono">2–6 tuần</span><p data-i18n="sv3t">Rà từng điều khoản: giá, kỳ thanh toán, phí quản lý, tiến độ bàn giao, điều kiện chấm dứt. Phần môi giới do công ty môi giới có chứng chỉ ký và xuất hoá đơn.</p></li>
-        <li><h3 data-i18n="sv4">Thủ tục đầu tư</h3><span class="t mono">4–10 tuần</span><p data-i18n="sv4t">Phối hợp công ty luật làm Giấy chứng nhận đăng ký đầu tư (IRC), đăng ký doanh nghiệp (ERC), tài khoản vốn đầu tư trực tiếp.</p></li>
-        <li><h3 data-i18n="sv5">Ưu đãi đầu tư</h3><span class="t mono">1 tuần</span><p data-i18n="sv5t">Kiểm tra dự án có thuộc diện ưu đãi thuế thu nhập doanh nghiệp, miễn thuế nhập khẩu máy móc tạo tài sản cố định hay không, và hồ sơ cần chuẩn bị.</p></li>
-        <li><h3 data-i18n="sv6">Đồng hành 6 tháng đầu</h3><span class="t mono">6 tháng</span><p data-i18n="sv6t">Giới thiệu đơn vị tuyển dụng, tư vấn phòng cháy chữa cháy, môi trường, nhà thầu xây dựng và nhà cung cấp nội địa.</p></li>
+        <li data-img="anh/dat-kcn.jpg"><h3 data-i18n="sv2">Khảo sát thực địa</h3><span class="t mono">2–3 ngày</span><p data-i18n="sv2t">Đón đoàn tại sân bay, lịch gặp ban quản lý từng KCN, xem đất và nhà xưởng mẫu, phiên dịch Hàn hoặc Anh suốt chuyến.</p></li>
+        <li data-img="anh/ky-ho-so.jpg"><h3 data-i18n="sv3">Đàm phán thuê đất, nhà xưởng</h3><span class="t mono">2–6 tuần</span><p data-i18n="sv3t">Rà từng điều khoản: giá, kỳ thanh toán, phí quản lý, tiến độ bàn giao, điều kiện chấm dứt. Phần môi giới do công ty môi giới có chứng chỉ ký và xuất hoá đơn.</p></li>
+        <li data-img="anh/hop.jpg"><h3 data-i18n="sv4">Thủ tục đầu tư</h3><span class="t mono">4–10 tuần</span><p data-i18n="sv4t">Phối hợp công ty luật làm Giấy chứng nhận đăng ký đầu tư (IRC), đăng ký doanh nghiệp (ERC), tài khoản vốn đầu tư trực tiếp.</p></li>
+        <li data-img="anh/day-chuyen.jpg"><h3 data-i18n="sv5">Ưu đãi đầu tư</h3><span class="t mono">1 tuần</span><p data-i18n="sv5t">Kiểm tra dự án có thuộc diện ưu đãi thuế thu nhập doanh nghiệp, miễn thuế nhập khẩu máy móc tạo tài sản cố định hay không, và hồ sơ cần chuẩn bị.</p></li>
+        <li data-img="anh/cong-nhan.jpg"><h3 data-i18n="sv6">Đồng hành 6 tháng đầu</h3><span class="t mono">6 tháng</span><p data-i18n="sv6t">Giới thiệu đơn vị tuyển dụng, tư vấn phòng cháy chữa cháy, môi trường, nhà thầu xây dựng và nhà cung cấp nội địa.</p></li>
       </ol>
     </div>
   </div>
@@ -473,6 +529,26 @@ footer .big{font-size:clamp(34px,5vw,72px);color:#fff;font-weight:600;letter-spa
       <div class="step"><div class="no">06</div><h3 data-i18n="q6">Xây dựng, vận hành</h3><p data-i18n="q6t">Nhận bàn giao đất hoặc xưởng, xin phép xây dựng, tuyển người, chạy thử.</p><span class="mono">Tháng 5 trở đi</span></div>
     </div>
     <div class="bar"><i id="hzbar"></i></div>
+  </div>
+</section>
+
+
+<section class="gal" aria-label="Chuyến khảo sát">
+  <p class="intro scrub" data-i18n="g_t">Ba ngày khảo sát cho nhà đầu tư thấy những điều bảng so sánh không ghi: đường vào cổng, mùi nước thải, tiếng ồn ca đêm.</p>
+  <div class="grid">
+    <figure class="g1" data-sp=".10"><div class="ph rv-clip"><img src="anh/thanh-pho.jpg" alt="Thành phố nhìn từ trên cao lúc chiều (ảnh mẫu)" loading="lazy"></div><figcaption><b data-i18n="g1b">Ngày 1</b> · <span data-i18n="g1">gặp sở và ban quản lý KCN, hỏi quỹ đất còn trống</span></figcaption></figure>
+    <figure class="g2" data-sp="-.06"><div class="ph rv-clip"><img src="anh/nha-may.jpg" alt="Nhà máy trong khu công nghiệp (ảnh mẫu)" loading="lazy"></div><figcaption><b data-i18n="g2b">Ngày 2</b> · <span data-i18n="g2">xem 2 lô đất và 1 nhà xưởng xây sẵn, đo tải trọng sàn</span></figcaption></figure>
+    <figure class="g3" data-sp=".18"><div class="ph rv-clip"><img src="anh/cang.jpg" alt="Cảng container (ảnh mẫu)" loading="lazy"></div><figcaption><b data-i18n="g3b">Ngày 2</b> · <span data-i18n="g3">chạy thử quãng đường từ KCN ra cảng, bấm giờ</span></figcaption></figure>
+    <figure class="g4" data-sp=".04"><div class="ph rv-clip"><img src="anh/kho.jpg" alt="Kho hàng xếp pallet (ảnh mẫu)" loading="lazy"></div><figcaption><b data-i18n="g4b">Ngày 3</b> · <span data-i18n="g4">gặp doanh nghiệp đang thuê cùng KCN, hỏi chuyện điện, nước</span></figcaption></figure>
+    <figure class="g5" data-sp=".12"><div class="ph rv-clip"><img src="anh/cong-nhan.jpg" alt="Công nhân trong xưởng (ảnh mẫu)" loading="lazy"></div><figcaption><b data-i18n="g5b">Ngày 3</b> · <span data-i18n="g5">hỏi lương, ca kíp và nguồn lao động quanh KCN</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="board" aria-labelledby="bd-h">
+  <div class="w">
+    <div class="head"><div><p class="lbl" style="color:#aebde8" data-i18n="bd_lbl">Bảng đến</p><h2 class="split" id="bd-h" data-i18n="bd_h">Từ sân bay tới cổng khu công nghiệp</h2></div><p data-i18n="bd_t">Mỗi dòng là một nhà đầu tư tôi đón ở sân bay và đi cùng tới khi dự án có giấy phép.</p></div>
+    <div class="scroll-x"><table class="brd" id="brd"><thead><tr><th data-i18n="bd_c1">Năm</th><th data-i18n="bd_c2">Từ</th><th data-i18n="bd_c3">Đến</th><th class="hm" data-i18n="bd_c4">Mã dự án</th><th data-i18n="bd_c5">Trạng thái</th></tr></thead><tbody></tbody></table></div>
+    <p class="nt" data-i18n="bd_n">Bản dựng thử: dữ liệu mẫu, khớp với bảng dự án bên dưới.</p>
   </div>
 </section>
 
@@ -508,7 +584,7 @@ footer .big{font-size:clamp(34px,5vw,72px);color:#fff;font-weight:600;letter-spa
 <section class="sec" id="so-sanh" style="background:var(--sf)">
   <div class="w">
     <div class="head"><div><p class="lbl" data-i18n="cm_lbl">Câu hỏi hay gặp nhất</p><h2 class="split" data-i18n="cm_h">Thuê đất KCN hay thuê nhà xưởng xây sẵn?</h2></div><span></span></div>
-    <p class="ans" data-i18n="cm_a">Nếu cần chạy máy trong 6 tháng và diện tích dưới 10.000 m², nhà xưởng xây sẵn thường hợp hơn vì dọn vào sau 3 đến 5 tháng và vốn ban đầu thấp. Nếu dây chuyền cần nền móng riêng, tải trọng lớn hoặc định ở lâu dài, thuê đất rồi tự xây sẽ rẻ hơn tính trên 20 năm.</p>
+    <p class="ans scrub" data-i18n="cm_a">Nếu cần chạy máy trong 6 tháng và diện tích dưới 10.000 m², nhà xưởng xây sẵn thường hợp hơn vì dọn vào sau 3 đến 5 tháng và vốn ban đầu thấp. Nếu dây chuyền cần nền móng riêng, tải trọng lớn hoặc định ở lâu dài, thuê đất rồi tự xây sẽ rẻ hơn tính trên 20 năm.</p>
     <div class="scroll-x"><table class="cmp">
       <thead><tr><th></th><th data-i18n="cmA">Thuê đất, tự xây</th><th data-i18n="cmB">Thuê nhà xưởng xây sẵn</th></tr></thead>
       <tbody>
@@ -623,7 +699,7 @@ footer .big{font-size:clamp(34px,5vw,72px);color:#fff;font-weight:600;letter-spa
 <main data-view="admin" class="adm" aria-label="Trang quản trị">
   <div class="w">
     <p class="lbl">Quản trị · đăng nhập bằng email và mã gửi qua email</p>
-    <h1>Chào anh Khôi</h1>
+    <h2 class="admh">Chào anh Khôi</h2>
     <div class="atabs" role="group" aria-label="Mục quản trị">
       <button data-pane="lead" aria-pressed="true">Liên hệ nhà đầu tư</button>
       <button data-pane="pipe" class="pa2only" aria-pressed="false">Sổ theo dõi dự án</button>
@@ -652,6 +728,7 @@ footer .big{font-size:clamp(34px,5vw,72px);color:#fff;font-weight:600;letter-spa
 <div class="fixc"><a class="z" href="#" data-demo="zalo">Zalo</a><a href="#" data-demo="call">Gọi trực tiếp</a></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="cur" id="cur" aria-hidden="true"><span>Xem</span></div>
+<div class="hov" id="hov" aria-hidden="true"><img alt="" src="anh/dat-kcn.jpg"></div>
 
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -681,7 +758,7 @@ let PIPE=JSON.parse(localStorage.getItem('fdi_pipe')||'null')||[
  {n:'Linh kiện, Hàn Quốc',m:'6.000 m² xưởng sẵn · Bắc Ninh',c:0},{n:'Bao bì, Đài Loan',m:'3 ha · Đồng Nai',c:1},{n:'Cơ khí, Nhật Bản',m:'2 ha · Hải Phòng',c:1},{n:'Kho lạnh, Singapore',m:'10 ha · Hưng Yên',c:2},{n:'Dệt, Hàn Quốc',m:'5 ha · Phú Thọ',c:3},{n:'Đồ gỗ, Trung Quốc',m:'3,5 ha · Tây Ninh',c:4},{n:'Thiết bị y tế, Hàn Quốc',m:'8.000 m² · Phú Thọ',c:5}];
 
 /* ---------- i18n ---------- */
-const T={en:{top1:'Working in Hanoi, Bac Ninh, Hai Phong and Ho Chi Minh City',top2:'Meetings Mon–Sat, 8:00–18:00 (GMT+7)',top3:'Send your project brief',role:'FDI investment advisor',n1:'Profile',n2:'Services',n3:'Process',n4:'Projects',n5:'Site finder',n6:'Notes',n7:'FAQ',cta:'Book a call',cta_s:'Contact',
+const T={en:{g_t:'Three days on site show investors what a comparison table leaves out: the gate road, the wastewater smell, the night-shift noise.',g1b:'Day 1',g1:'meet the province and park management, ask about land still available',g2b:'Day 2',g2:'view 2 land plots and 1 ready-built factory, check floor load',g3b:'Day 2',g3:'drive the park-to-port route and time it',g4b:'Day 3',g4:'meet companies already in the park, ask about power and water',g5b:'Day 3',g5:'ask about wages, shifts and the local labour pool',bd_lbl:'Arrivals',bd_h:'From the airport to the industrial park gate',bd_t:'Each row is an investor I met at the airport and stayed with until the project was licensed.',bd_c1:'Year',bd_c2:'From',bd_c3:'To',bd_c4:'Project code',bd_c5:'Status',bd_n:'Demo build: sample data, matching the project table below.',top1:'Working in Hanoi, Bac Ninh, Hai Phong and Ho Chi Minh City',top2:'Meetings Mon–Sat, 8:00–18:00 (GMT+7)',top3:'Send your project brief',role:'FDI investment advisor',n1:'Profile',n2:'Services',n3:'Process',n4:'Projects',n5:'Site finder',n6:'Notes',n7:'FAQ',cta:'Book a call',cta_s:'Contact',
 h_lbl:'Independent FDI advisor · Vietnamese, English, Korean',h1a:'Bring your factory',h1b:'to the right industrial park',h1c:'in Vietnam.',h_sub:'I am Tran Minh Khoi. For 14 years I have taken Korean, Japanese and Taiwanese investors to select land, lease factories and obtain investment licences in northern and southern Vietnam. Send your requirements and within 10 working days I return 3 matching sites with a cost comparison.',h_b1:'Send your project brief',h_b2:'See past projects',h_cap:'FDI advisor, works in Vietnamese, English, Korean',
 s1:'years in investment promotion',s2:'FDI projects supported through licensing',s3:'total registered capital of those projects',s4:'provinces and cities visited with investors',s5:'average months from site visit to land lease',s_note:'Figures as of 30 Nov 2026, from projects I worked on directly.',
 p_lbl:'Profile',p_h:'From an empty plot to the day the machines run',p_t1:'An FDI investment promotion advisor walks foreign investors from choosing a province and an industrial park to the day the plant runs. I compare sites with data, lead site visits, negotiate lease terms and coordinate licensing with law firms.',p_t2:'I started in the investment promotion team of an industrial park developer in Bac Ninh, so I know how park management boards work and which lease clauses are often missed. Since 2020 I have worked independently and take no fixed commission from any single park, so every shortlist covers several developers.',p_cap:'Signing a site survey record with an electronics investor, Bac Ninh, March 2024.',
@@ -777,7 +854,7 @@ let pend=$$('.rv-clip,.rv-up,.split,#nums,#bars');pend.forEach(el=>io.observe(el
 function reveal(el){if(el.classList.contains('is-in'))return;el.classList.add('is-in');if(el.id==='nums')countUp();io.unobserve(el)}
 function sweep(){if(!pend.length)return;const h=innerHeight;pend=pend.filter(el=>{if(el.classList.contains('is-in'))return false;if(!el.offsetParent&&el.id!=='nums')return true;const r=el.getBoundingClientRect();if(r.top<h*.92&&r.bottom>0){reveal(el);return false}return true})}
 function countUp(){$$('.cnt').forEach(c=>{const to=+c.dataset.to,dec=+(c.dataset.dec||0);if(RM){c.textContent=to.toLocaleString('vi-VN',{minimumFractionDigits:dec});return}const t0=performance.now();const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1600)),e=1-Math.pow(1-k,4);c.textContent=(to*e).toLocaleString('vi-VN',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
-requestAnimationFrame(()=>setTimeout(()=>$('#hero').classList.add('is-in'),120));
+(function w(){if($('#hero').dataset.go){setTimeout(()=>$('#hero').classList.add('is-in'),120);return}requestAnimationFrame(w)})();
 $$('.hero .ln>span').forEach((s,i)=>s.style.transitionDelay=(120+i*80)+'ms');
 const mq=$('#mqt');mq.innerHTML+=mq.innerHTML;
 if(RM)$$('.routes .mv').forEach(c=>c.remove());
@@ -793,6 +870,33 @@ if(matchMedia('(pointer:fine)').matches&&!RM){const cur=$('#cur');let x=0,y=0,cx
  document.addEventListener('mouseover',e=>{cur.classList.toggle('big',!!e.target.closest('.ph,.thumb,.who figure'))});
  $$('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')})}
 
+
+/* ===== lớp hiệu ứng v2 ===== */
+const BRD=[['2024','ICN SEOUL','BAC NINH','KR-24-07',1],['2023','KIX OSAKA','HAI PHONG','JP-23-03',1],['2022','TPE TAIPEI','DONG NAI','TW-22-11',1],['2025','SIN SINGAPORE','HUNG YEN','SG-25-02',0],['2024','SZX SHENZHEN','TAY NINH','CN-24-05',1],['2025','ICN SEOUL','PHU THO','KR-25-09',2]];
+const STV={vi:['DANG XAY','CO IRC','DA CHAY MAY'],en:['BUILDING','IRC ISSUED','RUNNING']};
+const fl=(t,cls)=>`<span class="fl ${cls||''}" data-t="${t}">${[...t].map(c=>`<s>${c===' '?'&nbsp;':c}</s>`).join('')}</span>`;
+function renderBoard(){const st=STV[LANG==='vi'?'vi':'en'];$('#brd tbody').innerHTML=BRD.map(r=>`<tr class="${r[4]?'st-ok':''}"><td>${fl(r[0])}</td><td>${fl(r[1].padEnd(13,' '))}</td><td>${fl(r[2].padEnd(9,' '))}</td><td class="hm">${fl(r[3])}</td><td>${fl(st[r[4]].padEnd(11,' '))}</td></tr>`).join('');flipped=false}
+let flipped=false;const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-';
+function flipBoard(){if(flipped||RM)return;flipped=true;const cells=$$('#brd .fl s');cells.forEach((c,i)=>{const t=c.innerHTML;if(t==='&nbsp;')return;let n=6+((i*7)%11);c.classList.add('fx');const iv=setInterval(()=>{if(--n<=0){clearInterval(iv);c.innerHTML=t;c.classList.remove('fx');return}c.textContent=CH[Math.random()*CH.length|0]},55+(i%5)*8)})}
+renderBoard();
+const _setLang=setLang;setLang=function(l){_setLang(l);renderBoard();flipBoard()};$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+const bdo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){flipBoard();bdo.disconnect()}}),{threshold:.3});bdo.observe($('#brd'));
+/* chữ sáng dần */
+function wrapScrub(el){if(el.dataset.sw===el.textContent&&el.querySelector('.sw'))return;const t=el.textContent;el.innerHTML=t.split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:`<span class="sw">${esc(w)}</span>`).join('');el.dataset.sw=el.textContent;el._w=[...el.querySelectorAll('.sw')]}
+function scrub(){if(RM)return;$$('.scrub').forEach(el=>{wrapScrub(el);const r=el.getBoundingClientRect(),h=innerHeight;const p=Math.min(1,Math.max(0,(h*.85-r.top)/(h*.55+r.height*.5)));const n=Math.round(p*el._w.length);el._w.forEach((w,i)=>w.classList.toggle('on',i<n))})}
+/* ảnh tràn mở rộng */
+function expand(){const f=$('.full');if(!f||RM)return;const r=f.getBoundingClientRect(),h=innerHeight;const p=Math.min(1,Math.max(0,(h-r.top)/(h*.9)));const k=1-p;f.style.setProperty('--ci',(k*9).toFixed(2)+'%');f.style.setProperty('--cx',(k*(innerWidth>900?14:5)).toFixed(2)+'%');f.style.setProperty('--cr',(k*24).toFixed(1)+'px')}
+/* thư viện nhiều tốc độ */
+function gal(){if(RM||innerWidth<=900){$$('.gal figure').forEach(f=>f.style.transform='');return}const g=$('.gal .grid');if(!g)return;const r=g.getBoundingClientRect();const c=r.top+r.height/2-innerHeight/2;$$('.gal figure').forEach(f=>{f.style.transform=`translateY(${(c*+f.dataset.sp).toFixed(1)}px)`})}
+/* thanh tiến độ, marquee nghiêng theo tốc độ cuộn */
+let pY=scrollY,vel=0;
+function prog(){const h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.transform=`scaleX(${h>0?scrollY/h:0})`;vel+=((scrollY-pY)-vel)*.15;pY=scrollY;const m=$('#mqt');if(m&&!RM)m.style.skew=`${Math.max(-12,Math.min(12,-vel*.35)).toFixed(2)}deg 0deg`}
+(function loop(){scrub();expand();gal();prog();requestAnimationFrame(loop)})();
+/* hero theo chuột, ảnh nổi trong danh sách dịch vụ */
+if(matchMedia('(pointer:fine)').matches&&!RM){const hero=$('#hero');hero.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$('.hero .routes').style.translate=`${x*-26}px ${y*-14}px`;$('.hero .who figure').style.translate=`${x*14}px ${y*10}px`;$('.hero .f1').style.translate=`${x*34}px ${y*22}px`});hero.addEventListener('pointerleave',()=>$$('.hero .routes,.hero .who figure,.hero .f1').forEach(el=>el.style.translate=''));
+ const hov=$('#hov'),hi=hov.querySelector('img');let hx=0,hy=0,tx=0,ty=0;$$('.svc ol li[data-img]').forEach(li=>{li.addEventListener('pointerenter',()=>{hi.src=li.dataset.img;hov.classList.add('on')});li.addEventListener('pointerleave',()=>hov.classList.remove('on'))});addEventListener('pointermove',e=>{tx=e.clientX+24;ty=e.clientY-105});(function hl(){hx+=(tx-hx)*.14;hy+=(ty-hy)*.14;hov.style.transform=`translate(${hx}px,${hy}px) rotate(${Math.max(-6,Math.min(6,(tx-hx)*.04))}deg)`;requestAnimationFrame(hl)})()}
+/* màn chờ Seoul → Bắc Ninh */
+(function(){const L=$('#ldr');if(RM||sessionStorage.getItem('fdi_ldr')){L.remove();$('#hero').dataset.go=1;return}sessionStorage.setItem('fdi_ldr',1);const t0=performance.now(),B=$('#ldrB'),I=$('#ldrI'),N=$('#ldrN');(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1500)),e=1-Math.pow(1-k,3);B.style.width=(e*100)+'%';I.style.left=`calc(${e*100}% - 6px)`;N.textContent=Math.round(e*100);if(k<1)requestAnimationFrame(f);else setTimeout(()=>{L.classList.add('out');$('#hero').dataset.go=1;setTimeout(()=>L.remove(),1100)},180)})(t0)})();
 setPA(localStorage.getItem('fdi_pa')||'1');
 </script>
 </body>

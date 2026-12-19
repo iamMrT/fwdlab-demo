@@ -47,3 +47,18 @@ Ghi chú: không đo được font bằng JS trên trang gốc (máy làm việc
 
 ## SEO, AEO, GEO đã làm trong demo
 Một H1; title 50–60 ký tự; mô tả 150–160 ký tự; JSON-LD Person, ProfessionalService, FAQPage; câu định nghĩa "Tư vấn xúc tiến đầu tư FDI là..."; câu hỏi làm tiêu đề, trả lời 40–60 chữ ngay dưới; bảng so sánh; bài viết có ngày đăng và tên người viết; ảnh có alt. Demo để noindex vì là bản dựng thử.
+
+## Lớp hiệu ứng v2 (19/12/2026)
+Tham chiếu thêm: BBF (bbf.com, Immersive Garden), Awwwards Nominee 14/12/2026, hạng mục Real Estate. Đã xem trực tiếp: màn chờ hai chữ nối bằng một chấm, hero ảnh tràn, câu giới thiệu sáng dần từng chữ theo cuộn, cụm ảnh rải ở nhiều độ cao trôi khác tốc độ.
+
+| Hiệu ứng | Lấy từ | Áp vào |
+|---|---|---|
+| Màn chờ | BBF: "build. ● future." | Seoul ● Bắc Ninh, chấm chạy trên đường bay, đếm 0–100, ICN → HAN 2.680 km; mở bằng clip-path lên trên; 1 lần mỗi phiên |
+| Chữ sáng dần theo cuộn | BBF: câu "19 years of…" từ xám sang đen | Đoạn định nghĩa ở Hồ sơ, câu trả lời so sánh thuê đất, câu mở phần khảo sát |
+| Cụm ảnh nhiều tốc độ | BBF: gallery rải | Phần "Ba ngày khảo sát": 5 ảnh, mỗi ảnh một tốc độ (data-sp), dưới 900px thành lưới 2 cột |
+| Ảnh tràn mở rộng | BBF hero | Ảnh khung thép: khung bo góc thu nhỏ mở dần ra tràn màn hình khi cuộn tới |
+| Bảng đến kiểu sân bay | Ý tưởng "đường bay về KCN" của dự án | Bảng chữ lật (split-flap) 6 dự án mẫu: năm, sân bay đi, tỉnh đến, mã, trạng thái |
+| Ảnh nổi theo chuột | Danh sách dịch vụ kiểu Awwwards | Rê vào từng dịch vụ hiện ảnh nghiêng theo hướng chuột |
+| Hero theo chuột, Ken Burns | CINDE hero | Đường bay, chân dung, ảnh đất trôi 3 độ sâu; ảnh nền thu từ 1,12 về 1 |
+| Thanh tiến độ, dải chữ nghiêng theo tốc độ cuộn | Chuẩn chung kho mẫu | Vạch 2px màu nhấn trên cùng; marquee nghiêng tối đa 12° |
+Tất cả tắt khi prefers-reduced-motion.

@@ -94,7 +94,7 @@ body.pa2 .pa1only{display:none!important}
 .hero{position:relative;min-height:calc(100svh - 160px);background:var(--dark);color:#fff;overflow:hidden;display:flex;align-items:flex-end}
 .hero .bgimg{position:absolute;inset:-6% 0 0 0;background:url(anh/hero.jpg) center/cover;opacity:.4;will-change:transform}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,26,.2),rgba(11,15,26,.85))}
-.routes{position:absolute;left:0;right:0;top:0;width:100%;height:300px;pointer-events:none}
+.routes{position:absolute;left:0;right:0;top:0;width:100%;height:220px;pointer-events:none}
 .routes .rt{fill:none;stroke:var(--ac2);stroke-width:1.4;stroke-dasharray:1600;stroke-dashoffset:1600;opacity:.85;transition:stroke-dashoffset 2.6s var(--ease)}
 .hero.is-in .routes .rt{stroke-dashoffset:0}
 .routes .city text{fill:#d6defa;font:500 12px "JetBrains Mono",monospace}
@@ -103,12 +103,12 @@ body.pa2 .pa1only{display:none!important}
 @keyframes halo{0%{transform:scale(.6);opacity:1}100%{transform:scale(3.2);opacity:0}}
 .routes .dest text{fill:#fff;font:600 13px "Hanken Grotesk",sans-serif}
 .routes .dest text.co{fill:#aebde8;font:500 11px "JetBrains Mono",monospace}
-.hero .w{position:relative;width:100%;padding-top:300px;padding-bottom:56px;display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:end}
-.hero h1{font-size:clamp(40px,5vw,88px);line-height:.98;letter-spacing:-.05em}
+.hero .w{position:relative;width:100%;padding-top:200px;padding-bottom:48px;display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:end}
+.hero h1{font-size:clamp(40px,4.6vw,80px);line-height:.98;letter-spacing:-.05em}
 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .ln>span{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
 .hero.is-in .ln>span{transform:none}
-.hero .sub{max-width:54ch;color:#cfd5e4;font-size:clamp(17px,1.4vw,20px);margin:26px 0 30px}
+.hero .sub{max-width:56ch;color:#cfd5e4;font-size:clamp(16.5px,1.3vw,19px);margin:20px 0 24px}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .hero .who{position:relative}
 .hero .who figure{margin:0;border-radius:var(--r2);overflow:hidden;background:#222}
@@ -117,9 +117,9 @@ body.pa2 .pa1only{display:none!important}
 .hero .who figcaption b{color:#fff;font-weight:600}
 .float{position:absolute;border-radius:10px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.35)}
 .float img{width:100%;height:100%;object-fit:cover}
-.f1{width:44%;aspect-ratio:1;right:-12%;top:-14%}
-.f2{width:52%;aspect-ratio:4/3;left:-22%;bottom:14%}
-@media(max-width:900px){.hero .w{grid-template-columns:1fr;padding-top:170px}.hero .who{max-width:300px}.f1{right:-10%;top:-10%;width:36%}.f2{display:none}.routes{height:200px}}
+.f1{width:46%;aspect-ratio:1;left:-28%;bottom:22%}
+.f2{display:none}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr;padding-top:110px}.hero .who{max-width:280px}.f1{left:auto;right:-26%;bottom:auto;top:12%;width:40%}.routes{height:120px}}
 /* numbers */
 .nums{border-bottom:1px solid var(--ln)}
 .nums .w{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
@@ -376,7 +376,7 @@ footer .big{font-size:clamp(34px,5vw,72px);color:#fff;font-weight:600;letter-spa
 <section class="hero" id="hero" aria-label="Giới thiệu">
   <div class="bgimg" id="heroBg" role="img" aria-label="Khu công nghiệp nhìn từ trên cao lúc sáng sớm (ảnh mẫu)"></div>
   <div class="shade"></div>
-  <svg class="routes" viewBox="0 0 1440 300" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+  <svg class="routes" viewBox="0 0 1440 300" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">
     <g class="city"><text x="1236" y="44">Seoul 37.56°N</text><text x="1290" y="82">Osaka 34.69°N</text><text x="1250" y="120">Taipei 25.03°N</text><text x="1200" y="158">Shenzhen 22.54°N</text><text x="1060" y="30">Singapore 1.35°N</text></g>
     <path id="r1" class="rt" d="M1230 40 C1060 60 860 110 640 190"/>
     <path id="r2" class="rt" d="M1285 78 C1100 100 900 150 740 222"/>

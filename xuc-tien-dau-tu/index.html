@@ -94,7 +94,7 @@ body.pa2 .pa1only{display:none!important}
 .hero{position:relative;min-height:calc(100svh - 160px);background:var(--dark);color:#fff;overflow:hidden;display:flex;align-items:flex-end}
 .hero .bgimg{position:absolute;inset:-6% 0 0 0;background:url(anh/hero.jpg) center/cover;opacity:.4;will-change:transform}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,26,.2),rgba(11,15,26,.85))}
-.routes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.routes{position:absolute;left:0;right:0;top:0;width:100%;height:300px;pointer-events:none}
 .routes .rt{fill:none;stroke:var(--ac2);stroke-width:1.4;stroke-dasharray:1600;stroke-dashoffset:1600;opacity:.85;transition:stroke-dashoffset 2.6s var(--ease)}
 .hero.is-in .routes .rt{stroke-dashoffset:0}
 .routes .city text{fill:#d6defa;font:500 12px "JetBrains Mono",monospace}
@@ -103,8 +103,8 @@ body.pa2 .pa1only{display:none!important}
 @keyframes halo{0%{transform:scale(.6);opacity:1}100%{transform:scale(3.2);opacity:0}}
 .routes .dest text{fill:#fff;font:600 13px "Hanken Grotesk",sans-serif}
 .routes .dest text.co{fill:#aebde8;font:500 11px "JetBrains Mono",monospace}
-.hero .w{position:relative;width:100%;padding-top:80px;padding-bottom:56px;display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:end}
-.hero h1{font-size:clamp(44px,7.4vw,124px);line-height:.98;letter-spacing:-.05em}
+.hero .w{position:relative;width:100%;padding-top:300px;padding-bottom:56px;display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:end}
+.hero h1{font-size:clamp(40px,5vw,88px);line-height:.98;letter-spacing:-.05em}
 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .ln>span{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
 .hero.is-in .ln>span{transform:none}
@@ -117,9 +117,9 @@ body.pa2 .pa1only{display:none!important}
 .hero .who figcaption b{color:#fff;font-weight:600}
 .float{position:absolute;border-radius:10px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.35)}
 .float img{width:100%;height:100%;object-fit:cover}
-.f1{width:42%;aspect-ratio:1;left:-30%;top:14%}
-.f2{width:46%;aspect-ratio:4/3;left:-18%;bottom:20%}
-@media(max-width:900px){.hero .w{grid-template-columns:1fr;padding-top:56px}.hero .who{max-width:360px}.f1{left:auto;right:-8%;top:-8%;width:34%}.f2{display:none}}
+.f1{width:44%;aspect-ratio:1;right:-12%;top:-14%}
+.f2{width:52%;aspect-ratio:4/3;left:-22%;bottom:14%}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr;padding-top:170px}.hero .who{max-width:300px}.f1{right:-10%;top:-10%;width:36%}.f2{display:none}.routes{height:200px}}
 /* numbers */
 .nums{border-bottom:1px solid var(--ln)}
 .nums .w{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
@@ -376,16 +376,16 @@ footer .big{font-size:clamp(34px,5vw,72px);color:#fff;font-weight:600;letter-spa
 <section class="hero" id="hero" aria-label="Giới thiệu">
   <div class="bgimg" id="heroBg" role="img" aria-label="Khu công nghiệp nhìn từ trên cao lúc sáng sớm (ảnh mẫu)"></div>
   <div class="shade"></div>
-  <svg class="routes" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g class="city"><text x="1290" y="120">Seoul 37.56°N</text><text x="1310" y="210">Osaka 34.69°N</text><text x="1300" y="300">Taipei 25.03°N</text><text x="1260" y="390">Shenzhen 22.54°N</text><text x="1250" y="560">Singapore 1.35°N</text></g>
-    <path id="r1" class="rt" d="M1285 116 C1060 150 900 210 760 300"/>
-    <path id="r2" class="rt" d="M1305 206 C1100 230 930 260 760 300"/>
-    <path id="r3" class="rt" d="M1295 296 C1120 300 960 330 820 380"/>
-    <path id="r4" class="rt" d="M1255 386 C1080 420 930 520 800 610"/>
-    <path id="r5" class="rt" d="M1245 556 C1080 580 930 600 800 610"/>
-    <g class="dest"><circle class="halo" cx="760" cy="300" r="6"/><circle class="c" cx="760" cy="300" r="4.5"/><text x="660" y="290">Bắc Ninh</text><text class="co" x="640" y="276">21.19°N 106.08°E</text></g>
-    <g class="dest"><circle class="halo" cx="820" cy="380" r="6"/><circle class="c" cx="820" cy="380" r="4.5"/><text x="834" y="398">Hải Phòng</text></g>
-    <g class="dest"><circle class="halo" cx="800" cy="610" r="6"/><circle class="c" cx="800" cy="610" r="4.5"/><text x="700" y="640">Đồng Nai</text><text class="co" x="680" y="656">10.95°N 106.82°E</text></g>
+  <svg class="routes" viewBox="0 0 1440 300" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+    <g class="city"><text x="1236" y="44">Seoul 37.56°N</text><text x="1290" y="82">Osaka 34.69°N</text><text x="1250" y="120">Taipei 25.03°N</text><text x="1200" y="158">Shenzhen 22.54°N</text><text x="1060" y="30">Singapore 1.35°N</text></g>
+    <path id="r1" class="rt" d="M1230 40 C1060 60 860 110 640 190"/>
+    <path id="r2" class="rt" d="M1285 78 C1100 100 900 150 740 222"/>
+    <path id="r3" class="rt" d="M1245 116 C1080 130 900 170 740 222"/>
+    <path id="r4" class="rt" d="M1195 154 C1000 170 760 230 520 262"/>
+    <path id="r5" class="rt" d="M1055 26 C880 60 700 150 520 262"/>
+    <g class="dest"><circle class="halo" cx="640" cy="190" r="6"/><circle class="c" cx="640" cy="190" r="4.5"/><text x="560" y="180">Bắc Ninh</text><text class="co" x="520" y="164">21.19°N 106.08°E</text></g>
+    <g class="dest"><circle class="halo" cx="740" cy="222" r="6"/><circle class="c" cx="740" cy="222" r="4.5"/><text x="754" y="240">Hải Phòng</text></g>
+    <g class="dest"><circle class="halo" cx="520" cy="262" r="6"/><circle class="c" cx="520" cy="262" r="4.5"/><text x="410" y="258">Đồng Nai</text><text class="co" x="370" y="242">10.95°N 106.82°E</text></g>
     <circle r="3" fill="#fff" class="mv"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
     <circle r="3" fill="#fff" class="mv"><animateMotion dur="6.5s" repeatCount="indefinite" begin="1.2s"><mpath href="#r3"/></animateMotion></circle>
     <circle r="3" fill="#fff" class="mv"><animateMotion dur="7s" repeatCount="indefinite" begin=".6s"><mpath href="#r4"/></animateMotion></circle>

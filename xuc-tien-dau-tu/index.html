@@ -380,7 +380,7 @@ footer .big{font-size:clamp(34px,5vw,72px);color:#fff;font-weight:600;letter-spa
 .gal figcaption b{color:var(--ink);font-weight:600}
 .g1{left:4%;top:6%;width:22%;height:34%}.g2{left:33%;top:0;width:34%;height:52%}.g3{right:4%;top:16%;width:21%;height:30%}
 .g4{left:10%;top:56%;width:26%;height:30%}.g5{right:12%;top:60%;width:30%;height:34%}
-@media(max-width:900px){.gal .grid{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 var(--pad)}.gal figure{position:static;width:auto;height:auto}.gal figure .ph{aspect-ratio:4/5;height:auto}.g2{grid-column:1/-1}.g2 .ph{aspect-ratio:16/10!important}}
+@media(max-width:900px){.gal .grid{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 var(--pad)}.gal figure{position:static;width:auto;height:auto}.gal figure .ph{aspect-ratio:4/5;height:auto}.g2{grid-column:1/-1;order:-1}.g2 .ph{aspect-ratio:16/10!important}.gal .intro{margin-bottom:40px;padding:0 var(--pad)}}
 /* ảnh nổi theo chuột trong danh sách dịch vụ */
 .hov{position:fixed;left:0;top:0;width:300px;height:210px;border-radius:10px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;scale:.85;transition:opacity .3s,scale .4s cubic-bezier(.19,1,.22,1);box-shadow:0 20px 50px rgba(11,15,26,.25)}
 .hov.on{opacity:1;scale:1}

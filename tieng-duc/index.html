@@ -695,7 +695,7 @@ let ly=0;addEventListener('scroll',()=>{const y=scrollY;$('#nav').classList.togg
 /* ---------- effects ---------- */
 requestAnimationFrame(()=>setTimeout(()=>D.body.classList.add('is-ready'),120));
 $$('.stop').forEach(s=>setTimeout(()=>s.classList.add('on'),RM?0:400+parseFloat(s.dataset.at)*2400));
-$$('.split').forEach(h=>{const words=h.textContent.split(' ');h.innerHTML=words.map(w=>'<span style="white-space:nowrap">'+[...w].map(c=>`<span class="sp-ch">${esc(c)}</span>`).join('')+'</span>').join(' ');let i=0;h.querySelectorAll('.sp-ch').forEach(c=>c.style.transitionDelay=(i++*28)+'ms')});
+$$('.split').forEach(h=>{const words=h.textContent.split(' ');h.setAttribute('aria-label',h.textContent);h.innerHTML=words.map(w=>'<span aria-hidden="true" style="white-space:nowrap">'+[...w].map(c=>`<span class="sp-ch">${esc(c)}</span>`).join('')+'</span>').join(' ');let i=0;h.querySelectorAll('.sp-ch').forEach(c=>c.style.transitionDelay=(i++*28)+'ms')});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);if(e.target.id==='nums')countUp()}}),{threshold:.18});
 $$('.rv-clip,.rv-up,.split,#nums').forEach(el=>io.observe(el));
 $$('.trio .ph').forEach((p,i)=>p.style.transitionDelay=(i*120)+'ms');

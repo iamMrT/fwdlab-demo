@@ -126,7 +126,7 @@ body.pa2 .pa1only{display:none!important}
 .nums div.n{padding:30px 20px 26px 0;border-right:1px solid var(--ln)}
 .nums div.n:last-child{border:0}
 .nums b{display:block;font-size:clamp(34px,4.4vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1}
-.nums span{display:block;font-size:14.5px;color:var(--mu);margin-top:8px;max-width:22ch}
+.nums .n>span{display:block;font-size:14.5px;color:var(--mu);margin-top:8px;max-width:22ch}
 .nums .note{grid-column:1/-1;font-size:13px;color:var(--mu);padding:0 0 16px}
 @media(max-width:900px){.nums .w{grid-template-columns:1fr 1fr}.nums div.n{border-right:0;border-bottom:1px solid var(--ln);padding-left:0}}
 /* generic sections */
@@ -773,7 +773,7 @@ function splitEl(h,force){if(RM)return;const txt=h.textContent;h.setAttribute('a
 $$('.split').forEach(h=>splitEl(h));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');if(e.target.id==='nums')countUp();io.unobserve(e.target)}}),{threshold:.18});
 $$('.rv-clip,.rv-up,.split,#nums,#bars').forEach(el=>io.observe(el));
-function countUp(){$$('.cnt').forEach(c=>{const to=+c.dataset.to,dec=+(c.dataset.dec||0);if(RM){c.textContent=to.toLocaleString('vi-VN',{minimumFractionDigits:dec});return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-k,4);c.textContent=(to*e).toLocaleString('vi-VN',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function countUp(){$$('.cnt').forEach(c=>{const to=+c.dataset.to,dec=+(c.dataset.dec||0);if(RM){c.textContent=to.toLocaleString('vi-VN',{minimumFractionDigits:dec});return}const t0=performance.now();const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1600)),e=1-Math.pow(1-k,4);c.textContent=(to*e).toLocaleString('vi-VN',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 requestAnimationFrame(()=>setTimeout(()=>$('#hero').classList.add('is-in'),120));
 $$('.hero .ln>span').forEach((s,i)=>s.style.transitionDelay=(120+i*80)+'ms');
 const mq=$('#mqt');mq.innerHTML+=mq.innerHTML;

@@ -18,3 +18,9 @@ Cùng dữ liệu, cùng cách tính (chung.js), thanh "Mẫu giao diện" ở t
 - Mẫu 3 · Ảnh công trình: /xay-nha-tron-goi/mau-3/ (trắng đen, Lexend chữ thường, ảnh toàn màn hình, màn chờ "xây ● ở", câu tuyên bố sáng dần theo cuộn, trình chiếu 5 công trình, danh sách công trình có ảnh chạy theo chuột, dự toán dạng câu sửa chữ gạch chân, quy trình ảnh dính, cụm ảnh parallax). Tham chiếu BBF (Awwwards Nominee 14/12/2026).
 - Form ở mẫu 2, 3 lưu chung localStorage nv_leads nên yêu cầu gửi ở đó hiện trong Quản trị của mẫu 1.
 - Đã kiểm Playwright 390 và 1440px: không tràn ngang, không lỗi JS; nhà cấp 4 8×15 m, sân 30 m², móng đơn ra 1.504.500.000đ ở cả mẫu 1 và mẫu 2.
+
+## Trang chủ làm lại (22/12/2026, theo Awwwards)
+
+- Mẫu 1: phần đầu trang là bản vẽ mặt đứng của chính căn nhà (anh/ban-ve-nha-pho.jpg, dựng từ ảnh bằng lọc cạnh). Một kính tròn đi theo chuột (điện thoại: chạm kéo, để yên thì kính tự trôi) soi ra ảnh thật bên dưới; cuộn xuống thì kính phóng ra cả màn hình, thanh "bản vẽ → nhà thật" chạy theo. Tham chiếu A life in storeys (Awwwards Nominee 16/12/2026).
+- Mẫu 2: mô hình 3D nhà phố 5×16 m (three.js r160, để trong vendor/, giấy phép MIT). Kéo để xoay, chọn 1–5 tầng thì tầng mới rơi xuống lắp vào, kéo giờ 06:00–21:00 thì trời, nắng, bóng đổi theo, tối thì đèn cửa sổ sáng. Giá, m² quy đổi, số ngày tính lại theo chung.js. Máy không có WebGL thì hiện ảnh. Tham chiếu Varaždin novogradnja (Awwwards Nominee 24/11/2026).
+- Mẫu 3: màn trắng, chữ "xây nhà · để ở" hai bên một khung hình ngôi nhà; cuộn thì khung mở rộng thành ảnh toàn màn hình, chữ tách ra, rồi hiện câu giới thiệu và nút tính chi phí. Tham chiếu BBF (Awwwards Nominee 14/12/2026).

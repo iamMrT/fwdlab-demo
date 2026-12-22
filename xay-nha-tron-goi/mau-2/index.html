@@ -76,6 +76,49 @@ h2.big{font-size:clamp(36px,5.4vw,84px);line-height:1}
 .glass .acts{display:flex;gap:10px;flex-wrap:wrap}
 .coord{justify-self:end;text-align:right;font-family:var(--mono);font-size:12.5px;opacity:.75;line-height:1.8}
 @media (max-width:820px){.hgrid{grid-template-columns:1fr}.coord{justify-self:start;text-align:left}}
+/* hero 3D · tham chiếu Varaždin novogradnja (Awwwards Nominee 24/11/2026): nhà 3D, giờ trong ngày, chọn tầng */
+.h3d{background:var(--nv);color:#fff;padding:96px 0 clamp(26px,4vw,56px);position:relative;overflow:hidden}
+.h3d::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 20%,rgba(91,108,255,.22),transparent 70%);pointer-events:none}
+.h3g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(20px,3vw,48px);align-items:stretch;position:relative}
+.h3t{display:flex;flex-direction:column;justify-content:flex-end;padding:20px 0}
+.h3t h1{font-size:clamp(42px,5.3vw,92px);line-height:.98;letter-spacing:-.045em;font-weight:600;margin-top:18px}
+.h3p{font-weight:300;font-size:clamp(16px,1.3vw,18px);opacity:.85;max-width:44ch;margin:24px 0}
+.h3t .acts{display:flex;gap:10px;flex-wrap:wrap}
+.h3t .coord{font-family:var(--mono);font-size:12px;opacity:.55;margin-top:28px}
+.h3v{position:relative;border-radius:22px;overflow:hidden;min-height:clamp(460px,72svh,760px);background:linear-gradient(var(--sk1,#F2B98A),var(--sk2,#F7E3C9) 70%,var(--sk3,#D9CBB4));transition:background .2s;touch-action:pan-y;cursor:grab}
+.h3v:active{cursor:grabbing}
+.h3v canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.h3fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.h3fb[hidden]{display:none}
+.h3hint{position:absolute;top:16px;left:18px;font-size:12px;color:var(--ink);background:rgba(255,255,255,.75);padding:6px 10px;border-radius:999px;transition:opacity .6s}
+.h3time{position:absolute;top:12px;right:18px;font-size:clamp(28px,3vw,44px);color:rgba(22,26,51,.85);letter-spacing:-.02em;transition:color .3s}
+.h3v.night .h3time{color:rgba(255,255,255,.9)}
+.h3ctl{position:absolute;left:14px;right:14px;bottom:14px;padding:16px 18px;display:grid;grid-template-columns:1fr 1fr auto;gap:10px 22px;align-items:center;background:rgba(22,26,51,.72);border-color:rgba(255,255,255,.14)}
+.h3row{display:flex;flex-direction:column;gap:8px}
+.h3row .sm{opacity:.75;font-size:13px}
+.h3fl{display:flex;gap:6px}
+.h3fl button{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-weight:500;transition:background .25s,color .25s}
+.h3fl button[aria-pressed=true]{background:#fff;color:var(--nv)}
+#h3h{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent}
+#h3h::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(90deg,#F2B98A,#9CC7F0 45%,#F2A365 75%,#2D3463)}
+#h3h::-moz-range-track{height:4px;border-radius:9px;background:linear-gradient(90deg,#F2B98A,#9CC7F0 45%,#F2A365 75%,#2D3463)}
+#h3h::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-9px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#h3h::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:0}
+.h3out{text-align:right;display:flex;flex-direction:column;font-size:13px;opacity:.95}
+.h3out b{font-size:clamp(26px,2.4vw,36px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.h3ctl .h3s{grid-column:1/-1;margin:0;font-size:12.5px;opacity:.6;font-weight:300}
+@media (max-width:900px){
+ .h3d{padding-top:86px}
+ .h3g{grid-template-columns:1fr}
+ .h3t{padding:0}
+ .h3t .coord{display:none}
+ .h3v{min-height:0;height:auto;padding-top:min(96vw,460px)}
+ .h3v canvas{height:min(96vw,460px);bottom:auto}
+ .h3ctl{position:relative;grid-template-columns:1fr auto;left:auto;right:auto;bottom:auto;margin:0 8px 8px;padding:14px}
+ .h3out{font-size:12px;max-width:44vw}
+ .h3ctl>label{grid-column:1/-1;order:3}
+ .h3fl button{width:36px;height:36px}
+ .h3s{order:4}
+}
 /* mission */
 .mis{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,80px);align-items:center}
 .mis .im{border-radius:var(--r2);overflow:hidden;aspect-ratio:4/5}
@@ -219,17 +262,29 @@ footer p{margin:0 0 6px}
 </div></div>
 
 <main>
-<section class="hero" id="hero">
- <img src="../anh/biet-thu-san-vuon.jpg" alt="Biệt thự hai tầng trắng, ban công gỗ, vườn chuối phía trước. Ảnh mẫu" fetchpriority="high">
- <div class="w">
-  <h1><span class="ln"><span>Nhà của bạn,</span></span><span class="ln"><span>một giá</span></span><span class="ln"><span>từ ngày ký.</span></span></h1>
-  <div class="hgrid">
-   <div class="glass">
-    <div class="row"><span>Đang nhận công trình</span><span>TP.HCM · Đồng Nai · Tây Ninh</span></div>
-    <p>Nhà Vuông xây trọn gói nhà phố, biệt thự, nhà cấp 4 và xây lại nhà cũ. Giá trọn gói từ 5.900.000đ mỗi m² quy đổi, ghi trong hợp đồng cùng danh mục vật tư.</p>
-    <div class="acts"><a class="btn lt" href="#du-toan">Tính chi phí nhà tôi</a><a class="btn ol" href="#cong-trinh">Xem 6 công trình</a></div>
+<section class="h3d" id="hero">
+ <div class="w h3g">
+  <div class="h3t">
+   <p class="kick" style="color:#B9C6FF">Đang nhận công trình · TP.HCM · Đồng Nai · Tây Ninh</p>
+   <h1><span class="ln"><span>Nhà của bạn,</span></span><span class="ln"><span>một giá</span></span><span class="ln"><span>từ ngày ký.</span></span></h1>
+   <p class="h3p">Chọn số tầng, kéo giờ trong ngày để xem căn nhà phố 5×16 m của bạn. Con số bên dưới tính theo đúng bảng đơn giá Nhà Vuông 2026.</p>
+   <div class="acts"><a class="btn lt" href="#du-toan">Tính chi phí nhà tôi</a><a class="btn ol" href="#cong-trinh">Xem 6 công trình</a></div>
+   <div class="coord">10.7872° N · 106.7498° E · văn phòng An Khánh</div>
+  </div>
+  <div class="h3v" id="h3v">
+   <canvas id="h3c" aria-label="Mô hình 3D nhà phố, xoay bằng cách kéo"></canvas>
+   <img class="h3fb" src="../anh/biet-thu-san-vuon.jpg" alt="Biệt thự hai tầng trắng, ban công gỗ. Ảnh mẫu" hidden>
+   <span class="h3hint mono" id="h3hint">kéo để xoay nhà</span>
+   <span class="h3time mono" id="h3tl">17:30</span>
+   <div class="h3ctl glass">
+    <div class="h3row">
+     <span class="sm">Số tầng</span>
+     <div class="h3fl" id="h3fl" role="group" aria-label="Số tầng"><button type="button" data-f="1">1</button><button type="button" data-f="2">2</button><button type="button" data-f="3" aria-pressed="true">3</button><button type="button" data-f="4">4</button><button type="button" data-f="5">5</button></div>
+    </div>
+    <label class="h3row"><span class="sm">Giờ trong ngày</span><input type="range" id="h3h" min="6" max="21" step="0.25" value="17.5" aria-label="Giờ trong ngày"></label>
+    <div class="h3out" aria-live="polite"><span id="h3a">350 m² quy đổi</span><b class="mono" id="h3p">2,07 tỷ</b></div>
+    <p class="h3s">Nhà phố 5×16 m, móng băng, sân thượng có tum, gói tiêu chuẩn. Dữ liệu mẫu.</p>
    </div>
-   <div class="coord">10.7872° N<br>106.7498° E<br>văn phòng An Khánh, TP.HCM</div>
   </div>
  </div>
 </section>
@@ -420,6 +475,89 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 $$('.rv,#ctr,#hero,#misIm').forEach(x=>io.observe(x));
 if(RM)$$('[data-roll]').forEach(el=>el.textContent=el.dataset.roll);
 renderPrice();calc();
+</script>
+<script>
+/* hero 3D: nhà phố dựng từng tầng, giờ trong ngày, xoay bằng kéo */
+(async()=>{
+ const box=document.getElementById('h3v'),cv=document.getElementById('h3c'),RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const flBox=document.getElementById('h3fl'),hr=document.getElementById('h3h'),tl=document.getElementById('h3tl'),outA=document.getElementById('h3a'),outP=document.getElementById('h3p');
+ let FL=3;
+ const price=()=>{const r=NV.calc({type:'pho',w:5,l:16,yard:20,fl:FL,mong:'bang',mai:'tum',goi:'tc'});outA.textContent=`${FL} tầng · ${NV.fmt(r.area)} m² quy đổi · ${r.days} ngày`;outP.textContent=(Math.round(r.tot/1e7)/100).toFixed(2).replace('.',',')+' tỷ'};
+ price();
+ const fallback=()=>{cv.hidden=true;box.querySelector('.h3fb').hidden=false;document.getElementById('h3hint').hidden=true};
+ let T;try{const gl=document.createElement('canvas').getContext('webgl2')||document.createElement('canvas').getContext('webgl');if(!gl)throw 0;T=await import('../vendor/three.module.min.js')}catch(e){fallback();bindUI(null);return}
+ const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+ R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+ const S=new T.Scene();S.fog=new T.Fog(0xF2E2CE,60,140);
+ const C=new T.PerspectiveCamera(32,1,.1,300);
+ const hemi=new T.HemisphereLight(0xffffff,0xC9B79C,.9);S.add(hemi);
+ const sun=new T.DirectionalLight(0xffffff,2.2);sun.castShadow=true;sun.shadow.mapSize.set(innerWidth<700?1024:2048,innerWidth<700?1024:2048);
+ Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:120});sun.shadow.bias=-.0008;S.add(sun);S.add(sun.target);
+ // ground + lot
+ const ground=new T.Mesh(new T.PlaneGeometry(220,220),new T.MeshStandardMaterial({color:0xD8CDBB,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
+ const road=new T.Mesh(new T.PlaneGeometry(220,7),new T.MeshStandardMaterial({color:0x6E6A66,roughness:.95}));road.rotation.x=-Math.PI/2;road.position.set(0,.01,15.5);road.receiveShadow=true;S.add(road);
+ const yard=new T.Mesh(new T.BoxGeometry(5,.12,4),new T.MeshStandardMaterial({color:0xB9B3A8,roughness:.9}));yard.position.set(0,.06,10);yard.receiveShadow=true;S.add(yard);
+ const M={wall:new T.MeshStandardMaterial({color:0xF1EEE8,roughness:.85}),wall2:new T.MeshStandardMaterial({color:0xE2DDD3,roughness:.9}),slab:new T.MeshStandardMaterial({color:0xBDB7AC,roughness:.8}),
+  glass:new T.MeshStandardMaterial({color:0x7E97AD,roughness:.12,metalness:.35,emissive:0xFFC07A,emissiveIntensity:0}),wood:new T.MeshStandardMaterial({color:0x8A5A3B,roughness:.7}),
+  rail:new T.MeshStandardMaterial({color:0xA9C3D6,roughness:.1,metalness:.1,transparent:true,opacity:.45}),dark:new T.MeshStandardMaterial({color:0x2D3463,roughness:.6}),
+  ghost:new T.MeshStandardMaterial({color:0xE7DED0,roughness:1}),leaf:new T.MeshStandardMaterial({color:0x6F8F5A,roughness:.9}),trunk:new T.MeshStandardMaterial({color:0x6B4E3A})};
+ const bx=(w,h,d,m,x,y,z,par)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;par.add(o);return o};
+ // neighbours
+ [[-5.4,7.2],[-10.8,10.8],[5.4,3.6],[10.8,7.2],[-16.2,7.2],[16.2,10.8]].forEach(([x,h])=>{bx(5.3,h,16,M.ghost,x,h/2,0,S)});
+ // trees
+ [[-1.6,13],[4.2,12.4],[-7,12.8]].forEach(([x,z])=>{bx(.25,2.2,.25,M.trunk,x,1.1,z,S);const c=new T.Mesh(new T.IcosahedronGeometry(1.3,0),M.leaf);c.position.set(x,3,z);c.castShadow=true;S.add(c)});
+ const house=new T.Group();S.add(house);
+ const FH=3.6,floors=[];
+ function mkFloor(i){const g=new T.Group();
+  bx(5.2,.28,16.2,M.slab,0,.14,0,g);
+  bx(.25,FH-.28,16,M.wall,-2.475,FH/2+.14,0,g);bx(.25,FH-.28,16,M.wall,2.475,FH/2+.14,0,g);bx(4.7,FH-.28,.25,M.wall,0,FH/2+.14,-7.88,g);
+  if(i===0){bx(1.3,FH-.28,.2,M.wall2,-1.75,FH/2+.14,7.9,g);bx(2.6,2.6,.08,M.glass,.55,1.6,7.92,g);bx(.9,2.4,.12,M.wood,-1.75,1.36,8.0,g);bx(5.2,.3,1.6,M.slab,0,FH-.05,8.7,g)}
+  else{bx(4.2,2.5,.08,M.glass,0,1.7,7.85,g);bx(.25,FH-.28,.2,M.wall,-2.25,FH/2+.14,7.9,g);bx(.25,FH-.28,.2,M.wall,2.25,FH/2+.14,7.9,g);
+   bx(5.2,.22,1.3,M.slab,0,.11,8.6,g);bx(5,1.05,.05,M.rail,0,.75,9.23,g);
+   for(let k=0;k<9;k++)bx(.09,2.6,.1,M.wood,-1.95+k*.49,1.75,8.15+((k%2)?.0:.05),g)}
+  // side windows
+  bx(.06,1.3,2.2,M.glass,2.62,2,-2,g);bx(.06,1.3,1.4,M.glass,2.62,2,3.8,g);
+  g.userData={i,y:i*FH,t:0};return g}
+ // roof group (parapet + tum)
+ const roof=new T.Group();bx(5.2,.28,16.2,M.slab,0,.14,0,roof);bx(5.2,1.1,.15,M.wall,0,.83,8.02,roof);bx(.15,1.1,16,M.wall,-2.52,.83,0,roof);bx(.15,1.1,16,M.wall,2.52,.83,0,roof);
+ const tum=new T.Group();bx(4.95,3,4,M.wall,0,1.78,-5.9,tum);bx(5.3,.25,4.6,M.dark,0,3.4,-5.9,tum);bx(1,2.3,.08,M.glass,1.2,1.5,-3.86,tum);roof.add(tum);house.add(roof);
+ function setFloors(n,anim=true){while(floors.length<n){const f=mkFloor(floors.length);f.position.y=anim?f.userData.y+9:f.userData.y;f.userData.t=anim?0:1;f.scale.setScalar(1);house.add(f);floors.push(f)}
+  while(floors.length>n){const f=floors.pop();house.remove(f)}floors.forEach(f=>f.userData.dead=false)}
+ setFloors(FL,false);
+ // camera framing
+ const look=new T.Vector3(0,5.2,1.5);let rot=.62,trot=.62,drag=null,idle=0;
+ function resize(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();frame()}
+ function frame(){const top=FL*FH+3,dist=(C.aspect<.85?40:30)+top*1.45;look.y=top*.42;C.position.set(Math.sin(rot)*dist,top*.5+7,Math.cos(rot)*dist+1.5);C.lookAt(look)}
+ // time of day
+ const sky=[[6,'#F4B486','#F8DCC0','#D8C6AE'],[9,'#9CC7F0','#DCEBF7','#D6CCBB'],[13,'#7FB3E8','#D2E6F7','#D3CABA'],[16.5,'#F3B37E','#F7DFC4','#D8C6AE'],[18.5,'#B5677A','#F0A36B','#8F7A6E'],[19.5,'#2A3466','#5B4E7A','#3A3550'],[21,'#0E1530','#1B2348','#222035']];
+ const lerpC=(a,b,k)=>{const A=new T.Color(a),B=new T.Color(b);return '#'+A.lerp(B,k).getHexString()};
+ let H=+hr.value;
+ function setHour(h){H=h;let i=0;while(i<sky.length-2&&h>sky[i+1][0])i++;const a=sky[i],b=sky[i+1],k=Math.min(1,Math.max(0,(h-a[0])/(b[0]-a[0])));
+  box.style.setProperty('--sk1',lerpC(a[1],b[1],k));box.style.setProperty('--sk2',lerpC(a[2],b[2],k));box.style.setProperty('--sk3',lerpC(a[3],b[3],k));
+  const day=Math.max(0,Math.sin((h-6)/13*Math.PI)),night=Math.min(1,Math.max(0,(h-18.2)/1.6));
+  const ang=(h-6)/13*Math.PI;sun.position.set(Math.cos(ang)*-34,Math.max(4,Math.sin(ang)*40),18);
+  sun.intensity=.2+2.4*day*(1-night);sun.color.set(h<8||h>16.5?0xFFB37A:0xFFF6E8);hemi.intensity=.35+.6*day;hemi.color.set(night>.5?0x8A93C9:0xffffff);
+  M.glass.emissiveIntensity=night*1.6+(h>17.5?.25:0);R.toneMappingExposure=1.05-.25*night;S.fog.color.set(lerpC(a[3],b[3],k));
+  box.classList.toggle('night',night>.4);const hh=Math.floor(h),mm=Math.round((h-hh)*60);tl.textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')}
+ bindUI({setFloors,setHour});
+ // drag rotate
+ box.addEventListener('pointerdown',e=>{if(e.target.closest('.h3ctl'))return;drag={x:e.clientX,r:trot};idle=performance.now();box.setPointerCapture(e.pointerId);document.getElementById('h3hint').style.opacity=0});
+ box.addEventListener('pointermove',e=>{if(!drag)return;trot=drag.r-(e.clientX-drag.x)*.008;idle=performance.now()});
+ box.addEventListener('pointerup',()=>drag=null);box.addEventListener('pointercancel',()=>drag=null);
+ new ResizeObserver(resize).observe(box);resize();
+ // intro: sunrise to golden hour
+ let intro=RMq?1:0;const t0=performance.now();let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(box);
+ function loop(now){requestAnimationFrame(loop);if(!vis)return;
+  if(intro<1){intro=Math.min(1,(now-t0)/2600);const e=1-Math.pow(1-intro,3);setHour(6+(+hr.value-6)*e)}
+  if(!drag&&!RMq&&now-idle>3500)trot+=.0012;
+  rot+=(trot-rot)*.08;
+  floors.forEach(f=>{const u=f.userData;if(u.t<1){u.t=Math.min(1,u.t+.035);const e=1-Math.pow(1-u.t,4);f.position.y=u.y+9*(1-e)}});
+  const top=FL*FH;roof.position.y+=(top-roof.position.y)*.12;frame();R.render(S,C)}
+ roof.position.y=FL*FH;setHour(RMq?+hr.value:6);requestAnimationFrame(loop);
+ function bindUI(api){
+  flBox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FL=+b.dataset.f;flBox.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));price();if(api)api.setFloors(FL)});
+  hr.addEventListener('input',()=>{intro=1;const h=+hr.value;if(api)api.setHour(h);else{const hh=Math.floor(h);tl.textContent=String(hh).padStart(2,'0')+':'+String(Math.round((h-hh)*60)).padStart(2,'0')}})}
+})();
 </script>
 </body>
 </html>

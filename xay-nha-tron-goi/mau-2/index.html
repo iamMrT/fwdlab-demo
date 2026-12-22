@@ -46,12 +46,12 @@ h2.big{font-size:clamp(36px,5.4vw,84px);line-height:1}
 .seg a{padding:6px 12px;border-radius:999px;font-size:13px;color:#ddd;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
 .seg a[aria-current=page]{background:#fff;color:#111}
 /* nav island */
-.island{position:sticky;top:12px;z-index:60;margin:0 var(--pad);height:0}
-.island .bar{margin-top:12px}
+.island{position:sticky;top:0;z-index:60;margin:0 var(--pad);height:0}
+.island .bar{position:relative;top:12px}
 @media (max-width:640px){.demo>span:first-child,.demo>.sm,.demo>span:last-child{display:none}.demo{padding:6px 12px}.seg a{padding:5px 9px;font-size:12px}.band{font-size:12px;padding:6px 12px}}
 @media (max-width:640px){.wres .iso{max-width:240px}}
 .island .bar{display:flex;align-items:center;gap:20px;padding:10px 10px 10px 22px;border-radius:14px;background:rgba(22,26,51,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.08);transition:transform .5s var(--ease)}
-.island.hide .bar{transform:translateY(-140%)}
+.island.hide .bar{transform:translateY(-160%)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
 .logo svg{width:28px;height:28px}
 .island nav{display:flex;gap:20px;font-size:15px}.island nav a{text-decoration:none;opacity:.85}.island nav a:hover{opacity:1}

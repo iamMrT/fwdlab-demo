@@ -62,6 +62,7 @@ section{position:relative}
 .seg{display:inline-flex;background:#3a3a3a;border-radius:999px;padding:3px}
 .seg button{padding:6px 12px;border-radius:999px;font-size:13px;color:#ddd;min-height:32px}
 .seg button[aria-pressed=true]{background:#fff;color:#111}
+.seg a{padding:6px 12px;border-radius:999px;font-size:13px;color:#ddd;min-height:32px;display:inline-flex;align-items:center;text-decoration:none}.seg a[aria-current=page]{background:#fff;color:#111}
 body.pa1 .pa2only{display:none!important}
 body.pa2 .pa1only{display:none!important}
 /* loader */
@@ -90,7 +91,7 @@ body.pa2 .pa1only{display:none!important}
 .nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .zl{font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
 @media (max-width:1100px){.nav nav{display:none}}
-@media (max-width:640px){.top .hide-s{display:none}.nav .zl{display:none}.nav{top:0}.demo{position:static;font-size:12.5px;padding:6px 12px;gap:6px}.demo>span:first-child{display:none}.seg button{padding:5px 9px;font-size:12px}.band{font-size:12px;padding:6px 12px}.top .w{min-height:34px;gap:10px;font-size:12.5px}}
+@media (max-width:640px){.top .hide-s{display:none}.nav .zl{display:none}.nav{top:0}.demo{position:static;font-size:12.5px;padding:6px 12px;gap:6px}.seg button,.seg a{padding:5px 9px;font-size:12px}.seg .lg{display:none}.band{font-size:12px;padding:6px 12px}.top .w{min-height:34px;gap:10px;font-size:12.5px}}
 /* hero */
 .hero{background:var(--frame);padding:10px}
 .hcard{position:relative;border-radius:var(--r2);overflow:hidden;min-height:calc(100svh - 200px);color:var(--bp);display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto 1fr auto auto;padding:clamp(20px,3vw,40px);gap:0 20px}
@@ -409,8 +410,8 @@ footer .big{font-family:var(--serif);font-size:clamp(60px,13vw,220px);color:#1f1
 
 <div class="band">Bản dựng thử của FwdLab · tên Nhà Vuông, đơn giá, công trình và đội ngũ là dữ liệu mẫu · Muốn làm web như này? <a href="https://zalo.me/0896207741" target="_blank" rel="noopener">Zalo FwdLab 0896 207 741</a></div>
 <div class="demo" role="region" aria-label="Chọn phương án xem thử">
- <span>Xem thử:</span>
- <span class="seg" role="group" aria-label="Phương án"><button data-pa="1" aria-pressed="true">PA1 · Website + dự toán</button><button data-pa="2" aria-pressed="false">PA2 · thêm cổng chủ nhà</button></span>
+ <span class="seg" role="group" aria-label="Mẫu giao diện"><a href="./" aria-current="page">Mẫu 1</a><a href="mau-2/">Mẫu 2</a><a href="mau-3/">Mẫu 3</a></span>
+ <span class="seg" role="group" aria-label="Phương án"><button data-pa="1" aria-pressed="true">PA1<span class="lg"> · Website + dự toán</span></button><button data-pa="2" aria-pressed="false">PA2<span class="lg"> · thêm cổng chủ nhà</span></button></span>
  <span class="sp"></span>
  <span class="seg" role="group" aria-label="Chế độ"><button data-mode="site" aria-pressed="true">Website</button><button data-mode="admin" aria-pressed="false">Quản trị</button><button data-mode="portal" aria-pressed="false" class="pa2only">Cổng chủ nhà</button></span>
 </div>

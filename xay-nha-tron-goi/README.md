@@ -8,3 +8,13 @@ Bản dựng thử FwdLab cho công ty thiết kế, thi công xây nhà trọn 
 - Thiết kế: xem DESIGN.md (tham chiếu Dwell, Site of the Day 19/12/2026 và PDA Architecture, Site of the Day 05/12/2026).
 - Ảnh: Pexels (nhà phố hoàng hôn Kon Tum, nhà cấp 4, biệt thự, đổ sàn, thợ xây tường Hải Phòng, công trình hẻm, bản vẽ) và 2 ảnh nội thất có sẵn trong repo. Ảnh mẫu, thay bằng ảnh công trình thật.
 - Đã kiểm bằng Playwright ở 390 và 1440px: không tràn ngang, không lỗi JS; luồng dự toán → gửi yêu cầu → Quản trị → sửa đơn giá → Cổng chủ nhà chạy đúng.
+
+## 3 mẫu giao diện (thêm 22/12/2026)
+
+Cùng dữ liệu, cùng cách tính (chung.js), thanh "Mẫu giao diện" ở trên cùng để khách chuyển qua lại:
+
+- Mẫu 1 · Bản vẽ: /xay-nha-tron-goi/ (bản đầy đủ, có Quản trị và Cổng chủ nhà).
+- Mẫu 2 · Xanh công trình: /xay-nha-tron-goi/mau-2/ (xanh than, chữ Be Vietnam Pro đậm, thanh menu kính nổi, hai lối xây mới / xây lại nhà cũ, đơn giá dạng tab có khối nhà isometric, dự toán 5 câu hỏi, danh mục công trình kéo ngang, 5 bước có icon, đồng hồ TP.HCM). Tham chiếu Agrobex Deweloper (Awwwards Nominee 06/12/2026).
+- Mẫu 3 · Ảnh công trình: /xay-nha-tron-goi/mau-3/ (trắng đen, Lexend chữ thường, ảnh toàn màn hình, màn chờ "xây ● ở", câu tuyên bố sáng dần theo cuộn, trình chiếu 5 công trình, danh sách công trình có ảnh chạy theo chuột, dự toán dạng câu sửa chữ gạch chân, quy trình ảnh dính, cụm ảnh parallax). Tham chiếu BBF (Awwwards Nominee 14/12/2026).
+- Form ở mẫu 2, 3 lưu chung localStorage nv_leads nên yêu cầu gửi ở đó hiện trong Quản trị của mẫu 1.
+- Đã kiểm Playwright 390 và 1440px: không tràn ngang, không lỗi JS; nhà cấp 4 8×15 m, sân 30 m², móng đơn ra 1.504.500.000đ ở cả mẫu 1 và mẫu 2.

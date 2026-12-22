@@ -47,3 +47,12 @@ Thay tên, logo, ảnh công trình thật, đơn giá thật, đội ngũ thậ
 | Hero ảnh tràn, nav chữ thường | PDA Architecture, Site of the Day 05/12/2026 (pda.archi) | video công trình tràn màn hình, nav grotesk 16px chữ thường, nút "Contact us" viên sáng | ảnh nhà phố hoàng hôn làm nền hero, nav Geist 15px |
 | Danh sách dự án | PDA | tên dự án + địa điểm, ảnh lớn đổi theo dòng đang rê | lưới công trình: mã, phường, m², chi phí, ngày bàn giao |
 | Màu | Dwell #161605/#F5F4ED, PDA #161616/#ECEAE5 (Awwwards ghi) | nền tối gần đen + sáng ấm | giữ #161616, đổi nền sáng sang trắng và #F2F2F1 cho sạch |
+
+## Mẫu 2 · Xanh công trình
+- Màu: --nv #161A33, --sf #F3F4F7, --ice #DDE3F5, chữ #12142A. Font: Be Vietnam Pro 300–600, JetBrains Mono cho số.
+- Hiệu ứng: chữ hero trượt lên từng dòng, ảnh hero thu dần, số chạy từng chữ số (2017, 126, 42), khối nhà isometric dựng tầng theo số tầng, menu kính ẩn khi cuộn xuống, kéo chuột danh mục.
+- Không chữ nghiêng, không tô màu một chữ trong tiêu đề.
+
+## Mẫu 3 · Ảnh công trình
+- Màu: #0E0E0E / #fff / #F4F4F2. Font: Lexend 300–500, tiêu đề chữ thường.
+- Hiệu ứng: màn chờ hai chữ có chấm, header đổi màu theo nền sáng/tối, trình chiếu ảnh mở kiểu rèm có thanh thời gian 6 giây và vuốt trên điện thoại, ảnh nổi theo chuột ở danh sách công trình (điện thoại hiện ảnh nhỏ trong dòng), ảnh quy trình đổi theo bước, 4 ảnh trôi khác tốc độ.

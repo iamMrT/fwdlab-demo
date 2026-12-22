@@ -1,0 +1,14 @@
+# Nhà Vuông (thương hiệu mẫu do FwdLab dựng)
+
+> Công ty mẫu xây nhà trọn gói nhà phố, biệt thự, nhà cấp 4 tại TP.HCM, Đồng Nai, Tây Ninh. Giá tính theo m² quy đổi, chốt trong hợp đồng. Mọi tên, giá, công trình trên trang là dữ liệu mẫu, cập nhật 22/12/2026.
+
+## Trang chính
+- [Đơn giá xây nhà 2026](https://iammrt.github.io/fwdlab-demo/xay-nha-tron-goi/#don-gia): thô 3.850.000đ, Tiêu chuẩn 5.900.000đ, Khá 6.700.000đ, Cao cấp 7.900.000đ mỗi m² quy đổi (mẫu)
+- [Cách tính diện tích xây dựng](https://iammrt.github.io/fwdlab-demo/xay-nha-tron-goi/#cach-tinh): bảng hệ số móng, mái, sân, hầm, ví dụ nhà 5×16 m ra 350 m²
+- [Công cụ dự toán](https://iammrt.github.io/fwdlab-demo/xay-nha-tron-goi/#du-toan)
+- [Quy trình 7 bước và tiến độ 168 ngày](https://iammrt.github.io/fwdlab-demo/xay-nha-tron-goi/#quy-trinh)
+- [Hỏi đáp](https://iammrt.github.io/fwdlab-demo/xay-nha-tron-goi/#hoi-dap)
+
+## Nguồn số liệu thị trường
+- Khoảng giá trọn gói 5–8 triệu/m², thô 3,5–4,5 triệu/m²: VTC News, 25/11/2026
+- Miễn giấy phép nhà ở riêng lẻ dưới 7 tầng, dưới 500 m² sàn ngoài khu đô thị: Luật Xây dựng 135/2025/QH15, hiệu lực 1/7/2026

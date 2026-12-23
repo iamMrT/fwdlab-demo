@@ -1,8 +1,12 @@
-# Demo website logistics: KHƠI (thương hiệu mẫu)
+# Demo website logistics: KHƠI (thương hiệu mẫu), 3 mẫu
 
-- Link: https://iammrt.github.io/fwdlab-demo/logistics/
-- Thanh trên: PA1 (giới thiệu, tính khối, xin báo giá, quản trị) / PA2 (thêm tra lô hàng, cước tham khảo, tiếng Anh). Dữ liệu lưu localStorage `khoi-v1`.
-- Ý tưởng: thùng container. Màn mở là hai cánh cửa thùng, giữa trang là lô hàng đi qua 6 chặng, máy tính khối làm đầy thùng 20 feet.
-- Màu: #062A33 nền biển, #FFC629 vàng cẩu, #D2492F đỏ thùng hàng. Chữ: Archivo (kéo rộng cho tiêu đề), để sẵn trong font/.
-- Tham khảo: United Carriers (Awwwards SOTD 6/9/2026), M.V.P. Trans-Logistics (Honorable Mention 6/2/2026). Chỉ học nhịp bố cục.
-- Ảnh: Unsplash, giấy phép miễn phí. Khách thật thay bằng ảnh kho, xe của họ.
+| Mẫu | Link | Điểm chính | Gói báo giá |
+|---|---|---|---|
+| 1 · Ảnh | /logistics/ | Ảnh thật, tính khối, lịch tàu, tra lô hàng, quản trị, 16 trang có địa chỉ riêng | PA1 9,75tr · PA2 16,5tr |
+| 2 · 3D cảng | /logistics/mau-2/ | Bến cảng 3D, cuộn theo thùng hàng, ngày chuyển đêm, xoay tàu, máy bay, xe | 30tr |
+| 3 · 3D điều hành | /logistics/mau-3/ | Địa cầu tuyến tàu, xếp hàng 3D vào container, cổng khách hàng, bảng điều hành | 48tr |
+
+- Three.js r170 (MIT) trong vendor/. Dữ liệu đất liền: Natural Earth qua world-atlas. Máy không có WebGL thì hiện ảnh.
+- Tham khảo: United Carriers (Awwwards SOTD 6/9/2026), M.V.P. Trans-Logistics (Honorable Mention 6/2/2026).
+- Ảnh: Unsplash. Dữ liệu demo: localStorage khoi-v2, khoi3-v1.
+- Trang tĩnh sinh sẵn nội dung, mỗi trang 1 H1, title 40–55 ký tự, mô tả 112–150 ký tự, canonical, JSON-LD, sitemap.xml, llms.txt. Bản thật bỏ noindex.

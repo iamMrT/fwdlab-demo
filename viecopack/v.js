@@ -15,7 +15,7 @@ const VC=$$('.cv');if(VC.length){const{KH}=await import('./khung.js'),doc=innerW
   const cuon=()=>{want=o.tien();o.sau&&o.sau(want);if(RM){now=want;hinh()}};
   addEventListener('scroll',cuon,{passive:true});addEventListener('resize',()=>{size();cuon();hinh()});size();cuon();if(!o.mo)now=want;
   T.push({buoc(){const d=want-now;now+=Math.abs(d)<.0003?d:d*(o.mo?.05:.12);lang=Math.abs(d)<.0012;hinh()},lai(){last=-1;if(RM)now=want;hinh()}})};
- const m0=$('.mo0 .cv'),tr=$('.tr');if(m0)tao(m0,{mo:true,day:0,tu:na+nb,den:na+nb+nc-1,khung:s=>na+nb+s*(nc-1),tien:()=>Math.min(1,.5+.5*scrollY/innerHeight)});
+ const m0=$('.mo0 .cv'),tr=$('.tr');if(m0)tao(m0,{mo:true,day:0,tu:na,den:na+nb-1,khung:s=>na+s*(nb-1),tien:()=>Math.min(1,.42+.58*scrollY/innerHeight)});
  if(tr){const cap=[...tr.querySelectorAll('.cp')],moc=[0,(na+.6)/TG,(na+nb+3.2+3.2+2)/TG];tao(tr.querySelector('.cv'),{day:.085,tu:0,den:99,khung:kh,tien:()=>{const r=tr.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))},sau:w=>{let k=0;moc.forEach((m,i)=>{if(w>=m)k=i});cap.forEach((c,i)=>c.classList.toggle('on',i===k))}})}
  if(!RM)(function lap(){T.forEach(t=>t.buoc());requestAnimationFrame(lap)})();
  (async()=>{const L=doc?KH.doc:KH.ngang;for(const g of L){const b=await(await fetch(g.f)).blob();let o=0;await Promise.all(g.i.map(async(id,k)=>{const x=b.slice(o,o+=g.s[k],'image/webp');G[id]=await createImageBitmap(x)}));T.forEach(t=>t.lai())}window.__xong=true})().catch(e=>console.error(e))}

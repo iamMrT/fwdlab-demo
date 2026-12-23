@@ -21,7 +21,7 @@ h1,h2,h3{font-weight:760;letter-spacing:-.04em;line-height:1;text-wrap:balance}
 .nav{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:26px;padding:14px var(--pad);color:var(--fg);transition:color .5s}
 .lg{display:flex;align-items:center;gap:9px;font-weight:800;font-size:25px;letter-spacing:-.05em}.lg svg{width:36px;height:36px}
 .nav nav{margin-left:auto;display:flex;gap:26px;font-weight:600}.nav nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-.nav.w{background:#fff;color:var(--ink)}
+.nav:not(.w) nav{background:#fff;color:var(--ink);border-radius:99px;padding:10px 22px}.nav.w{background:#fff;color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:99px;background:var(--red);color:#fff;font-weight:680;transition:transform .35s var(--ez),background .25s;white-space:nowrap}.btn:hover{transform:translateY(-2px);background:#C93520}.btn.i{background:var(--ink)}.btn.i:hover{background:#0C1530}.btn.s{min-height:44px;padding:0 18px;font-size:16px}
 .track{position:relative;z-index:1;height:980vh}
 .hero{position:absolute;top:0;left:0;right:0;height:calc(100svh - 110px);padding:clamp(10px,3vh,40px) var(--pad);pointer-events:none}

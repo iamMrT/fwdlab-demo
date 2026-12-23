@@ -1,0 +1,20 @@
+# KHƠI Logistics (thương hiệu mẫu FwdLab)
+
+> Giao nhận tại Hải Phòng, Bắc Ninh: đường biển, hàng không, xe tải, hải quan, kho.
+
+- [Vận chuyển hàng quốc tế, LCL từ 1 khối](https://iammrt.github.io/fwdlab-demo/logistics/): Gửi hàng lẻ LCL, container và hàng không từ Hải Phòng, Bắc Ninh đi Hàn Quốc, Nhật, Mỹ, châu Âu. Lấy hàng tại xưởng, làm tờ khai, giao tận kho bên mua.
+- [Dịch vụ logistics tại Hải Phòng, Bắc Ninh](https://iammrt.github.io/fwdlab-demo/logistics/dich-vu-logistics): Năm dịch vụ: vận chuyển đường biển, đường hàng không, xe tải kéo container, thủ tục hải quan, cho thuê kho. Thuê riêng từng việc hoặc trọn gói.
+- [Vận chuyển đường biển FCL, LCL từ Hải Phòng](https://iammrt.github.io/fwdlab-demo/logistics/van-chuyen-duong-bien): Gửi nguyên container hoặc ghép hàng lẻ từ 1 khối. Đi Thượng Hải 5–7 ngày, Busan 6–8 ngày, Los Angeles 20–24 ngày. Xem lịch tàu và xin báo giá.
+- [Gửi hàng đường hàng không quốc tế từ 45 kg](https://iammrt.github.io/fwdlab-demo/logistics/van-chuyen-hang-khong): Bay từ Nội Bài và Tân Sơn Nhất, 1 đến 5 ngày tới sân bay bên mua. Cách tính cân quy đổi dài × rộng × cao chia 6.000 và mẹo giảm tiền cước.
+- [Xe tải, kéo container Bắc Ninh – Hải Phòng](https://iammrt.github.io/fwdlab-demo/logistics/xe-tai-keo-container): Lấy hàng ở khu công nghiệp, kéo container 20 và 40 feet ra cảng Hải Phòng, chở hàng Hà Nội – TP.HCM 3 đến 4 ngày. Xe từ 1,25 đến 15 tấn.
+- [Dịch vụ khai báo hải quan trọn gói](https://iammrt.github.io/fwdlab-demo/logistics/khai-bao-hai-quan): Tra mã HS, kiểm tra giấy tờ, mở tờ khai xuất nhập khẩu, xin C/O. Luồng xanh xong trong ngày, luồng vàng và đỏ 1 đến 3 ngày.
+- [Cho thuê kho Hải Phòng, Bắc Ninh 6.200 m²](https://iammrt.github.io/fwdlab-demo/logistics/cho-thue-kho-hai-phong): Gửi hàng theo pallet hoặc theo m², đóng gói, dán nhãn, kiểm đếm. Nhận hàng 7:00 đến 21:00 thứ Hai đến thứ Bảy, báo tồn kho mỗi sáng.
+- [Lịch tàu Hải Phòng, Cát Lái và cách tính khối](https://iammrt.github.io/fwdlab-demo/logistics/lich-tau): Số ngày tàu chạy từ Hải Phòng, Cát Lái đi Thượng Hải, Singapore, Busan, Tokyo, Los Angeles, Rotterdam. Có công cụ tính khối chọn LCL hay container.
+- [Tra cứu lô hàng bằng mã](https://iammrt.github.io/fwdlab-demo/logistics/tra-cuu-lo-hang): Nhập mã trên phiếu nhận hàng để xem hàng đang ở kho, trên tàu hay đã tới cảng đến. Không phải đăng nhập, người nhận cũng xem được.
+- [Giới thiệu KHƠI Logistics, giao nhận tại Hải Phòng](https://iammrt.github.io/fwdlab-demo/logistics/gioi-thieu): Làm giao nhận ở Hải Phòng từ năm 2017 cho xưởng vừa và nhỏ ở Bắc Ninh, Hưng Yên, Hải Phòng. Hai kho 6.200 m², đại lý ở 38 cảng và sân bay.
+- [Kinh nghiệm xuất nhập khẩu cho người mới](https://iammrt.github.io/fwdlab-demo/logistics/kinh-nghiem-xuat-nhap-khau): Trả lời kèm con số cụ thể: LCL hay container 20 feet, cân quy đổi hàng không, giấy tờ cho lô xuất khẩu đầu tiên.
+- [9 khối hàng nên đi LCL hay thuê container?](https://iammrt.github.io/fwdlab-demo/logistics/nen-di-lcl-hay-container): Với 9 khối, đi hàng lẻ LCL gần như luôn rẻ hơn. Mốc cần nhớ là 12 đến 15 khối, vượt mốc này nên hỏi giá nguyên container 20 feet.
+- [Cách tính cân quy đổi hàng không, có ví dụ](https://iammrt.github.io/fwdlab-demo/logistics/cach-tinh-can-quy-doi-hang-khong): Lấy dài × rộng × cao tính bằng cm rồi chia 6.000. Thùng 80 × 60 × 50 cm ra 40 kg. Kèm ba cách đóng hàng để bớt tiền cước.
+- [Xuất khẩu lần đầu cần giấy tờ gì?](https://iammrt.github.io/fwdlab-demo/logistics/giay-to-xuat-khau-lan-dau): Hợp đồng, hoá đơn thương mại, phiếu đóng gói, thông tin đặt chỗ tàu và chứng nhận xuất xứ nếu cần. Gửi trước ngày cắt máng 3 ngày làm việc.
+- [Xin báo giá vận chuyển hàng quốc tế](https://iammrt.github.io/fwdlab-demo/logistics/bao-gia-van-chuyen): Gửi tên hàng, số kiện, kích thước và nơi giao. Trả lời trong 2 giờ làm việc, giá ghi rõ cước tàu, phí cảng, tờ khai và tiền xe hai đầu.
+- [Chính sách bảo vệ dữ liệu cá nhân](https://iammrt.github.io/fwdlab-demo/logistics/chinh-sach-du-lieu): KHƠI chỉ dùng tên, số điện thoại và thông tin lô hàng để báo giá và giao hàng, không bán cho bên khác. Cách yêu cầu xoá dữ liệu.

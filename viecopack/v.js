@@ -1,3 +1,4 @@
+await import('./sua.js?1');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const kho={get(k,d){try{return JSON.parse(localStorage.getItem('vieco-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('vieco-'+k,JSON.stringify(v))}catch(e){}}};
 const hd=$('header.n'),mb=$('.mn');mb.onclick=()=>{const o=hd.classList.toggle('mo');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')};$$('header nav a').forEach(a=>a.addEventListener('click',()=>hd.classList.remove('mo')));

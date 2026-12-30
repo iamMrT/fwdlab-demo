@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website bán đồ thú cưng · bản dựng thử FwdLab</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Bản dựng thử: cửa hàng đồ cho chó mèo, lọc theo loài, giỏ hàng, đặt qua Zalo hoặc thanh toán online, trang quản trị đơn và kho.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Website bán đồ thú cưng · FwdLab">
+<meta property="og:description" content="Bản dựng thử: lọc theo chó mèo, giỏ hàng, đặt qua Zalo hoặc thanh toán online, quản trị đơn và kho.">
+<meta property="og:image" content="https://iammrt.github.io/fwdlab-demo/shop-thu-cung/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://iammrt.github.io/fwdlab-demo/shop-thu-cung/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a45'/%3E%3Ccircle cx='32' cy='40' r='11' fill='%23fff'/%3E%3Ccircle cx='17' cy='28' r='5' fill='%23fff'/%3E%3Ccircle cx='47' cy='28' r='5' fill='%23fff'/%3E%3Ccircle cx='26' cy='16' r='5' fill='%23fff'/%3E%3Ccircle cx='38' cy='16' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--nen:#fffaf4;--the:#fff;--chu:#2a2320;--phu:#7d726a;--ke:#eadfd2;--cam:#ff7a45;--cam2:#e85f2a;--xanh:#2f6f5e;--vang:#ffe9c7;--zalo:#0068ff;--r:18px;--serif:"Fraunces",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--nen);color:var(--chu);font-size:15px;line-height:1.55}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--cam);outline-offset:2px}
+.demo{background:var(--chu);color:#f4ebe0;font-size:12.5px;text-align:center;padding:6px 14px}
+.bao{background:var(--vang);font-size:12.5px;text-align:center;padding:6px 14px}
+/* thanh chuyển phương án */
+.pa{position:sticky;top:0;z-index:60;background:#1b1613;color:#eee;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:7px 12px;font-size:12.5px}
+.pa b{font-weight:600;margin-right:4px}
+.pa button{padding:5px 12px;border-radius:99px;border:1px solid #5a4f48;color:#eee}
+.pa button.on{background:var(--cam);border-color:var(--cam);color:#fff}
+header.top{position:sticky;top:37px;z-index:50;background:rgba(255,250,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ke)}
+.top .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 20px}
+.logo,.top nav a,.gio,.btn,.chip{white-space:nowrap}
+.logo{font-family:var(--serif);font-weight:700;font-size:24px;display:flex;align-items:center;gap:8px;color:var(--chu)}
+.logo i{width:34px;height:34px;border-radius:11px;background:var(--cam);display:grid;place-items:center}
+.top nav{display:flex;gap:20px;margin-left:12px;font-weight:500}
+.top nav a:hover{color:var(--cam2)}
+.top .sp{flex:1}
+.tim{background:var(--the);border:1px solid var(--ke);border-radius:99px;padding:8px 14px;min-width:210px}
+.gio{position:relative;background:var(--chu);color:#fff;border-radius:99px;padding:9px 16px;font-weight:600}
+.gio em{font-style:normal;background:var(--cam);border-radius:99px;padding:0 7px;margin-left:6px;font-size:12.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--cam);color:#fff;font-weight:600;border-radius:99px;padding:12px 22px;transition:.2s}
+.btn:hover{background:var(--cam2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--chu);border:1.5px solid var(--chu)}
+.btn.ghost:hover{background:var(--chu);color:#fff}
+.btn.zalo{background:var(--zalo)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+/* hero */
+.hero{max-width:1180px;margin:auto;padding:46px 20px 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);line-height:1.08;letter-spacing:-.02em}
+.hero h1 span{color:var(--cam2)}
+.hero p{color:var(--phu);margin:16px 0 24px;max-width:46ch;font-size:16.5px}
+.hero .nut{display:flex;gap:12px;flex-wrap:wrap}
+.hero .cam{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.hero .cam div{font-size:13px;color:var(--phu)}.hero .cam b{display:block;font-size:24px;color:var(--chu);font-family:var(--serif)}
+.anhw{position:relative}
+.anh{aspect-ratio:1;background:radial-gradient(circle at 30% 25%,#ffd9bd,#ffb98f 55%,#ff9a66);border-radius:42% 58% 55% 45%/48% 42% 58% 52%;position:relative;overflow:hidden;animation:tro 9s ease-in-out infinite alternate}
+@keyframes tro{to{border-radius:55% 45% 42% 58%/55% 58% 42% 45%}}
+.anh svg{position:absolute;inset:8%;width:84%;height:84%}
+.cd{position:absolute;background:#fff;border-radius:14px;padding:8px 12px;font-size:12.5px;font-weight:600;box-shadow:0 8px 24px rgba(80,40,10,.15)}
+.cd.a{left:6%;bottom:12%}.cd.b{right:6%;top:12%}
+/* ưu điểm */
+.uu{max-width:1180px;margin:0 auto;padding:6px 20px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.uu div{background:var(--the);border:1px solid var(--ke);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--phu)}
+.uu b{display:block;color:var(--chu);font-size:14px}
+/* cửa hàng */
+.shop{max-width:1180px;margin:auto;padding:34px 20px 20px}
+.shop h2,.sec h2{font-family:var(--serif);font-size:32px;letter-spacing:-.01em}
+.loc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 20px}
+.chip{padding:8px 16px;border-radius:99px;border:1px solid var(--ke);background:var(--the);font-weight:500;font-size:14px}
+.chip.on{background:var(--chu);color:#fff;border-color:var(--chu)}
+.loc select{padding:8px 12px;border-radius:12px;border:1px solid var(--ke);background:var(--the);margin-left:auto}
+.luoi{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sp-the{background:var(--the);border:1px solid var(--ke);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.sp-the:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(120,70,30,.12)}
+.sp-the .h{aspect-ratio:1;position:relative;cursor:pointer}
+.sp-the .h svg{width:100%;height:100%}
+.tag{position:absolute;left:10px;top:10px;background:#fff;border-radius:99px;padding:2px 10px;font-size:11.5px;font-weight:600}
+.tag.het{background:var(--chu);color:#fff}.tag.sap{background:#ffe0d3;color:var(--cam2)}
+.sp-the .t{padding:13px 14px 15px;display:flex;flex-direction:column;gap:4px;flex:1}
+.sp-the .loai{font-size:12px;color:var(--phu)}
+.sp-the h3{font-size:15px;line-height:1.35;font-weight:600;min-height:40px}
+.sp-the .g{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px}
+.sp-the .g b{font-size:17px;font-family:var(--serif)}
+.them{width:38px;height:38px;border-radius:50%;background:var(--cam);color:#fff;font-size:22px;line-height:1}
+.them:hover{background:var(--cam2)}.them[disabled]{background:#ccc;pointer-events:none}
+.rong{padding:50px;text-align:center;color:var(--phu);grid-column:1/-1}
+/* mục khác */
+.sec{max-width:1180px;margin:auto;padding:40px 20px}
+.cs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.cs div{background:var(--vang);border-radius:var(--r);padding:20px}
+.cs b{display:block;font-family:var(--serif);font-size:19px;margin-bottom:4px}
+.tra{background:var(--the);border:1px solid var(--ke);border-radius:var(--r);padding:22px;margin-top:16px}
+.tra .f{display:flex;gap:10px;flex-wrap:wrap}
+.tra input{flex:1;min-width:200px}
+input[type=text],input[type=tel],input[type=number],input[type=search],textarea,select.s{width:100%;padding:11px 14px;border:1px solid var(--ke);border-radius:12px;background:#fff}
+.dh{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--ke);font-size:14px;flex-wrap:wrap}
+.nhan{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#eee}
+.nhan.moi{background:#ffe0d3;color:var(--cam2)}.nhan.dong{background:#fff0c2;color:#8a6200}.nhan.giao{background:#dbeaff;color:#1f5aa8}.nhan.xong{background:#d7f0e4;color:var(--xanh)}.nhan.huy{background:#eee;color:#777}
+footer{background:var(--chu);color:#cdbfb2;padding:34px 20px;font-size:13.5px;text-align:center;margin-top:30px}
+footer b{color:#fff;font-family:var(--serif);font-size:20px;display:block;margin-bottom:6px}
+/* giỏ */
+.lop{position:fixed;inset:0;background:rgba(30,18,10,.5);z-index:80;opacity:0;pointer-events:none;transition:.25s}
+.lop.m{opacity:1;pointer-events:auto}
+.ngan{position:fixed;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--nen);z-index:90;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column}
+.ngan.m{transform:none}
+.ngan header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--ke);font-family:var(--serif);font-size:22px;font-weight:700}
+.ngan .bd{flex:1;overflow:auto;padding:14px 20px}
+.dong-sp{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ke)}
+.dong-sp .h{width:62px;height:62px;border-radius:12px;overflow:hidden}
+.dong-sp small{color:var(--phu)}
+.sl{display:flex;align-items:center;gap:8px;margin-top:4px}.sl button{width:26px;height:26px;border-radius:50%;border:1px solid var(--ke);background:#fff}
+.ngan .ft{padding:16px 20px;border-top:1px solid var(--ke);background:#fff}
+.tong{display:flex;justify-content:space-between;font-size:14px;color:var(--phu);margin-bottom:4px}.tong.l{font-size:18px;color:var(--chu);font-weight:700;margin:8px 0 12px}
+.form{display:grid;gap:10px}
+.pt{display:flex;gap:8px;flex-wrap:wrap}.pt label{flex:1;min-width:120px;border:1px solid var(--ke);border-radius:12px;padding:9px 11px;font-size:13.5px;background:#fff;cursor:pointer}
+.pt input:checked+span{font-weight:700;color:var(--cam2)}
+.ma{display:flex;gap:8px}
+.hop{position:fixed;left:50%;top:50%;transform:translate(-50%,-48%);width:min(520px,calc(100% - 28px));max-height:90vh;overflow:auto;background:#fff;border-radius:22px;z-index:100;padding:26px;opacity:0;pointer-events:none;transition:.25s}
+.hop.m{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.hop h3{font-family:var(--serif);font-size:24px;margin-bottom:6px}
+.tin{background:#f1f5ff;border-radius:12px;padding:14px;font-size:14px;white-space:pre-line;margin:12px 0;border:1px solid #d5e1ff}
+.qr{display:flex;gap:16px;align-items:center;background:#f6f6f6;border-radius:14px;padding:14px;margin:12px 0;font-size:13.5px}
+.qr svg{width:120px;height:120px;flex:none}
+.x{position:absolute;right:16px;top:14px;font-size:26px;line-height:1}
+/* quản trị */
+#qt{display:none;max-width:1180px;margin:auto;padding:30px 20px}
+body.qt #qt{display:block}body.qt .khach{display:none}
+#qt h2{font-family:var(--serif);font-size:32px}
+.tk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.tk div{background:#fff;border:1px solid var(--ke);border-radius:14px;padding:14px 16px;color:var(--phu);font-size:13px}.tk b{display:block;font-size:24px;color:var(--chu);font-family:var(--serif)}
+.tabq{display:flex;gap:8px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--ke);border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ke);vertical-align:middle}th{background:#f7efe5;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--phu)}
+td input[type=number]{width:84px;padding:6px 8px}
+.cuon{overflow-x:auto}
+.pa2{display:none}body.p2 .pa2{display:block}body.p2 .pa2f{display:flex}body.p2 .ma.pa2{display:flex}body.p1 .pa1only{display:block}body.p2 .pa1only{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--chu);color:#fff;padding:11px 20px;border-radius:99px;z-index:120;opacity:0;transition:.3s;font-size:14px}.toast.m{opacity:1;transform:translate(-50%,0)}
+@media(max-width:980px){.anhw{max-width:420px;margin:auto}.luoi{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr}.uu{grid-template-columns:repeat(2,1fr)}.top nav{display:none}.tk{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.luoi{grid-template-columns:repeat(2,1fr);gap:12px}.cs{grid-template-columns:1fr}.tim{min-width:0;flex:1}.top .in{gap:10px;padding:10px 14px}.logo span{display:none}.hero{padding-top:28px}.loc select{margin-left:0}.pa{top:0}header.top{top:70px}}
+@media(max-width:380px){.luoi{gap:8px}.sp-the h3{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="p1">
+<div class="demo">Bản dựng thử của FwdLab · Zalo 0896 207 741</div>
+<div class="bao">Tên cửa hàng, sản phẩm, giá, đơn hàng và số điện thoại trong trang này đều là dữ liệu mẫu.</div>
+<div class="pa" role="group" aria-label="Chuyển phương án">
+  <b>Xem thử:</b>
+  <button id="b1" class="on" onclick="datPA(1)">Phương án 1 · Đặt qua Zalo</button>
+  <button id="b2" onclick="datPA(2)">Phương án 2 · Thanh toán online</button>
+  <button id="bq" onclick="datQT()">Trang quản trị</button>
+</div>
+<header class="top"><div class="in">
+  <a class="logo" href="#"><i><svg width="20" height="20" viewBox="0 0 64 64"><g fill="#fff"><circle cx="32" cy="42" r="12"/><circle cx="14" cy="30" r="6"/><circle cx="50" cy="30" r="6"/><circle cx="24" cy="15" r="6"/><circle cx="40" cy="15" r="6"/></g></svg></i><span>Bông &amp; Bạn</span></a>
+  <nav><a href="#cuahang">Cửa hàng</a><a href="#chinhsach">Chính sách</a><a href="#tracuu" class="pa2">Tra cứu đơn</a></nav>
+  <div class="sp"></div>
+  <input class="tim khach" id="tim" type="search" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm" oninput="ve()">
+  <button class="gio khach" onclick="moGio()" aria-label="Mở giỏ hàng">Giỏ hàng<em id="dem">0</em></button>
+</div></header>
+
+<main class="khach">
+<section class="hero">
+  <div>
+    <h1>Đồ ăn, đồ chơi cho <span>bé chó, bé mèo</span> nhà bạn</h1>
+    <p>Chọn theo loài, bỏ vào giỏ, đặt trong một phút. Hàng có sẵn, giao trong ngày ở nội thành.</p>
+    <div class="nut"><a class="btn" href="#cuahang">Xem sản phẩm</a><a class="btn ghost" href="#chinhsach">Chính sách giao hàng</a></div>
+    <div class="cam"><div><b>16</b>sản phẩm mẫu</div><div><b>2 giờ</b>giao nội thành</div><div><b>7 ngày</b>đổi hàng lỗi</div></div>
+  </div>
+  <div class="anhw" aria-hidden="true"><div class="anh">
+    <svg viewBox="0 0 200 200"><g id="hh"></g></svg></div>
+    <span class="cd a">Giao trong ngày</span><span class="cd b">Hàng chính hãng</span>
+  </div>
+</section>
+<section class="uu">
+  <div><b>Giao nhanh</b>Nội thành nhận trong ngày</div>
+  <div><b>Miễn phí ship</b>Đơn từ 300.000đ</div>
+  <div><b>Đổi hàng lỗi</b>Trong 7 ngày</div>
+  <div><b>Hỗ trợ Zalo</b>Tư vấn chọn đồ cho bé</div>
+</section>
+
+<section class="shop" id="cuahang">
+  <h2>Cửa hàng</h2>
+  <div class="loc" id="locloai"></div>
+  <div class="loc" id="locdm" style="margin-top:-8px"></div>
+  <div class="loc" style="margin-top:-10px"><span style="color:var(--phu);font-size:14px" id="kq"></span>
+    <select id="xep" onchange="ve()" aria-label="Sắp xếp"><option value="">Sắp xếp: Mặc định</option><option value="tang">Giá thấp đến cao</option><option value="giam">Giá cao đến thấp</option></select></div>
+  <div class="luoi" id="luoi"></div>
+</section>
+
+<section class="sec" id="chinhsach">
+  <h2>Chính sách</h2>
+  <div class="cs">
+    <div><b>Giao hàng</b>Nội thành giao trong ngày, tỉnh khác 2–4 ngày. Đơn từ 300.000đ miễn phí giao, dưới mức đó phí 30.000đ.</div>
+    <div><b>Đổi trả</b>Đổi trong 7 ngày nếu hàng lỗi hoặc giao sai. Đồ ăn đã mở túi không đổi.</div>
+    <div><b>Thanh toán</b><span class="pa1only">Trả tiền mặt khi nhận hàng, hoặc chuyển khoản theo tin nhắn Zalo cửa hàng gửi lại.</span><span class="pa2">Thanh toán QR, chuyển khoản hoặc trả khi nhận hàng. Đơn trả QR tự xác nhận.</span></div>
+  </div>
+</section>
+
+<section class="sec pa2" id="tracuu" style="padding-top:0">
+  <h2>Tra cứu đơn hàng</h2>
+  <div class="tra"><div class="f"><input type="tel" id="sdttra" placeholder="Nhập số điện thoại đã đặt, ví dụ 0901 234 501" aria-label="Số điện thoại"><button class="btn" onclick="traCuu()">Tra cứu</button></div>
+  <div id="kqtra" style="margin-top:12px;color:var(--phu);font-size:14px">Thử số 0901 234 501 để xem đơn mẫu.</div></div>
+</section>
+</main>
+
+<section id="qt">
+  <h2>Quản trị cửa hàng</h2>
+  <div class="tk"><div>Đơn mới cần xử lý<b id="tk1"></b></div><div>Tổng đơn<b id="tk2"></b></div><div>Doanh thu đơn hoàn tất<b id="tk3"></b></div><div>Sản phẩm sắp hết<b id="tk4"></b></div></div>
+  <div class="tabq"><button class="chip on" id="t1" onclick="tabQ(1)">Đơn hàng</button><button class="chip" id="t2" onclick="tabQ(2)">Kho hàng</button></div>
+  <div class="cuon" id="qdon"></div>
+  <div class="cuon" id="qkho" style="display:none"></div>
+</section>
+
+<footer><b>Bông &amp; Bạn</b>Cửa hàng mẫu · 12 Đường Mẫu, Quận Mẫu, TP. Mẫu · 0900 000 000 (số mẫu)<br>Bản dựng thử của FwdLab · Zalo 0896 207 741</footer>
+
+<div class="lop" id="lop" onclick="dong()"></div>
+<aside class="ngan" id="ngan" aria-label="Giỏ hàng">
+  <header>Giỏ hàng <button onclick="dong()" aria-label="Đóng" style="font-size:26px">×</button></header>
+  <div class="bd"><div id="dsgio"></div>
+    <div id="formdat" style="display:none;margin-top:14px" class="form">
+      <input type="text" id="ten" placeholder="Họ tên" aria-label="Họ tên">
+      <input type="tel" id="sdt" placeholder="Số điện thoại" aria-label="Số điện thoại">
+      <input type="text" id="dc" placeholder="Địa chỉ nhận hàng" aria-label="Địa chỉ">
+      <div class="pt pa2f" style="display:none" id="ptt">
+        <label><input type="radio" name="pt" value="QR" checked hidden><span>QR ngân hàng</span></label>
+        <label><input type="radio" name="pt" value="CK" hidden><span>Chuyển khoản</span></label>
+        <label><input type="radio" name="pt" value="COD" hidden><span>Khi nhận hàng</span></label>
+      </div>
+    </div>
+  </div>
+  <div class="ft" id="ftgio">
+    <div class="ma pa2" style="margin-bottom:10px"><input type="text" id="ma" placeholder="Mã giảm giá (thử PET10)" aria-label="Mã giảm giá"><button class="btn ghost" onclick="dungMa()" style="padding:9px 16px">Dùng</button></div>
+    <div class="tong"><span>Tạm tính</span><span id="tt"></span></div>
+    <div class="tong pa2f" id="rgg" style="display:none"><span>Giảm giá</span><span id="gg"></span></div>
+    <div class="tong"><span>Phí giao</span><span id="ship"></span></div>
+    <div class="tong l"><span>Tổng</span><span id="tong"></span></div>
+    <button class="btn" id="bdat" style="width:100%" onclick="buoc()">Tiếp tục đặt hàng</button>
+  </div>
+</aside>
+<div class="hop" id="hop" role="dialog" aria-modal="true"><button class="x" onclick="dong()" aria-label="Đóng">×</button><div id="hopnd"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const tien=n=>n.toLocaleString("vi-VN")+"đ";
+/* hình minh hoạ vẽ bằng SVG */
+const PAL={cam:["#ffe3d0","#ff7a45"],xanh:["#d9efe6","#2f6f5e"],vang:["#fff0c9","#e0a100"],hong:["#fde0e6","#d9567a"],tim:["#e8e1fb","#6b52c9"],lam:["#dbeaff","#2a6fd1"]};
+const FORM={
+bag:c=>`<rect x="58" y="40" width="84" height="124" rx="10" fill="${c}"/><rect x="58" y="40" width="84" height="22" rx="10" fill="#0002"/><g fill="#fff"><circle cx="100" cy="116" r="14"/><circle cx="82" cy="98" r="6"/><circle cx="118" cy="98" r="6"/><circle cx="90" cy="84" r="6"/><circle cx="110" cy="84" r="6"/></g>`,
+fish:c=>`<ellipse cx="96" cy="100" rx="52" ry="30" fill="${c}"/><path d="M144 100 L180 74 L180 126Z" fill="${c}"/><circle cx="68" cy="94" r="5" fill="#fff"/><path d="M96 74q10 26 0 52" stroke="#fff6" stroke-width="5" fill="none"/>`,
+bone:c=>`<g transform="rotate(-35 100 100)" fill="${c}"><rect x="44" y="86" width="112" height="28" rx="14"/><circle cx="44" cy="82" r="17"/><circle cx="44" cy="118" r="17"/><circle cx="156" cy="82" r="17"/><circle cx="156" cy="118" r="17"/></g>`,
+bowl:c=>`<path d="M36 90h128a64 64 0 0 1-128 0z" fill="${c}"/><rect x="62" y="150" width="76" height="14" rx="7" fill="#0003"/><ellipse cx="100" cy="90" rx="64" ry="12" fill="#fff5"/><g fill="#8a5a2b"><circle cx="82" cy="84" r="7"/><circle cx="104" cy="80" r="7"/><circle cx="124" cy="85" r="7"/></g>`,
+collar:c=>`<circle cx="100" cy="92" r="54" fill="none" stroke="${c}" stroke-width="16"/><circle cx="100" cy="92" r="54" fill="none" stroke="#fff6" stroke-width="3" stroke-dasharray="6 10"/><circle cx="100" cy="158" r="18" fill="#f3c242"/><circle cx="100" cy="158" r="5" fill="#fff9"/>`,
+bed:c=>`<ellipse cx="100" cy="128" rx="74" ry="34" fill="${c}"/><ellipse cx="100" cy="118" rx="52" ry="20" fill="#fff8"/><path d="M52 100q-6-30 24-34M148 100q6-30-24-34" stroke="${c}" stroke-width="16" stroke-linecap="round" fill="none"/>`,
+ball:c=>`<circle cx="100" cy="100" r="54" fill="${c}"/><path d="M52 84q48 22 96-6M52 118q48-22 96 6" stroke="#fff9" stroke-width="6" fill="none"/>`,
+wand:c=>`<path d="M40 166L132 62" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><g fill="${c}"><ellipse cx="146" cy="52" rx="8" ry="26" transform="rotate(40 146 52)"/><ellipse cx="158" cy="62" rx="8" ry="26" transform="rotate(70 158 62)"/><ellipse cx="136" cy="44" rx="8" ry="24" transform="rotate(10 136 44)"/></g>`,
+mouse:c=>`<ellipse cx="96" cy="112" rx="50" ry="32" fill="${c}"/><circle cx="58" cy="90" r="16" fill="${c}"/><circle cx="58" cy="90" r="8" fill="#fff8"/><circle cx="62" cy="118" r="4" fill="#2a2320"/><path d="M144 116q34 8 26 40" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+bottle:c=>`<rect x="72" y="62" width="56" height="102" rx="14" fill="${c}"/><rect x="88" y="38" width="24" height="26" rx="6" fill="#2a2320"/><rect x="82" y="92" width="36" height="44" rx="8" fill="#fff9"/><circle cx="100" cy="114" r="9" fill="${c}"/>`,
+comb:c=>`<rect x="34" y="70" width="132" height="30" rx="10" fill="${c}"/><g fill="#8a5a2b">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${42+i*15}" y="100" width="6" height="44" rx="3"/>`).join("")}</g>`,
+post:c=>`<rect x="46" y="150" width="108" height="14" rx="7" fill="#0003"/><rect x="88" y="52" width="24" height="100" fill="#d7b98a"/><g stroke="#b99660" stroke-width="3">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M88 ${62+i*12}h24"/>`).join("")}</g><circle cx="100" cy="46" r="18" fill="${c}"/>`,
+carrier:c=>`<rect x="36" y="68" width="128" height="86" rx="22" fill="${c}"/><path d="M70 68q0-30 30-30t30 30" stroke="#2a2320" stroke-width="7" fill="none"/><rect x="58" y="86" width="84" height="50" rx="14" fill="#fff9"/><path d="M76 94v34M94 94v34M112 94v34M130 94v34" stroke="${c}" stroke-width="3"/>`
+};
+function ve1(f,m){const p=PAL[m];return`<svg viewBox="0 0 200 200" role="img" aria-label="Hình minh hoạ"><rect width="200" height="200" fill="${p[0]}"/>${FORM[f](p[1])}</svg>`}
+$("#hh").innerHTML=`<ellipse cx="56" cy="104" rx="20" ry="38" fill="#b9814f" transform="rotate(14 56 104)"/><ellipse cx="144" cy="104" rx="20" ry="38" fill="#b9814f" transform="rotate(-14 144 104)"/><circle cx="100" cy="112" r="50" fill="#fff"/><ellipse cx="100" cy="132" rx="24" ry="18" fill="#f4e6d6"/><circle cx="80" cy="104" r="6" fill="#2a2320"/><circle cx="120" cy="104" r="6" fill="#2a2320"/><ellipse cx="100" cy="124" rx="10" ry="7" fill="#2a2320"/><path d="M90 138q10 9 20 0" stroke="#2a2320" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M100 131v6" stroke="#2a2320" stroke-width="3"/>`;
+
+/* dữ liệu mẫu */
+let SP=[
+{id:1,ten:"Hạt cho chó trưởng thành vị gà và gạo 2kg",dm:"Thức ăn",loai:"Chó",gia:289000,kho:24,f:"bag",m:"cam"},
+{id:2,ten:"Hạt cho mèo vị cá hồi 1,5kg",dm:"Thức ăn",loai:"Mèo",gia:259000,kho:31,f:"bag",m:"lam"},
+{id:3,ten:"Pate mèo cá ngừ hộp 85g",dm:"Thức ăn",loai:"Mèo",gia:22000,kho:120,f:"fish",m:"hong"},
+{id:4,ten:"Xương gặm sạch răng cho chó, gói 5 cái",dm:"Thức ăn",loai:"Chó",gia:85000,kho:58,f:"bone",m:"vang"},
+{id:5,ten:"Bát ăn inox chống trượt",dm:"Phụ kiện",loai:"Chó & Mèo",gia:79000,kho:40,f:"bowl",m:"xanh"},
+{id:6,ten:"Vòng cổ có thẻ tên",dm:"Phụ kiện",loai:"Chó",gia:99000,kho:35,f:"collar",m:"tim"},
+{id:7,ten:"Dây dắt phản quang 1,5m",dm:"Phụ kiện",loai:"Chó",gia:129000,kho:4,f:"collar",m:"cam"},
+{id:8,ten:"Giường tròn lông mềm",dm:"Phụ kiện",loai:"Chó & Mèo",gia:349000,kho:9,f:"bed",m:"hong"},
+{id:9,ten:"Bóng cao su có tiếng kêu",dm:"Đồ chơi",loai:"Chó",gia:45000,kho:75,f:"ball",m:"lam"},
+{id:10,ten:"Cần câu lông vũ cho mèo",dm:"Đồ chơi",loai:"Mèo",gia:39000,kho:66,f:"wand",m:"tim"},
+{id:11,ten:"Chuột bông catnip, gói 3 con",dm:"Đồ chơi",loai:"Mèo",gia:59000,kho:44,f:"mouse",m:"vang"},
+{id:12,ten:"Cây cào móng mèo bọc sisal",dm:"Đồ chơi",loai:"Mèo",gia:189000,kho:14,f:"post",m:"xanh"},
+{id:13,ten:"Sữa tắm dịu nhẹ 300ml",dm:"Vệ sinh",loai:"Chó & Mèo",gia:119000,kho:27,f:"bottle",m:"xanh"},
+{id:14,ten:"Cát vệ sinh đậu nành 6L",dm:"Vệ sinh",loai:"Mèo",gia:135000,kho:52,f:"bag",m:"vang"},
+{id:15,ten:"Lược gỡ rối lông",dm:"Vệ sinh",loai:"Chó & Mèo",gia:69000,kho:33,f:"comb",m:"hong"},
+{id:16,ten:"Balo vận chuyển mèo có cửa sổ",dm:"Phụ kiện",loai:"Mèo",gia:459000,kho:6,f:"carrier",m:"cam"}];
+let DON=[
+{ma:"BB1006",ten:"Nguyễn Thu An",sdt:"0901 234 506",dc:"Quận Mẫu 1, TP. Mẫu",ds:[[2,2],[3,6]],pt:"COD",tt:"moi",tong:0},
+{ma:"BB1005",ten:"Trần Minh Khoa",sdt:"0901 234 505",dc:"Quận Mẫu 3, TP. Mẫu",ds:[[8,1]],pt:"QR",tt:"dong",tong:0},
+{ma:"BB1004",ten:"Lê Bảo Châu",sdt:"0901 234 504",dc:"Quận Mẫu 7, TP. Mẫu",ds:[[1,1],[9,2],[15,1]],pt:"CK",tt:"giao",tong:0},
+{ma:"BB1003",ten:"Phạm Gia Huy",sdt:"0901 234 503",dc:"TP. Thủ Mẫu",ds:[[16,1]],pt:"QR",tt:"xong",tong:0},
+{ma:"BB1002",ten:"Võ Ngọc Lan",sdt:"0901 234 502",dc:"Quận Mẫu 5, TP. Mẫu",ds:[[4,2],[6,1],[13,1]],pt:"COD",tt:"xong",tong:0},
+{ma:"BB1001",ten:"Đặng Quốc Việt",sdt:"0901 234 501",dc:"Quận Mẫu 2, TP. Mẫu",ds:[[14,2],[10,1]],pt:"QR",tt:"giao",tong:0}];
+const TT={moi:"Đơn mới",dong:"Đang đóng gói",giao:"Đang giao",xong:"Hoàn tất",huy:"Đã huỷ"};
+const sp=id=>SP.find(x=>x.id===id);
+const tinh=ds=>ds.reduce((a,[i,q])=>a+sp(i).gia*q,0);
+const phiShip=t=>t>=300000||t===0?0:30000;
+DON.forEach(d=>{const t=tinh(d.ds);d.tong=t+phiShip(t)});
+let GIO={},PA=1,LOAI="Tất cả",DM="Tất cả",giam=0,buocDat=0,tab=1;
+
+/* bộ lọc và lưới */
+function chip(arr,cur,fn){return arr.map(x=>`<button class="chip${x===cur?" on":""}" onclick="${fn}('${x}')">${x}</button>`).join("")}
+function locL(x){LOAI=x;ve()}function locD(x){DM=x;ve()}
+function ve(){
+  $("#locloai").innerHTML=chip(["Tất cả","Chó","Mèo"],LOAI,"locL");
+  $("#locdm").innerHTML=chip(["Tất cả","Thức ăn","Đồ chơi","Phụ kiện","Vệ sinh"],DM,"locD");
+  const q=$("#tim").value.trim().toLowerCase();
+  let ds=SP.filter(s=>(LOAI==="Tất cả"||s.loai.includes(LOAI))&&(DM==="Tất cả"||s.dm===DM)&&(!q||s.ten.toLowerCase().includes(q)));
+  const x=$("#xep").value;if(x==="tang")ds.sort((a,b)=>a.gia-b.gia);if(x==="giam")ds.sort((a,b)=>b.gia-a.gia);
+  $("#kq").textContent=ds.length+" sản phẩm";
+  $("#luoi").innerHTML=ds.length?ds.map(s=>`<article class="sp-the"><div class="h" onclick="chiTiet(${s.id})">${ve1(s.f,s.m)}${s.kho===0?'<span class="tag het">Hết hàng</span>':s.kho<=5?'<span class="tag sap">Sắp hết</span>':""}</div><div class="t"><span class="loai">${s.dm} · ${s.loai}</span><h3>${s.ten}</h3><div class="g"><b>${tien(s.gia)}</b><button class="them" ${s.kho===0?"disabled":""} onclick="them(${s.id})" aria-label="Thêm ${s.ten} vào giỏ">+</button></div></div></article>`).join(""):'<div class="rong">Không có sản phẩm phù hợp.</div>';
+}
+function chiTiet(id){const s=sp(id);hop(`<h3>${s.ten}</h3><div style="border-radius:16px;overflow:hidden;max-width:280px;margin:10px auto">${ve1(s.f,s.m)}</div><p style="color:var(--phu)">${s.dm} · dành cho ${s.loai.toLowerCase()}</p><p style="font:700 24px var(--serif);margin:6px 0 14px">${tien(s.gia)}</p><p style="font-size:14px;color:var(--phu);margin-bottom:14px">Còn ${s.kho} trong kho (số mẫu). Mô tả, thành phần và ảnh thật của sản phẩm được nhập từ trang quản trị.</p><button class="btn" ${s.kho===0?"disabled":""} onclick="them(${s.id});dong()">Thêm vào giỏ</button>`)}
+
+/* giỏ */
+function them(id){const s=sp(id);GIO[id]=Math.min((GIO[id]||0)+1,s.kho);cap();toast("Đã thêm vào giỏ")}
+function doiSL(id,d){GIO[id]=(GIO[id]||0)+d;if(GIO[id]<=0)delete GIO[id];else GIO[id]=Math.min(GIO[id],sp(id).kho);cap()}
+function tongGio(){const t=Object.entries(GIO).reduce((a,[i,q])=>a+sp(+i).gia*q,0);const g=Math.round(t*giam);const sh=t-g>0?phiShip(t-g):0;return{t,g,sh,tong:t-g+sh}}
+function cap(){
+  const e=Object.entries(GIO);$("#dem").textContent=e.reduce((a,[,q])=>a+q,0);
+  $("#dsgio").innerHTML=e.length?e.map(([i,q])=>{const s=sp(+i);return`<div class="dong-sp"><div class="h">${ve1(s.f,s.m)}</div><div><b style="font-size:14px">${s.ten}</b><div class="sl"><button onclick="doiSL(${i},-1)" aria-label="Giảm">−</button><span>${q}</span><button onclick="doiSL(${i},1)" aria-label="Tăng">+</button></div></div><b>${tien(s.gia*q)}</b></div>`}).join(""):'<p style="padding:30px 0;text-align:center;color:var(--phu)">Giỏ hàng đang trống.</p>';
+  const T=tongGio();$("#tt").textContent=tien(T.t);$("#gg").textContent="−"+tien(T.g);$("#rgg").style.display=PA===2&&T.g?"flex":"none";$("#ship").textContent=T.sh?tien(T.sh):"Miễn phí";$("#tong").textContent=tien(T.tong);
+  $("#bdat").disabled=!e.length;
+}
+function moGio(){buocDat=0;$("#formdat").style.display="none";$("#bdat").textContent="Tiếp tục đặt hàng";cap();$("#lop").classList.add("m");$("#ngan").classList.add("m")}
+function dong(){["#lop","#ngan","#hop"].forEach(s=>$(s).classList.remove("m"))}
+function hop(h){$("#hopnd").innerHTML=h;$("#lop").classList.add("m");$("#hop").classList.add("m")}
+function dungMa(){const m=$("#ma").value.trim().toUpperCase();if(m==="PET10"){giam=.1;toast("Đã giảm 10%")}else{giam=0;toast("Mã không đúng (mã mẫu: PET10)")}cap()}
+function buoc(){
+  if(!buocDat){buocDat=1;$("#formdat").style.display="grid";$("#ptt").style.display=PA===2?"flex":"none";$("#bdat").textContent=PA===1?"Gửi đơn qua Zalo":"Đặt hàng";return}
+  const ten=$("#ten").value.trim(),sdt=$("#sdt").value.trim(),dc=$("#dc").value.trim();
+  if(!ten||!sdt||!dc){toast("Điền đủ họ tên, số điện thoại, địa chỉ");return}
+  const ds=Object.entries(GIO).map(([i,q])=>[+i,q]);const T=tongGio();
+  const pt=PA===1?"COD":document.querySelector("input[name=pt]:checked").value;
+  const ma="BB"+(1000+DON.length+1);
+  DON.unshift({ma,ten,sdt,dc,ds,pt,tt:"moi",tong:T.tong});
+  ds.forEach(([i,q])=>sp(i).kho-=q);
+  const dsTxt=ds.map(([i,q])=>`• ${sp(i).ten} x${q}`).join("\n");
+  let nd;
+  if(PA===1)nd=`<h3>Đơn ${ma} đã tạo</h3><p style="color:var(--phu);font-size:14px">Bấm gửi, tin nhắn dưới đây sẽ vào Zalo cửa hàng. Cửa hàng xác nhận lại và báo thời gian giao.</p><div class="tin">Chào shop, mình đặt đơn ${ma}:\n${dsTxt}\nTổng: ${tien(T.tong)} (trả khi nhận hàng)\nNgười nhận: ${ten} · ${sdt}\nĐịa chỉ: ${dc}</div><button class="btn zalo" onclick="dong();toast('Bản demo: chưa mở Zalo thật')" style="width:100%">Mở Zalo gửi tin</button>`;
+  else if(pt==="COD")nd=`<h3>Đơn ${ma} đã tạo</h3><p style="color:var(--phu);font-size:14px">Bạn trả ${tien(T.tong)} khi nhận hàng. Cửa hàng gọi xác nhận trước khi giao.</p><div class="tin">${dsTxt}</div><button class="btn" onclick="dong()">Đóng</button>`;
+  else nd=`<h3>Đơn ${ma}: chờ thanh toán</h3><p style="color:var(--phu);font-size:14px">${pt==="QR"?"Quét mã bằng app ngân hàng. Tiền vào, đơn tự chuyển sang Đang đóng gói.":"Chuyển khoản đúng nội dung để cửa hàng đối soát."}</p><div class="qr">${qr(ma)}<div><b>${tien(T.tong)}</b><br>Ngân hàng mẫu · STK 0000 000 000<br>Nội dung: ${ma}<br><small style="color:var(--phu)">Mã QR và tài khoản là mẫu</small></div></div><button class="btn" onclick="dong();toast('Bản demo: giả lập đã nhận tiền');DON[0].tt='dong';qt()">Giả lập đã thanh toán</button>`;
+  GIO={};giam=0;$("#ma").value="";["#ten","#sdt","#dc"].forEach(s=>$(s).value="");buocDat=0;$("#formdat").style.display="none";cap();ve();qt();
+  $("#ngan").classList.remove("m");hop(nd)
+}
+function qr(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;let r="";const n=21;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);let on;if(f){const ex=x%14,ey=y%14;on=(ex===0||ex===6||ey===0||ey===6)||(ex>=2&&ex<=4&&ey>=2&&ey<=4)}else{h=(h*1103515245+12345)>>>0;on=(h>>16)&1}if(on)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return`<svg viewBox="-1 -1 23 23" role="img" aria-label="Mã QR mẫu"><rect x="-1" y="-1" width="23" height="23" fill="#fff"/>${r}</svg>`}
+function traCuu(){const v=$("#sdttra").value.replace(/\s/g,"");const r=DON.filter(d=>v&&d.sdt.replace(/\s/g,"")===v);$("#kqtra").innerHTML=r.length?r.map(d=>`<div class="dh"><span><b>${d.ma}</b> · ${d.ds.map(([i,q])=>sp(i).ten+" x"+q).join(", ")}</span><span><span class="nhan ${d.tt}">${TT[d.tt]}</span> ${tien(d.tong)}</span></div>`).join(""):"Không thấy đơn nào với số này."}
+
+/* quản trị */
+function tabQ(n){tab=n;$("#t1").classList.toggle("on",n===1);$("#t2").classList.toggle("on",n===2);$("#qdon").style.display=n===1?"block":"none";$("#qkho").style.display=n===2?"block":"none"}
+function qt(){
+  $("#tk1").textContent=DON.filter(d=>d.tt==="moi").length;$("#tk2").textContent=DON.length;
+  $("#tk3").textContent=tien(DON.filter(d=>d.tt==="xong").reduce((a,d)=>a+d.tong,0));$("#tk4").textContent=SP.filter(s=>s.kho<=5).length;
+  $("#qdon").innerHTML=`<table><tr><th>Mã</th><th>Khách</th><th>Sản phẩm</th><th>Thanh toán</th><th>Tổng</th><th>Trạng thái</th></tr>${DON.map((d,i)=>`<tr><td><b>${d.ma}</b></td><td>${d.ten}<br><small style="color:var(--phu)">${d.sdt}</small></td><td>${d.ds.map(([k,q])=>sp(k).ten+" x"+q).join("<br>")}</td><td>${{COD:"Khi nhận",QR:"QR",CK:"Chuyển khoản"}[d.pt]}</td><td>${tien(d.tong)}</td><td><select class="s" style="width:auto" onchange="DON[${i}].tt=this.value;qt()" aria-label="Trạng thái ${d.ma}">${Object.keys(TT).map(k=>`<option value="${k}"${k===d.tt?" selected":""}>${TT[k]}</option>`).join("")}</select></td></tr>`).join("")}</table>`;
+  $("#qkho").innerHTML=`<table><tr><th>Sản phẩm</th><th>Danh mục</th><th>Giá</th><th>Tồn kho</th></tr>${SP.map(s=>`<tr><td>${s.ten}</td><td>${s.dm} · ${s.loai}</td><td><input type="number" min="0" step="1000" value="${s.gia}" onchange="sp(${s.id}).gia=+this.value;ve()" aria-label="Giá ${s.ten}"></td><td><input type="number" min="0" value="${s.kho}" onchange="sp(${s.id}).kho=+this.value;ve();qt()" aria-label="Tồn ${s.ten}">${s.kho<=5?' <span class="nhan sap" style="background:#ffe0d3;color:var(--cam2)">Sắp hết</span>':""}</td></tr>`).join("")}</table><p style="color:var(--phu);font-size:13px;margin-top:10px">Sửa giá và tồn kho ở đây, cửa hàng phía khách đổi theo ngay.</p>`;
+}
+function datPA(n){PA=n;document.body.classList.remove("qt");document.body.classList.toggle("p1",n===1);document.body.classList.toggle("p2",n===2);$("#b1").classList.toggle("on",n===1);$("#b2").classList.toggle("on",n===2);$("#bq").classList.remove("on");if(n===1)giam=0;cap();window.scrollTo({top:0})}
+function datQT(){document.body.classList.add("qt");["#b1","#b2"].forEach(s=>$(s).classList.remove("on"));$("#bq").classList.add("on");qt();window.scrollTo({top:0})}
+let tm;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("m");clearTimeout(tm);tm=setTimeout(()=>e.classList.remove("m"),2200)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")dong()});
+ve();cap();qt();
+</script>
+</body>
+</html>

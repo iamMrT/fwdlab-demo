@@ -168,7 +168,7 @@ body.p2 .ma.pa2{display:flex}
  body{padding-bottom:56px}.hop{padding:22px}.sp-the h3{font-size:15px}}
 @media(max-width:380px){.luoi{gap:22px 8px}.so{gap:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.mq div{animation:none!important}}
-</style>
+.vch{background:#fff;padding:48px 16px;margin-top:30px}.vch-in{max-width:1200px;margin:0 auto}.vch h2{font-size:clamp(24px,3.2vw,40px);letter-spacing:-.02em;margin:0 0 8px;color:#343633}.vch p{margin:0 0 22px;color:#6b6d68;font-size:15px;max-width:60ch}.vch-g{display:grid;grid-template-columns:1.4fr 1.4fr 1fr;gap:12px}.vch figure{margin:0}.vch img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.vch figure:last-child img{aspect-ratio:3/4;height:100%;max-height:420px}.vch figcaption{font-size:13px;color:#6b6d68;margin-top:6px}@media(max-width:760px){.vch-g{grid-template-columns:1fr 1fr}.vch figure:last-child{grid-column:span 2}.vch figure:last-child img{aspect-ratio:16/9}}</style>
 </head>
 <body class="p1">
 <div class="demo">Bản dựng thử của FwdLab · Zalo 0896 207 741</div>
@@ -246,7 +246,7 @@ body.p2 .ma.pa2{display:flex}
   <div class="cuon" id="qkho" style="display:none"></div>
 </section>
 
-<footer><div class="in"><b>Bông &amp; Bạn</b>Cửa hàng mẫu, 12 Đường Mẫu, Quận Mẫu, TP. Mẫu. Điện thoại mẫu 0900 000 000.<br>Bản dựng thử của FwdLab · Zalo 0896 207 741</div></footer>
+<section class="vch"><div class="vch-in"><h2>Hàng về kho, đóng gói tại cửa hàng</h2><p>Mỗi đơn được kiểm hàng, chụp ảnh gói trước khi giao. Ảnh mẫu từ Unsplash, thay bằng ảnh cửa hàng thật khi làm.</p><div class="vch-g"><figure><img src="anh/dong-hang.jpg" alt="Người bán đóng gói đơn hàng" loading="lazy"><figcaption>Đóng gói và chụp ảnh đơn trước khi giao</figcaption></figure><figure><img src="anh/cua-hang.jpg" alt="Hai người kiểm đếm hàng tại cửa hàng" loading="lazy"><figcaption>Kiểm đếm hàng nhập tại cửa hàng</figcaption></figure><figure><img src="anh/kho-bao.jpg" alt="Bao hạt xếp chồng trước cửa hàng" loading="lazy"><figcaption>Bao hạt xếp theo lô trước cửa hàng</figcaption></figure></div></div></section><footer><div class="in"><b>Bông &amp; Bạn</b>Cửa hàng mẫu, 12 Đường Mẫu, Quận Mẫu, TP. Mẫu. Điện thoại mẫu 0900 000 000.<br>Bản dựng thử của FwdLab · Zalo 0896 207 741</div></footer>
 
 <div class="noi khach"><a href="https://zalo.me/" aria-label="Nhắn Zalo cửa hàng">Zalo</a><button onclick="toast('Số điện thoại trong bản thử là số mẫu')" aria-label="Gọi cửa hàng">Gọi</button></div>
 <div class="dd khach"><a href="https://zalo.me/">Zalo</a><button onclick="toast('Số điện thoại trong bản thử là số mẫu')">Gọi ngay</button><button onclick="moGio()">Giỏ hàng</button></div>
@@ -299,7 +299,7 @@ comb:c=>`<rect x="34" y="70" width="132" height="30" rx="10" fill="${c}"/><g fil
 post:c=>`<rect x="46" y="150" width="108" height="14" rx="7" fill="#0003"/><rect x="88" y="52" width="24" height="100" fill="#d7b98a"/><g stroke="#b99660" stroke-width="3">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M88 ${62+i*12}h24"/>`).join("")}</g><circle cx="100" cy="46" r="18" fill="${c}"/>`,
 carrier:c=>`<rect x="36" y="68" width="128" height="86" rx="22" fill="${c}"/><path d="M70 68q0-30 30-30t30 30" stroke="#2a2320" stroke-width="7" fill="none"/><rect x="58" y="86" width="84" height="50" rx="14" fill="#fff9"/><path d="M76 94v34M94 94v34M112 94v34M130 94v34" stroke="${c}" stroke-width="3"/>`
 };
-function ve1(f,m){const p=PAL[m];return`<svg viewBox="0 0 200 200" role="img" aria-label="Ảnh sản phẩm mẫu"><rect width="200" height="200" fill="${p[0]}"/><ellipse cx="100" cy="172" rx="58" ry="7" fill="#0000001a"/><g transform="translate(0,-6)">${FORM[f](p[1])}</g></svg>`}
+function ve1(f,m){const K={bagcam:"hat-kho",baglam:"kho-bao",bagvang:"kho-bao",fishhong:"meo-tabby",bonevang:"xuong-gam",bowlxanh:"bat-hat",collartim:"vong-co",collarcam:"vong-co",bedhong:"giuong-cho",ballxanh:"do-choi",ballam:"do-choi",balllam:"do-choi",wandtim:"meo-ghe",mousevang:"cho-xuc-xich",postxanh:"meo-ghe",bottlexanh:"tam-cho",combhong:"tam-cho",carriercam:"meo-ghe"};const a=K[f+m]||"bat-an";return`<img src="anh/${a}.jpg" alt="Ảnh minh hoạ sản phẩm mẫu" loading="lazy" style="width:100%;height:100%;aspect-ratio:1;object-fit:cover;display:block">`}
 
 /* dữ liệu mẫu */
 let SP=[
